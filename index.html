@@ -50,7 +50,7 @@
     function cargarVideo(i) {
       indice = i;
       videoEl.src = encodeURI(videos[indice]);
-      estadoEl.textContent = Reproduciendo ${indice + 1} de ${videos.length}: ${videos[indice]};
+      estadoEl.textContent = "Reproduciendo " + (indice + 1) + " de " + videos.length + ": " + videos[indice];
     }
 
     videoEl.addEventListener("ended", () => {
