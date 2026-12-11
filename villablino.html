@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vídeos de Mora la Nova</title>
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 14px;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+    video {
+      width: 100%;
+      max-width: 900px;
+      border-radius: 10px;
+      background: #000;
+    }
+    .info {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="info" id="estado">Cargando vídeo 1 de 1...</div>
+  <video id="reproductor" controls playsinline></video>
+
+  <script>
+    const videos = [
+      "villablino.mp4"
+    ];
+
+    let indice = 0;
+    const videoEl = document.getElementById("reproductor");
+    const estadoEl = document.getElementById("estado");
+
+    function cargarVideo(i) {
+      indice = i;
+      videoEl.src = encodeURI(videos[indice]);
+      estadoEl.textContent = "Reproduciendo " + (indice + 1) + " de " + videos.length + ": " + videos[indice];
+    }
+
+    videoEl.addEventListener("ended", () => {
+      if (indice + 1 < videos.length) {
+        cargarVideo(indice + 1);
+        videoEl.play().catch(() => {});
+      } else {
+        estadoEl.textContent = "Reproducción completada (1 de 1).";
+      }
+    });
+
+    cargarVideo(0);
+  </script>
+</body>
+</html>
