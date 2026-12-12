@@ -32,12 +32,14 @@
   </style>
 </head>
 <body>
-  <div class="info" id="estado">Cargando vídeo 1 de 1...</div>
+  <div class="info" id="estado">Cargando vídeo 1 de 3...</div>
   <video id="reproductor" controls playsinline></video>
 
   <script>
     const videos = [
-      "muferga.mp4"
+      "muferga.mp4",
+      "muferga 2.mp4",
+      "muferga 3.mp4"
     ];
 
     let indice = 0;
@@ -55,7 +57,7 @@
         cargarVideo(indice + 1);
         videoEl.play().catch(() => {});
       } else {
-        estadoEl.textContent = "Reproducción completada (1 de 1).";
+        estadoEl.textContent = "Reproducción completada (3 de 3).";
       }
     });
 
