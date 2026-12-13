@@ -1,65 +1,191 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vídeos de Mora la Nova</title>
-  <style>
-    body {
-      margin: 0;
-      background: #111;
-      color: #fff;
-      font-family: system-ui, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      gap: 14px;
-      padding: 16px;
-      box-sizing: border-box;
-    }
-    video {
-      width: 100%;
-      max-width: 900px;
-      border-radius: 10px;
-      background: #000;
-    }
-    .info {
-      font-size: 0.95rem;
-      opacity: 0.9;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17232b">
+<title>12-70 · La cerveza minera de Laciana</title>
+<style>
+:root{--ink:#17232b;--ink2:#22343e;--gold:#d5a84c;--paper:#f2eee5;--muted:#c4c9c8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#111a20;color:var(--paper);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
+a{color:inherit}
+header{background:linear-gradient(120deg,rgba(13,25,32,.96),rgba(22,39,48,.88)),repeating-linear-gradient(0deg,transparent 0 28px,rgba(255,255,255,.025) 29px 30px);border-bottom:4px solid var(--gold)}
+.topline{padding:14px 5vw;border-bottom:1px solid #ffffff20;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+.hero{max-width:1180px;margin:auto;padding:62px 5vw 58px}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.5rem,7vw,5.6rem);line-height:.98;margin:14px 0 22px;letter-spacing:-.045em}
+h1 span{display:block;color:var(--gold);font-size:.42em;letter-spacing:.12em;margin-top:18px}
+.intro{max-width:850px;color:#e0e3df;font-size:1.08rem}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;padding:11px 18px;border:1px solid var(--gold);border-radius:3px;font-weight:650}
+.btn.primary{background:var(--gold);color:#18242b}.btn.home-link{background:var(--gold)!important;color:#17232b!important;border:2px solid #f3d48b!important;font-weight:800;padding:13px 20px;box-shadow:0 3px 12px #0008}.btn.home-link:hover{background:#f0c66e!important;transform:translateY(-2px)}
+main{max-width:1280px;margin:auto;padding:38px 5vw 80px}
+section{margin:0 0 64px;scroll-margin-top:20px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.eyebrow{color:var(--gold);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.1;margin:5px 0}
+.lead{color:var(--muted);margin:8px 0 0;max-width:720px}
+.player-wrap{background:#05090c;border:1px solid #52616a;border-radius:8px;padding:12px}
+video{display:block;width:100%;max-height:68vh;background:#000;border-radius:4px}
+.player-status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;padding:10px 4px 2px}
+.playlist{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.playlist button,.filters button{background:#24343d;color:var(--paper);border:1px solid #53616a;padding:8px 13px;border-radius:3px;cursor:pointer}
+.playlist button.active,.filters button.active{background:var(--gold);color:#17232b;border-color:var(--gold);font-weight:700}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.search{background:#1b2a32;border:1px solid #53616a;color:white;padding:10px 13px;border-radius:3px;min-width:min(100%,260px);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
+.tile{margin:0;background:#1a2931;border:1px solid #344650;border-radius:5px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s}
+.tile:hover{transform:translateY(-3px);border-color:var(--gold)}
+.tile img{width:100%;height:175px;object-fit:cover;display:block;background:#0a1115;color:var(--muted)}
+.tile figcaption{padding:10px 12px;font-size:.88rem;line-height:1.35}
+.tile figcaption small{display:block;color:#aeb9bd;margin-top:4px}
+.empty{color:var(--muted);padding:24px 0}
+.note{font-size:.88rem;color:#c2c9c9;background:#1a2931;border-left:3px solid var(--gold);padding:12px 15px;margin-top:18px}
+footer{background:#0b1216;border-top:1px solid #344650;padding:28px 5vw;color:#aeb9bd;text-align:center;font-size:.88rem}
+footer a{color:var(--gold)}
+#lightbox{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;padding:24px;z-index:5}
+#lightbox.open{display:flex}
+#lightbox img{max-width:min(1100px,95vw);max-height:82vh;object-fit:contain;box-shadow:0 10px 50px #000}
+#lightbox button{position:absolute;top:18px;right:22px;background:#1b2a32;color:white;border:1px solid #aaa;padding:8px 13px;font-size:1.1rem;cursor:pointer}
+@media(max-width:600px){.hero{padding-top:42px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile img{height:125px}.tile figcaption{font-size:.78rem;padding:8px}}
+</style>
 </head>
 <body>
-  <div class="info" id="estado">Cargando vídeo 1 de 1...</div>
-  <video id="reproductor" controls playsinline></video>
+<header>
+  <div class="topline"><span>Patrimonio minero · Cultura ferroviaria</span><span>Villaseca de Laciana · León</span></div>
+  <div class="hero">
+    <div class="kicker">Un encuentro con la memoria minera</div>
+    <h1>12-70<span>La cerveza minera de Laciana</span></h1>
+    <p class="intro">En Villaseca de Laciana, en pleno Valle de Laciana (León), la cerveza 12-70 nació de una idea muy especial: dar una nueva vida a un lugar ligado durante generaciones al carbón y rendir homenaje a quienes trabajaron en la mina. El proyecto recuperó parte de las antiguas instalaciones del Grupo Minero Lumajo, un complejo con más de cien años de historia, para convertirlo en una fábrica de cerveza artesanal.</p>
+    <p class="intro">El nombre 12-70 mira también a la historia del valle: recuerda el año 1270, cuando Alfonso X otorgó a Laciana su Carta Puebla, origen de su conocido sobrenombre de «Valle de la Libertad». Aquí la memoria minera no es un simple decorado: está presente en los edificios, los antiguos espacios de trabajo y los túneles, y en el espíritu de una iniciativa que quiso mantener vivo el vínculo con la comarca.</p>
+    <p class="intro">Y para quienes sentimos pasión por los trenes, la visita tenía un atractivo añadido. La minería y el ferrocarril caminaron juntos durante décadas: las vías y los trenes mineros permitían mover el carbón, las vagonetas y las tolvas formaban parte de aquel paisaje de trabajo. Poder contemplar esos recuerdos, conocer las instalaciones y descubrir cómo se elabora la cerveza fue una experiencia fantástica. Nos recibieron de maravilla, nos lo explicaron todo con cercanía, cariño y cerveza fria, y pasamos un día estupendo que recordamos con una sonrisa.</p>
+    <div class="hero-actions"><a class="btn primary" href="#galeria">Ver la galería</a><a class="btn" href="#videos">Ver vídeo</a><a class="btn home-link" href="./index.html">← VOLVER A RINCONES DEL FERROCARRIL</a><a class="btn" href="https://www.docesetenta.com/" target="_blank" rel="noopener">Web de 12-70 ↗</a></div>
+  </div>
+</header>
+<main>
+<section id="videos">
+  <div class="section-head"><div><div class="eyebrow">Audiovisual</div><h2>Vídeos del museo</h2><p class="lead">El reproductor enlaza los vídeos uno detrás de otro.</p></div></div>
+  <div class="player-wrap">
+    <video id="reproductor" controls playsinline preload="metadata"></video>
+    <div class="player-status"><span id="estado" aria-live="polite">Preparando vídeo 1 de 1.</span><span>La reproducción continúa automáticamente al terminar cada vídeo.</span></div>
+    <div class="playlist" id="playlist">
+      <button type="button" data-index="0" class="active">Vídeo 1</button>
+    </div>
+  </div>
+<section id="galeria">
+  <div class="section-head"><div><div class="eyebrow">Archivo fotográfico</div><h2>Galería de la visita</h2><p class="lead">Un recorrido en imágenes por la memoria minera, los trenes y vagones, las instalaciones recuperadas y el proceso artesanal de elaboración de 12-70.</p></div><div id="contador" class="eyebrow"></div></div>
+  <div class="filters">
+    <button type="button" class="active" data-filter="todas">Todas</button>
+    <button type="button" data-filter="mineria">Memoria minera</button>
+    <button type="button" data-filter="ferrocarril">Trenes mineros</button>
+    <button type="button" data-filter="fabrica">La fábrica</button>
+    <button type="button" data-filter="cerveza">La cerveza</button>
+    <button type="button" data-filter="detalles">Detalles</button>
+    <input class="search" id="busqueda" type="search" placeholder="Buscar una fotografía…" aria-label="Buscar una fotografía">
+  </div>
+  <div class="grid" id="galeria-grid"></div>
+  
+</section>
+<div style="text-align:center;margin:10px 0 55px"><a class="btn home-link" href="./index.html">← VOLVER A LA PÁGINA PRINCIPAL</a></div>
+</main>
 
-  <script>
-    const videos = [
-      "cerveza 1270.mp4"
-    ];
+<footer><p>Rincones del Ferrocarril · Un viaje con mi hermano por el patrimonio ferroviario y minero</p>
+        <p>Texto introductorio elaborado a partir de información pública sobre 12-70 y el Valle de Laciana.</p>
+    <nav class="footer-links" aria-label="Información legal">
+      <a href="legal.html#aviso-legal">Aviso legal</a>
+      <a href="legal.html#privacidad">Política de privacidad</a>
+      <a href="legal.html#cookies">Política de cookies</a>
+    </nav>
+</footer>
 
-    let indice = 0;
-    const videoEl = document.getElementById("reproductor");
-    const estadoEl = document.getElementById("estado");
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button type="button" id="cerrar" aria-label="Cerrar imagen">Cerrar ✕</button><img id="ampliada" alt=""></div>
+<script>
+const videos = ["cerveza 1270.mp4"];
+const videoEl = document.getElementById("reproductor");
+const estadoEl = document.getElementById("estado");
+const botonesVideo = [...document.querySelectorAll("#playlist button")];
+let indiceVideo = 0;
+function cargarVideo(i, reproducir=false) {
+  indiceVideo = i;
+  videoEl.src = encodeURI(videos[i]);
+  estadoEl.textContent = `Vídeo ${i+1} de ${videos.length}: ${videos[i]}`;
+  botonesVideo.forEach((b,n)=>b.classList.toggle("active",n===i));
+  videoEl.load();
+  if(reproducir) videoEl.play().catch(()=>{});
+}
+videoEl.addEventListener("ended",()=>{
+  if(indiceVideo+1<videos.length) cargarVideo(indiceVideo+1,true);
+  else estadoEl.textContent = "Reproducción completada (1 de 1).";
+});
+botonesVideo.forEach(b=>b.addEventListener("click",()=>cargarVideo(Number(b.dataset.index),true)));
+cargarVideo(0);
 
-    function cargarVideo(i) {
-      indice = i;
-      videoEl.src = encodeURI(videos[indice]);
-      estadoEl.textContent = "Reproduciendo " + (indice + 1) + " de " + videos.length + ": " + videos[indice];
-    }
-
-    videoEl.addEventListener("ended", () => {
-      if (indice + 1 < videos.length) {
-        cargarVideo(indice + 1);
-        videoEl.play().catch(() => {});
-      } else {
-        estadoEl.textContent = "Reproducción completada (1 de 1).";
-      }
-    });
-
-    cargarVideo(0);
-  </script>
+const imagenes = [
+  "auricular de telefono antiguo.jpeg",
+  "cambio de via.jpeg",
+  "cervezas artesanas.jpeg",
+  "concasseur de grano.jpeg",
+  "dintel puerta compresor.jpeg",
+  "dintel puerta lampisteria.jpeg",
+  "intalaciones pozo lumajo.jpeg",
+  "logo 12-70 2.jpeg",
+  "logo 12-70.jpeg",
+  "panel 12-70.jpeg",
+  "puerta mina 2.jpeg",
+  "puerta mina.jpeg",
+  "sala de coccion.jpeg",
+  "tanque fermentador.jpeg",
+  "tanques de elaboracion.jpeg",
+  "tanques fermentadores.jpeg",
+  "tirador de cerveza 1270.jpeg",
+  "tolva carbon logo 2.jpeg",
+  "tolva carbon logo 3.jpeg",
+  "tolva carbon logo.jpeg",
+  "vagon de mineros 2.jpg",
+  "vagon de mineros 3.jpg",
+  "vagon de mineros y tolva de carbon 2.jpg",
+  "vagon de mineros y tolva de carbon 3.jpeg",
+  "vagon de mineros y tolva de carbon.jpg",
+  "vagon de mineros.jpg",
+];
+function categoria(nombre){
+ const n=nombre.toLowerCase();
+ if(n.includes("vagon")||n.includes("tolva")||n.includes("cambio de via")) return "ferrocarril";
+ if(n.includes("puerta mina")||n.includes("pozo lumajo")||n.includes("lampisteria")||n.includes("compresor")) return "mineria";
+ if(n.includes("sala de coccion")||n.includes("tanque")||n.includes("tanques")||n.includes("concasseur")) return "fabrica";
+ if(n.includes("cerveza")||n.includes("tirador")||n.includes("logo 12-70")) return "cerveza";
+ return "detalles";
+}
+const grid=document.getElementById("galeria-grid");
+const contador=document.getElementById("contador");
+const busqueda=document.getElementById("busqueda");
+let filtro="todas";
+function dibujar(){
+ const q=busqueda.value.trim().toLocaleLowerCase("es");
+ const visibles=imagenes.filter(nombre=>(filtro==="todas"||categoria(nombre)===filtro)&&nombre.toLocaleLowerCase("es").includes(q));
+ grid.innerHTML="";
+ contador.textContent=`${visibles.length} de ${imagenes.length} fotografías`;
+ visibles.forEach(nombre=>{
+  const fig=document.createElement("figure");fig.className="tile";
+  const img=document.createElement("img");img.src=encodeURI("1270/"+nombre);img.alt="Fotografía de la visita a 12-70";img.loading="lazy";
+  img.onerror=()=>{img.alt="No se ha podido cargar esta fotografía";img.title="Comprueba que el archivo existe y que el navegador admite este formato (HEIC puede no ser compatible).";};
+  const cap=document.createElement("figcaption");
+   const small=document.createElement("small");small.textContent=categoria(nombre).replace("mineria","Memoria minera").replace("ferrocarril","Trenes mineros").replace("fabrica","La fábrica").replace("cerveza","La cerveza").replace("detalles","Detalles");
+  cap.appendChild(small);fig.append(img,cap);
+  fig.addEventListener("click",()=>{document.getElementById("ampliada").src=img.src;document.getElementById("ampliada").alt="Fotografía de la visita a 12-70";document.getElementById("lightbox").classList.add("open");});
+  grid.appendChild(fig);
+ });
+ if(!visibles.length)grid.innerHTML='<p class="empty">No se han encontrado fotografías.</p>';
+}
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{filtro=b.dataset.filter;document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("active",x===b));dibujar();}));
+busqueda.addEventListener("input",dibujar);
+function cerrar(){document.getElementById("lightbox").classList.remove("open");}
+document.getElementById("cerrar").addEventListener("click",cerrar);
+document.getElementById("lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")cerrar();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar();});
+dibujar();
+</script>
 </body>
 </html>

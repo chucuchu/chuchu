@@ -60,7 +60,7 @@ footer a{color:var(--gold)}
     <h1>MUFERGA<span>Museo del Ferrocarril de Galicia</span></h1>
     <p class="intro">En Monforte de Lemos, el Museo del Ferrocarril de Galicia conserva y divulga la memoria ferroviaria. Inaugurado en 2001 en antiguas instalaciones ferroviarias de Renfe, reúne locomotoras, coches de viajeros, vagones, vehículos de servicio y numerosos objetos que cuentan la evolución técnica y humana del ferrocarril.</p>
     <p class="intro">Entre sus espacios destaca la histórica rotonda ferroviaria, una construcción en forma de herradura con vías radiales y puente giratorio, vinculada al antiguo depósito de locomotoras de Monforte. Esta galería reúne fotografías de vehículos, instalaciones, maquetas y detalles del museo que visitamos en el 2024.</p>
-    <div class="hero-actions"><a class="btn primary" href="#galeria">Ver la galería</a><a class="btn" href="#videos">Ver los vídeos</a><a class="btn" href="https://muferga.es/" target="_blank" rel="noopener">Web oficial MUFERGA ↗</a></div>
+    <div class="hero-actions"><a class="btn primary" href="#galeria">Ver la galería</a><a class="btn" href="#videos">Ver los vídeos</a><a class="btn home-link" href="./index.html">← VOLVER A RINCONES DEL FERROCARRIL</a><a class="btn" href="https://muferga.es/" target="_blank" rel="noopener">Web oficial MUFERGA ↗</a></div>
   </div>
 </header>
 <main>
@@ -90,8 +90,18 @@ footer a{color:var(--gold)}
   <div class="grid" id="galeria-grid"></div>
   
 </section>
+<div style="text-align:center;margin:10px 0 55px"><a class="btn home-link" href="./index.html">← VOLVER A LA PÁGINA PRINCIPAL</a></div>
 </main>
-<footer>Galería fotográfica del MUFERGA · <a href="https://muferga.es/" target="_blank" rel="noopener">muferga.es</a><br>Texto introductorio basado en la información pública del museo.</footer>
+
+<footer><p>Rincones del Ferrocarril · Un viaje con mi hermano por el patrimonio ferroviario</p>
+        <p>Texto introductorio basado en la información pública del museo.</p>
+    <nav class="footer-links" aria-label="Información legal">
+      <a href="legal.html#aviso-legal">Aviso legal</a>
+      <a href="legal.html#privacidad">Política de privacidad</a>
+      <a href="legal.html#cookies">Política de cookies</a>
+    </nav>
+</footer>
+
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button type="button" id="cerrar" aria-label="Cerrar imagen">Cerrar ✕</button><img id="ampliada" alt=""></div>
 <script>
 const videos = ["muferga.mp4", "muferga 2.mp4", "muferga 3.mp4"];
@@ -214,7 +224,7 @@ const imagenes = [
 function categoria(nombre){
  const n=nombre.toLowerCase();
  if(n.includes("mikado")||n.includes("yeye")||n.includes("mazinguer")||n.includes("inglesa")||n.includes("motor pegaso")||n.includes("furgon taller")) return "locomotoras";
- if(n.includes("coche")||n.includes("vagon")||n.includes("bogie")||n.includes("butacas")||n.includes("billete")) return "coches";
+ if(n.includes("coche")||n.includes("vagon")||n.includes("bogie")||n.includes("butacas")) return "coches";
  if(n.includes("maqueta")) return "maquetas";
  if(n.includes("sala ")||n.includes("estacion")||n.includes("instalacion")||n.includes("rotonda")||n.includes("taquilla")||n.includes("chiquitren")||n.includes("paseo en tren")) return "instalaciones";
  return "objetos";
