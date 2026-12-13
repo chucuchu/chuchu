@@ -1,67 +1,252 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vídeos de Muferga</title>
-  <style>
-    body {
-      margin: 0;
-      background: #111;
-      color: #fff;
-      font-family: system-ui, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      gap: 14px;
-      padding: 16px;
-      box-sizing: border-box;
-    }
-    video {
-      width: 100%;
-      max-width: 900px;
-      border-radius: 10px;
-      background: #000;
-    }
-    .info {
-      font-size: 0.95rem;
-      opacity: 0.9;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17232b">
+<title>MUFERGA · Galería ferroviaria</title>
+<style>
+:root{--ink:#17232b;--ink2:#22343e;--gold:#d5a84c;--paper:#f2eee5;--muted:#c4c9c8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#111a20;color:var(--paper);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
+a{color:inherit}
+header{background:linear-gradient(120deg,rgba(13,25,32,.96),rgba(22,39,48,.88)),repeating-linear-gradient(0deg,transparent 0 28px,rgba(255,255,255,.025) 29px 30px);border-bottom:4px solid var(--gold)}
+.topline{padding:14px 5vw;border-bottom:1px solid #ffffff20;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+.hero{max-width:1180px;margin:auto;padding:62px 5vw 58px}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.5rem,7vw,5.6rem);line-height:.98;margin:14px 0 22px;letter-spacing:-.045em}
+h1 span{display:block;color:var(--gold);font-size:.42em;letter-spacing:.12em;margin-top:18px}
+.intro{max-width:850px;color:#e0e3df;font-size:1.08rem}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;padding:11px 18px;border:1px solid var(--gold);border-radius:3px;font-weight:650}
+.btn.primary{background:var(--gold);color:#18242b}
+main{max-width:1280px;margin:auto;padding:38px 5vw 80px}
+section{margin:0 0 64px;scroll-margin-top:20px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.eyebrow{color:var(--gold);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.1;margin:5px 0}
+.lead{color:var(--muted);margin:8px 0 0;max-width:720px}
+.player-wrap{background:#05090c;border:1px solid #52616a;border-radius:8px;padding:12px}
+video{display:block;width:100%;max-height:68vh;background:#000;border-radius:4px}
+.player-status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;padding:10px 4px 2px}
+.playlist{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.playlist button,.filters button{background:#24343d;color:var(--paper);border:1px solid #53616a;padding:8px 13px;border-radius:3px;cursor:pointer}
+.playlist button.active,.filters button.active{background:var(--gold);color:#17232b;border-color:var(--gold);font-weight:700}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.search{background:#1b2a32;border:1px solid #53616a;color:white;padding:10px 13px;border-radius:3px;min-width:min(100%,260px);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
+.tile{margin:0;background:#1a2931;border:1px solid #344650;border-radius:5px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s}
+.tile:hover{transform:translateY(-3px);border-color:var(--gold)}
+.tile img{width:100%;height:175px;object-fit:cover;display:block;background:#0a1115;color:var(--muted)}
+.tile figcaption{padding:10px 12px;font-size:.88rem;line-height:1.35}
+.tile figcaption small{display:block;color:#aeb9bd;margin-top:4px}
+.empty{color:var(--muted);padding:24px 0}
+.note{font-size:.88rem;color:#c2c9c9;background:#1a2931;border-left:3px solid var(--gold);padding:12px 15px;margin-top:18px}
+footer{background:#0b1216;border-top:1px solid #344650;padding:28px 5vw;color:#aeb9bd;text-align:center;font-size:.88rem}
+footer a{color:var(--gold)}
+#lightbox{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;padding:24px;z-index:5}
+#lightbox.open{display:flex}
+#lightbox img{max-width:min(1100px,95vw);max-height:82vh;object-fit:contain;box-shadow:0 10px 50px #000}
+#lightbox button{position:absolute;top:18px;right:22px;background:#1b2a32;color:white;border:1px solid #aaa;padding:8px 13px;font-size:1.1rem;cursor:pointer}
+@media(max-width:600px){.hero{padding-top:42px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile img{height:125px}.tile figcaption{font-size:.78rem;padding:8px}}
+</style>
 </head>
 <body>
-  <div class="info" id="estado">Cargando vídeo 1 de 3...</div>
-  <video id="reproductor" controls playsinline></video>
+<header>
+  <div class="topline"><span>Patrimonio ferroviario · Galicia</span><span>Monforte de Lemos · Lugo</span></div>
+  <div class="hero">
+    <div class="kicker">Un viaje por la historia del tren</div>
+    <h1>MUFERGA<span>Museo del Ferrocarril de Galicia</span></h1>
+    <p class="intro">En Monforte de Lemos, el Museo del Ferrocarril de Galicia conserva y divulga la memoria ferroviaria. Inaugurado en 2001 en antiguas instalaciones ferroviarias de Renfe, reúne locomotoras, coches de viajeros, vagones, vehículos de servicio y numerosos objetos que cuentan la evolución técnica y humana del ferrocarril.</p>
+    <p class="intro">Entre sus espacios destaca la histórica rotonda ferroviaria, una construcción en forma de herradura con vías radiales y puente giratorio, vinculada al antiguo depósito de locomotoras de Monforte. Esta galería reúne fotografías de vehículos, instalaciones, maquetas y detalles del museo.</p>
+    <div class="hero-actions"><a class="btn primary" href="#galeria">Ver la galería</a><a class="btn" href="#videos">Ver los vídeos</a><a class="btn" href="https://muferga.es/" target="_blank" rel="noopener">Web oficial MUFERGA ↗</a></div>
+  </div>
+</header>
+<main>
+<section id="videos">
+  <div class="section-head"><div><div class="eyebrow">Audiovisual</div><h2>Vídeos del museo</h2><p class="lead">El reproductor enlaza los tres vídeos uno detrás de otro, como en la página original.</p></div></div>
+  <div class="player-wrap">
+    <video id="reproductor" controls playsinline preload="metadata"></video>
+    <div class="player-status"><span id="estado" aria-live="polite">Preparando vídeo 1 de 3…</span><span>La reproducción continúa automáticamente al terminar cada vídeo.</span></div>
+    <div class="playlist" id="playlist">
+      <button type="button" data-index="0" class="active">Vídeo 1</button>
+      <button type="button" data-index="1">Vídeo 2</button>
+      <button type="button" data-index="2">Vídeo 3</button>
+    </div>
+  </div>
+</section>
+<section id="galeria">
+  <div class="section-head"><div><div class="eyebrow">Archivo fotográfico</div><h2>Galería de imágenes</h2><p class="lead">Una selección de fotografías de locomotoras, coches históricos, instalaciones, maquetas y objetos ferroviarios.</p></div><div id="contador" class="eyebrow"></div></div>
+  <div class="filters">
+    <button type="button" class="active" data-filter="todas">Todas</button>
+    <button type="button" data-filter="locomotoras">Locomotoras</button>
+    <button type="button" data-filter="coches">Coches y vagones</button>
+    <button type="button" data-filter="maquetas">Maquetas</button>
+    <button type="button" data-filter="instalaciones">Instalaciones</button>
+    <button type="button" data-filter="objetos">Objetos y otros</button>
+    <input class="search" id="busqueda" type="search" placeholder="Buscar una fotografía…" aria-label="Buscar una fotografía">
+  </div>
+  <div class="grid" id="galeria-grid"></div>
+  <p class="note">Importante para publicar en GitHub Pages: coloca este archivo en la misma carpeta que las fotografías y los tres MP4. Los nombres se han escrito respetando mayúsculas, minúsculas, espacios y extensiones. Las fotografías se cargan desde la carpeta muferga. El listado incluye los archivos JPG y los tres PNG que aparecen en tu inventario.</p>
+</section>
+</main>
+<footer>Galería fotográfica del MUFERGA · <a href="https://muferga.es/" target="_blank" rel="noopener">muferga.es</a><br>Texto introductorio basado en la información pública del museo.</footer>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button type="button" id="cerrar" aria-label="Cerrar imagen">Cerrar ✕</button><img id="ampliada" alt=""></div>
+<script>
+const videos = ["muferga.mp4", "muferga 2.mp4", "muferga 3.mp4"];
+const videoEl = document.getElementById("reproductor");
+const estadoEl = document.getElementById("estado");
+const botonesVideo = [...document.querySelectorAll("#playlist button")];
+let indiceVideo = 0;
+function cargarVideo(i, reproducir=false) {
+  indiceVideo = i;
+  videoEl.src = encodeURI(videos[i]);
+  estadoEl.textContent = `Vídeo ${i+1} de ${videos.length}: ${videos[i]}`;
+  botonesVideo.forEach((b,n)=>b.classList.toggle("active",n===i));
+  videoEl.load();
+  if(reproducir) videoEl.play().catch(()=>{});
+}
+videoEl.addEventListener("ended",()=>{
+  if(indiceVideo+1<videos.length) cargarVideo(indiceVideo+1,true);
+  else estadoEl.textContent = "Reproducción completada (3 de 3).";
+});
+botonesVideo.forEach(b=>b.addEventListener("click",()=>cargarVideo(Number(b.dataset.index),true)));
+cargarVideo(0);
 
-  <script>
-    const videos = [
-      "muferga.mp4",
-      "muferga 2.mp4",
-      "muferga 3.mp4"
-    ];
-
-    let indice = 0;
-    const videoEl = document.getElementById("reproductor");
-    const estadoEl = document.getElementById("estado");
-
-    function cargarVideo(i) {
-      indice = i;
-      videoEl.src = encodeURI(videos[indice]);
-      estadoEl.textContent = "Reproduciendo " + (indice + 1) + " de " + videos.length + ": " + videos[indice];
-    }
-
-    videoEl.addEventListener("ended", () => {
-      if (indice + 1 < videos.length) {
-        cargarVideo(indice + 1);
-        videoEl.play().catch(() => {});
-      } else {
-        estadoEl.textContent = "Reproducción completada (3 de 3).";
-      }
-    });
-
-    cargarVideo(0);
-  </script>
+const imagenes = [
+  "billete chiquitren 2.jpg",
+  "billete chiquitren.jpg",
+  "bogie 2.jpg",
+  "Bomba a vapor.jpg",
+  "butacas 2.jpg",
+  "butacas.jpg",
+  "chiquitren 2.jpg",
+  "chiquitren.jpg",
+  "coche cafeteria-lavabo.jpg",
+  "coche cama CIWL YFt-4675 2.jpg",
+  "coche cama CIWL YFt-4675.jpg",
+  "coche madera reg ferrocarriles n13 2.jpg",
+  "coche madera reg ferrocarriles n13 3.jpg",
+  "coche madera reg ferrocarriles n13 4.jpg",
+  "coche madera reg ferrocarriles n13 5.jpg",
+  "coche madera reg ferrocarriles n13 6.jpg",
+  "coche madera reg ferrocarriles n13 7.jpg",
+  "coche madera reg ferrocarriles n13 8.png",
+  "coche madera reg ferrocarriles n13 int 10.jpg",
+  "coche madera reg ferrocarriles n13 int 11.jpg",
+  "coche madera reg ferrocarriles n13 int 12.jpg",
+  "coche madera reg ferrocarriles n13 int 13.jpg",
+  "coche madera reg ferrocarriles n13 int 14.jpg",
+  "coche madera reg ferrocarriles n13 int 15.jpg",
+  "coche madera reg ferrocarriles n13 int 2.jpg",
+  "coche madera reg ferrocarriles n13 int 3.jpg",
+  "coche madera reg ferrocarriles n13 int 4.jpg",
+  "coche madera reg ferrocarriles n13 int 5.jpg",
+  "coche madera reg ferrocarriles n13 int 6.jpg",
+  "coche madera reg ferrocarriles n13 int 7.jpg",
+  "coche madera reg ferrocarriles n13 int 9.jpg",
+  "coche madera reg ferrocarriles n13 int.jpg",
+  "coche madera reg ferrocarriles n13.jpg",
+  "cuadro de mandos locomotora.jpg",
+  "cuadro mandos locomotora 2.jpg",
+  "diego 2.jpg",
+  "diego.png",
+  "en un vagon clasico.jpg",
+  "estacion chiquitren muferga 2.jpg",
+  "estacion chiquitren muferga.jpg",
+  "farol 2.jpg",
+  "farol.jpg",
+  "furgon taller serie 305.176.jpg",
+  "inglesa serie 7700.jpg",
+  "instalacion exterior.jpg",
+  "juguetes de tren.jpg",
+  "juguetes tren 2.jpg",
+  "juguetes tren 3.jpg",
+  "lampara aceite.jpg",
+  "locomotora mazinguer.jpg",
+  "locomotora YEYE y Mazinguer.jpg",
+  "maqueta 10.jpg",
+  "maqueta 11.jpg",
+  "maqueta 2.jpg",
+  "maqueta 3.jpg",
+  "maqueta 4.jpg",
+  "maqueta 5.jpg",
+  "maqueta 6.jpg",
+  "maqueta 7.jpg",
+  "maqueta 8.jpg",
+  "maqueta 9.jpg",
+  "maqueta barco.png",
+  "maqueta confederacion 242F.jpg",
+  "maqueta draisina.jpg",
+  "maqueta rotonda 2.jpg",
+  "maqueta rotonda 3.jpg",
+  "maqueta rotonda 4.jpg",
+  "maqueta rotonda 5.jpg",
+  "maqueta.jpg",
+  "marilyn 1812.jpg",
+  "mesa de enclavamientos.jpg",
+  "mikado 141F 2.jpg",
+  "mikado 141F 3.jpg",
+  "mikado 141F 3.png",
+  "mikado 141F 4.jpg",
+  "mikado 141F.jpg",
+  "motor pegaso.jpg",
+  "panel de control antiguo.jpg",
+  "panel de control.jpg",
+  "panel locomotoras.jpg",
+  "papa.jpg",
+  "paseo en tren 2.jpg",
+  "paseo en tren.jpg",
+  "Pegasin o MEME 2.jpg",
+  "Pegasin o MEME 301.jpg",
+  "recreacion taquilla.jpg",
+  "sala control trafico 2.jpg",
+  "sala control trafico 3.jpg",
+  "sala control trafico 4.jpg",
+  "sala control trafico.jpg",
+  "semaforo.jpg",
+  "vagon pasajeros tren interior.jpg",
+  "vagoneta traccion manual.jpg",
+  "vias chiquitren.jpg",
+  "YEYE serie 308.jpg",
+];
+function categoria(nombre){
+ const n=nombre.toLowerCase();
+ if(n.includes("mikado")||n.includes("yeye")||n.includes("mazinguer")||n.includes("inglesa")||n.includes("motor pegaso")||n.includes("furgon taller")) return "locomotoras";
+ if(n.includes("coche")||n.includes("vagon")||n.includes("bogie")||n.includes("butacas")||n.includes("billete")) return "coches";
+ if(n.includes("maqueta")) return "maquetas";
+ if(n.includes("sala ")||n.includes("estacion")||n.includes("instalacion")||n.includes("rotonda")||n.includes("taquilla")||n.includes("chiquitren")||n.includes("paseo en tren")) return "instalaciones";
+ return "objetos";
+}
+const grid=document.getElementById("galeria-grid");
+const contador=document.getElementById("contador");
+const busqueda=document.getElementById("busqueda");
+let filtro="todas";
+function dibujar(){
+ const q=busqueda.value.trim().toLocaleLowerCase("es");
+ const visibles=imagenes.filter(nombre=>(filtro==="todas"||categoria(nombre)===filtro)&&nombre.toLocaleLowerCase("es").includes(q));
+ grid.innerHTML="";
+ contador.textContent=`${visibles.length} de ${imagenes.length} fotografías`;
+ visibles.forEach(nombre=>{
+  const fig=document.createElement("figure");fig.className="tile";
+  const img=document.createElement("img");img.src=encodeURI("muferga/"+nombre);img.alt=nombre;img.loading="lazy";
+  img.onerror=()=>{img.alt=`No se puede mostrar: ${nombre}`;img.title="Comprueba que el archivo existe y que el navegador admite este formato (HEIC puede no ser compatible).";};
+  const cap=document.createElement("figcaption");cap.textContent=nombre;
+  const small=document.createElement("small");small.textContent=categoria(nombre).replace("locomotoras","Locomotoras").replace("coches","Coches y vagones").replace("maquetas","Maquetas").replace("instalaciones","Instalaciones").replace("objetos","Objetos y otros");
+  cap.appendChild(small);fig.append(img,cap);
+  fig.addEventListener("click",()=>{document.getElementById("ampliada").src=img.src;document.getElementById("ampliada").alt=nombre;document.getElementById("lightbox").classList.add("open");});
+  grid.appendChild(fig);
+ });
+ if(!visibles.length)grid.innerHTML='<p class="empty">No se han encontrado fotografías.</p>';
+}
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{filtro=b.dataset.filter;document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("active",x===b));dibujar();}));
+busqueda.addEventListener("input",dibujar);
+function cerrar(){document.getElementById("lightbox").classList.remove("open");}
+document.getElementById("cerrar").addEventListener("click",cerrar);
+document.getElementById("lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")cerrar();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar();});
+dibujar();
+</script>
 </body>
 </html>
