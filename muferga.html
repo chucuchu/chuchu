@@ -232,8 +232,8 @@ function dibujar(){
   const fig=document.createElement("figure");fig.className="tile";
   const img=document.createElement("img");img.src=encodeURI("muferga/"+nombre);img.alt=nombre;img.loading="lazy";
   img.onerror=()=>{img.alt=`No se puede mostrar: ${nombre}`;img.title="Comprueba que el archivo existe y que el navegador admite este formato (HEIC puede no ser compatible).";};
-  const cap=document.createElement("figcaption");cap.textContent=nombre;
-  const small=document.createElement("small");small.textContent=categoria(nombre).replace("locomotoras","Locomotoras").replace("coches","Coches y vagones").replace("maquetas","Maquetas").replace("instalaciones","Instalaciones").replace("objetos","Objetos y otros");
+  const cap=document.createElement("figcaption");
+   const small=document.createElement("small");small.textContent=categoria(nombre).replace("locomotoras","Locomotoras").replace("coches","Coches y vagones").replace("maquetas","Maquetas").replace("instalaciones","Instalaciones").replace("objetos","Objetos y otros");
   cap.appendChild(small);fig.append(img,cap);
   fig.addEventListener("click",()=>{document.getElementById("ampliada").src=img.src;document.getElementById("ampliada").alt=nombre;document.getElementById("lightbox").classList.add("open");});
   grid.appendChild(fig);
