@@ -1,65 +1,294 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vídeos del tren minero Samuño</title>
-  <style>
-    body {
-      margin: 0;
-      background: #111;
-      color: #fff;
-      font-family: system-ui, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      gap: 14px;
-      padding: 16px;
-      box-sizing: border-box;
-    }
-    video {
-      width: 100%;
-      max-width: 900px;
-      border-radius: 10px;
-      background: #000;
-    }
-    .info {
-      font-size: 0.95rem;
-      opacity: 0.9;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17232b">
+<title>Ecomuseo Minero del Valle de Samuño · Patrimonio ferroviario y minero</title>
+<style>
+:root{--ink:#17232b;--ink2:#22343e;--gold:#d5a84c;--paper:#f2eee5;--muted:#c4c9c8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#111a20;color:var(--paper);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
+a{color:inherit}
+header{background:linear-gradient(120deg,rgba(13,25,32,.96),rgba(22,39,48,.88)),repeating-linear-gradient(0deg,transparent 0 28px,rgba(255,255,255,.025) 29px 30px);border-bottom:4px solid var(--gold)}
+.topline{padding:14px 5vw;border-bottom:1px solid #ffffff20;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+.hero{max-width:1180px;margin:auto;padding:62px 5vw 58px}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.5rem,7vw,5.6rem);line-height:.98;margin:14px 0 22px;letter-spacing:-.045em}
+h1 span{display:block;color:var(--gold);font-size:.42em;letter-spacing:.12em;margin-top:18px}
+.intro{max-width:none;width:100%;color:#e0e3df;font-size:1.08rem;text-align:justify;text-justify:inter-word}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;padding:11px 18px;border:1px solid var(--gold);border-radius:3px;font-weight:650}
+.btn.primary{background:var(--gold);color:#18242b}
+.btn.special{background:#233742;color:#f7dfb0;border:2px solid var(--gold);font-weight:750}
+.btn.special:hover{background:#2c4654}
+.btn.home-link{background:var(--gold)!important;color:#17232b!important;border:2px solid #f3d48b!important;font-weight:800;padding:13px 20px;box-shadow:0 3px 12px #0008}
+.btn.home-link:hover{background:#f0c66e!important;transform:translateY(-2px)}
+main{max-width:1280px;margin:auto;padding:38px 5vw 80px}
+section{margin:0 0 64px;scroll-margin-top:20px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.eyebrow{color:var(--gold);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.1;margin:5px 0}
+.lead{color:var(--muted);margin:8px 0 0;max-width:720px}
+.player-wrap{background:#05090c;border:1px solid #52616a;border-radius:8px;padding:12px}
+video{display:block;width:100%;max-height:68vh;background:#000;border-radius:4px}
+.player-status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;padding:10px 4px 2px}
+.playlist{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.playlist button,.filters button{background:#24343d;color:var(--paper);border:1px solid #53616a;padding:8px 13px;border-radius:3px;cursor:pointer}
+.playlist button.active,.filters button.active{background:var(--gold);color:#17232b;border-color:var(--gold);font-weight:700}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.search{background:#1b2a32;border:1px solid #53616a;color:white;padding:10px 13px;border-radius:3px;min-width:min(100%,260px);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
+.tile{margin:0;background:#1a2931;border:1px solid #344650;border-radius:5px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s}
+.tile:hover{transform:translateY(-3px);border-color:var(--gold)}
+.tile img{width:100%;height:175px;object-fit:cover;display:block;background:#0a1115;color:var(--muted)}
+.tile figcaption{padding:10px 12px;font-size:.88rem;line-height:1.35}
+.tile figcaption small{display:block;color:#aeb9bd;margin-top:4px}
+.empty{color:var(--muted);padding:24px 0}
+footer{background:#0b1216;border-top:1px solid #344650;padding:28px 5vw;color:#aeb9bd;text-align:center;font-size:.88rem}
+footer a{color:var(--gold)}
+#lightbox{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;padding:24px;z-index:5}
+#lightbox.open{display:flex}
+#lightbox img{max-width:min(1100px,95vw);max-height:82vh;object-fit:contain;box-shadow:0 10px 50px #000}
+#lightbox button{position:absolute;top:18px;right:22px;background:#1b2a32;color:white;border:1px solid #aaa;padding:8px 13px;font-size:1.1rem;cursor:pointer}
+@media(max-width:600px){.hero{padding-top:42px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile img{height:125px}.tile figcaption{font-size:.78rem;padding:8px}}
+</style>
 </head>
 <body>
-  <div class="info" id="estado">Cargando vídeo 1 de 1...</div>
-  <video id="reproductor" controls playsinline></video>
+<header>
+  <div class="topline"><span>Patrimonio ferroviario y minero · Asturias</span><span>Langreo · Ciaño · La Nueva</span></div>
+  <div class="hero">
+    <div class="kicker">Ferrocarril subterráneo y conjunto histórico industrial</div>
+    <h1>Valle de Samuño<span>Ecomuseo Minero y Pozo San Luis</span></h1>
+    <p class="intro">Situado en el concejo asturiano de Langreo, el Ecomuseo Minero del Valle de Samuño propone un viaje inolvidable al corazón de la historia hullera de Asturias. El recorrido parte en tren desde la estación de El Cadavíu, remonta el valle siguiendo la antigua traza de Carbones de La Nueva y se adentra en la montaña a través del Socavón Emilia hasta alcanzar la primera planta del Pozo San Luis, a 32 metros de profundidad.</p>
+    <p class="intro">Tras ascender por la caña del pozo en una jaula minera hasta la superficie, el visitante descubre uno de los conjuntos industriales mejor conservados de las cuencas mineras, declarado Bien de Interés Cultural. En esta galería se documentan las locomotoras de vapor, diésel y aire comprimido, los vagones y vagonetas, la casa de máquinas, la fragua, la carpintería, los vestuarios y las históricas dependencias médicas y hospitalarias.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#galeria">Ver la galería</a>
+      <a class="btn" href="#videos">Ver vídeo</a>
+      <a class="btn home-link" href="./index.html">← VOLVER A RINCONES DEL FERROCARRIL</a>
+    </div>
+  </div>
+</header>
+<main>
+<section id="videos">
+  <div class="section-head"><div><div class="eyebrow">Audiovisual</div><h2>Vídeo del recorrido</h2><p class="lead">Video de la visita al tren minero del Valle de Samuño y al complejo del Pozo San Luis.</p></div></div>
+  <div class="player-wrap">
+    <video id="reproductor" controls playsinline preload="metadata"></video>
+    <div class="player-status"><span id="estado" aria-live="polite">Preparando vídeo 1 de 3.</span><span>Reproducción directa de samunio.mp4.</span></div>
+    <div class="playlist" id="playlist">
+      <button type="button" data-index="0" class="active">samunio.mp4</button>
+      <button type="button" data-index="0" class="active">samunio 2.mp4</button>
+      <button type="button" data-index="0" class="active">samunio 3.mp4</button>
+    </div>
+  </div>
+</section>
+<section id="galeria">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Archivo fotográfico</div>
+      <h2>Galería del Ecomuseo y Pozo San Luis</h2>
+      <p class="lead">Filtra por ámbito del museo o busca por nombre de archivo.</p>
+    </div>
+    <div id="contador" class="eyebrow"></div>
+  </div>
+  <div class="filters">
+    <button type="button" class="active" data-filter="todas">Todas</button>
+    <button type="button" data-filter="trenes">Trenes y locomotoras</button>
+    <button type="button" data-filter="pozo">Pozo San Luis y mina</button>
+    <button type="button" data-filter="talleres">Talleres y maquinaria</button>
+    <button type="button" data-filter="medico">Botiquín y hospital</button>
+    <input class="search" id="busqueda" type="search" placeholder="Buscar una fotografía…" aria-label="Buscar una fotografía">
+  </div>
+  <div class="grid" id="galeria-grid"></div>
+</section>
+<div style="text-align:center;margin:10px 0 55px">
+  <a class="btn home-link" href="./index.html">← VOLVER A LA PÁGINA PRINCIPAL</a>
+</div>
+</main>
 
-  <script>
-    const videos = [
-      "samunio.mp4"
-    ];
+<footer>
+  <p>Rincones del Ferrocarril · Un viaje con mi hermano por el patrimonio ferroviario</p>
+  <p>Ecomuseo Minero del Valle de Samuño y Pozo San Luis (Langreo, Asturias).</p>
+  <nav class="footer-links" aria-label="Información legal">
+    <a href="legal.html#aviso-legal">Aviso legal</a>
+    <a href="legal.html#privacidad">Política de privacidad</a>
+    <a href="legal.html#cookies">Política de cookies</a>
+  </nav>
+</footer>
 
-    let indice = 0;
-    const videoEl = document.getElementById("reproductor");
-    const estadoEl = document.getElementById("estado");
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button type="button" id="cerrar" aria-label="Cerrar imagen">Cerrar ✕</button><img id="ampliada" alt=""></div>
+<script>
+const videos = ["samunio.mp4"];
+const videoEl = document.getElementById("reproductor");
+const estadoEl = document.getElementById("estado");
+const botonesVideo = [...document.querySelectorAll("#playlist button")];
+let indiceVideo = 0;
+function cargarVideo(i, reproducir=false) {
+  indiceVideo = i;
+  videoEl.src = encodeURI(videos[i]);
+  estadoEl.textContent = `Vídeo ${i+1} de ${videos.length}: ${videos[i]}`;
+  botonesVideo.forEach((b,n)=>b.classList.toggle("active",n===i));
+  videoEl.load();
+  if(reproducir) videoEl.play().catch(()=>{});
+}
+videoEl.addEventListener("ended",()=>{
+  estadoEl.textContent = "Reproducción completada (1 de 1).";
+});
+botonesVideo.forEach(b=>b.addEventListener("click",()=>cargarVideo(Number(b.dataset.index),true)));
+cargarVideo(0);
 
-    function cargarVideo(i) {
-      indice = i;
-      videoEl.src = encodeURI(videos[indice]);
-      estadoEl.textContent = "Reproduciendo " + (indice + 1) + " de " + videos.length + ": " + videos[indice];
-    }
+const imagenes = [
+"antigua consulta medica.webp",
+"antigua consulta médica infantil.webp",
+"Antigua estación de tren de Mieres 2.webp",
+"Antigua estación de tren de Mieres 3.webp",
+"Antigua estación de tren de Mieres 4.webp",
+"Antigua estación de tren de Mieres.webp",
+"Antigua locomotora FM 102 3.webp",
+"Antigua locomotora FM 102 4.webp",
+"Antigua locomotora FM 102.webp",
+"Antigua sala de curas.webp",
+"antiguo cuadro de control minero.webp",
+"antiguo laboratorio medico.webp",
+"Antiguo motor eléctrico industrial minero.webp",
+"antiguo taller de forja.webp",
+"azulejos de mineria.webp",
+"banco de carpintero antiguo.webp",
+"baños y duchas de vestuario.webp",
+"Bobina de cable de mina.webp",
+"Cabina de locomotora de vapor.webp",
+"camilla médica de emergencia.webp",
+"cargador de lamparas mineras.webp",
+"compresor worthington estacion industrial 2.webp",
+"compresor worthington estacion industrial.webp",
+"consulta médica antigua.webp",
+"cuadro electrico industrial antiguo.webp",
+"ducha industrial azulejos blancos.webp",
+"duchas industriales antiguas.webp",
+"Edificio Carbones de la Nueva.webp",
+"El Camino del Carbón.webp",
+"Estación hidroeléctrica pozo san luis.webp",
+"fragua de herrero tradicional.webp",
+"gabinete médico antiguo.webp",
+"Generador hidroeléctrico AEG.webp",
+"habitación de consulta médica abandonada.webp",
+"habitación de hospital antiguo.webp",
+"herrería antigua con yunque y herramientas.webp",
+"indicador de profundidad de mina.webp",
+"interior de cabina de locomotora de vapor.webp",
+"Jaula de extracción minera.webp",
+"locomotora de vapor antigua (1).webp",
+"locomotora de vapor antigua.webp",
+"Locomotora de vapor número 1.webp",
+"Locomotora de vapor PEPE 2.webp",
+"Locomotora de vapor PEPE 3.webp",
+"Locomotora de vapor PEPE 4.webp",
+"Locomotora de vapor PEPE 5.webp",
+"Locomotora de vapor PEPE 6.webp",
+"Locomotora de vapor PEPE 7.webp",
+"Locomotora de vapor PEPE.webp",
+"Locomotora de vapor SHE 11 2.webp",
+"Locomotora de vapor SHE 11.webp",
+"locomotora de vapor y tractor diesel.webp",
+"locomotora de vapor.webp",
+"Locomotora diésel minera.webp",
+"locomotora diésel verde y roja.webp",
+"Locomotora industrial verde de vapor.webp",
+"Locomotora minera de aire comprimido (1).webp",
+"Locomotora minera de aire comprimido.webp",
+"Locomotora minera Ferrit DLP50F 2.webp",
+"Locomotora minera Ferrit DLP50F.webp",
+"Maquinaria de extracción minera.webp",
+"motor eléctrico industrial antiguo.webp",
+"museo médico histórico.webp",
+"Pozo San Luis Asturias.webp",
+"Pozo San Luis de Langreo (1).webp",
+"Pozo San Luis de Langreo (2).webp",
+"Pozo San Luis de Langreo (3).webp",
+"Pozo San Luis de Langreo.webp",
+"Pozo San Luis de Samaño.webp",
+"Pozo San Luis Langreo (1).webp",
+"Pozo San Luis Langreo.webp",
+"Pozo San Luis Sama de Langreo.webp",
+"Pozo San Luis.webp",
+"quirófano histórico del hospital de san juan de dios.webp",
+"reloj de estación de ferrocarril.webp",
+"Sala de máquinas de la central hidráulica de El Corchado.webp",
+"taller de carpintería tradicional.webp",
+"telégrafo de órdenes de mina.webp",
+"tren minero de eco-museo del valle de samuño.webp",
+"tren minero del Ecomuseo Minero Valle de Samuño (1).webp",
+"Tren minero del Ecomuseo Minero Valle de Samuño (2).webp",
+"Tren minero del Ecomuseo Minero Valle de Samuño (3).webp",
+"Tren minero del Ecomuseo Minero Valle de Samuño (4).webp",
+"Tren minero del Ecomuseo Minero Valle de Samuño (5).webp",
+"Tren minero del Ecomuseo Minero Valle de Samuño.webp",
+"tren minero Ecomuseo Minero Valle de Samuño.webp",
+"Túnel de mina subterránea.webp",
+"túnel minero pozo san luis.webp",
+"vagon minero antiguo de exposicion.webp",
+"Vagoneta minera tolva neumática.webp",
+"vagón cargador minero sobre vías.webp",
+"vagón minero Ecomuseo Minero Valle de Samuño 2.webp",
+"vagón minero Ecomuseo Minero Valle de Samuño 3.webp",
+"vagón minero Ecomuseo Minero Valle de Samuño 4.webp",
+"vagón minero Ecomuseo Minero Valle de Samuño.webp",
+"vestuario de mina con cestas colgadas.webp",
+"Volquete minero antiguo.webp",
+];
 
-    videoEl.addEventListener("ended", () => {
-      if (indice + 1 < videos.length) {
-        cargarVideo(indice + 1);
-        videoEl.play().catch(() => {});
-      } else {
-        estadoEl.textContent = "Reproducción completada (1 de 1).";
-      }
+function categoria(nombre){
+  const n = nombre.toLowerCase();
+  if (n.includes("locomotora") || n.includes("tren minero") || n.includes("vagón") || n.includes("vagon") || n.includes("vagoneta") || n.includes("volquete") || n.includes("estación de tren") || n.includes("reloj de estación") || n.includes("camino del carbón")) return "trenes";
+  if (n.includes("médic") || n.includes("medic") || n.includes("curas") || n.includes("camilla") || n.includes("hospital") || n.includes("quirófano")) return "medico";
+  if (n.includes("pozo san luis") || n.includes("túnel") || n.includes("jaula") || n.includes("profundidad") || n.includes("telégrafo") || n.includes("carbón") || n.includes("carbones") || n.includes("azulejos") || n.includes("vestuario") || n.includes("ducha") || n.includes("lamparas")) return "pozo";
+  return "talleres";
+}
+
+function etiquetaCategoria(cat){
+  switch(cat){
+    case "trenes": return "Trenes, locomotoras y vagones";
+    case "medico": return "Botiquín y museo médico";
+    case "pozo": return "Pozo San Luis e interior de mina";
+    default: return "Talleres, centrales y maquinaria";
+  }
+}
+
+const grid=document.getElementById("galeria-grid");
+const contador=document.getElementById("contador");
+const busqueda=document.getElementById("busqueda");
+let filtro="todas";
+
+function dibujar(){
+  const q=busqueda.value.trim().toLocaleLowerCase("es");
+  const visibles=imagenes.filter(nombre=>(filtro==="todas"||categoria(nombre)===filtro)&&nombre.toLocaleLowerCase("es").includes(q));
+  grid.innerHTML="";
+  contador.textContent=`${visibles.length} de ${imagenes.length} fotografías`;
+  visibles.forEach(nombre=>{
+    const fig=document.createElement("figure");fig.className="tile";
+    const img=document.createElement("img");img.src=encodeURI("samunio/"+nombre);img.alt=nombre.replace(/\.webp$/i,"");img.loading="lazy";
+    img.onerror=()=>{img.alt="No se ha podido cargar esta fotografía";img.title="Comprueba que el archivo existe en la subcarpeta samunio.";};
+    const cap=document.createElement("figcaption");
+    const small=document.createElement("small");small.textContent=etiquetaCategoria(categoria(nombre));
+    cap.appendChild(small);fig.append(img,cap);
+    fig.addEventListener("click",()=>{
+      document.getElementById("ampliada").src=img.src;
+      document.getElementById("ampliada").alt=nombre.replace(/\.webp$/i,"");
+      document.getElementById("lightbox").classList.add("open");
     });
+    grid.appendChild(fig);
+  });
+  if(!visibles.length)grid.innerHTML='<p class="empty">No se han encontrado fotografías.</p>';
+}
 
-    cargarVideo(0);
-  </script>
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{filtro=b.dataset.filter;document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("active",x===b));dibujar();}));
+busqueda.addEventListener("input",dibujar);
+function cerrar(){document.getElementById("lightbox").classList.remove("open");}
+document.getElementById("cerrar").addEventListener("click",cerrar);
+document.getElementById("lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")cerrar();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar();});
+dibujar();
+</script>
 </body>
 </html>
