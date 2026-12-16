@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17232b">
+<title>Museo del Tren de Aranda de Duero · Patrimonio ferroviario</title>
+<style>
+:root{--ink:#17232b;--ink2:#22343e;--gold:#d5a84c;--paper:#f2eee5;--muted:#c4c9c8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#111a20;color:var(--paper);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
+a{color:inherit}
+header{background:linear-gradient(120deg,rgba(13,25,32,.96),rgba(22,39,48,.88)),repeating-linear-gradient(0deg,transparent 0 28px,rgba(255,255,255,.025) 29px 30px);border-bottom:4px solid var(--gold)}
+.topline{padding:14px 5vw;border-bottom:1px solid #ffffff20;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+.hero{max-width:1180px;margin:auto;padding:62px 5vw 58px}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.5rem,7vw,5.6rem);line-height:.98;margin:14px 0 22px;letter-spacing:-.045em}
+h1 span{display:block;color:var(--gold);font-size:.42em;letter-spacing:.12em;margin-top:18px}
+.intro{max-width:850px;color:#e0e3df;font-size:1.08rem}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;padding:11px 18px;border:1px solid var(--gold);border-radius:3px;font-weight:650}
+.btn.primary{background:var(--gold);color:#18242b}
+.btn.home-link{background:var(--gold)!important;color:#17232b!important;border:2px solid #f3d48b!important;font-weight:800;padding:13px 20px;box-shadow:0 3px 12px #0008}
+.btn.home-link:hover{background:#f0c66e!important;transform:translateY(-2px)}
+main{max-width:1280px;margin:auto;padding:38px 5vw 80px}
+section{margin:0 0 64px;scroll-margin-top:20px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.eyebrow{color:var(--gold);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.1;margin:5px 0}
+.lead{color:var(--muted);margin:8px 0 0;max-width:720px}
+.player-wrap{background:#05090c;border:1px solid #52616a;border-radius:8px;padding:12px}
+video{display:block;width:100%;max-height:68vh;background:#000;border-radius:4px}
+.player-status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;padding:10px 4px 2px}
+.playlist{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.playlist button,.filters button{background:#24343d;color:var(--paper);border:1px solid #53616a;padding:8px 13px;border-radius:3px;cursor:pointer}
+.playlist button.active,.filters button.active{background:var(--gold);color:#17232b;border-color:var(--gold);font-weight:700}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.search{background:#1b2a32;border:1px solid #53616a;color:white;padding:10px 13px;border-radius:3px;min-width:min(100%,260px);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
+.tile{margin:0;background:#1a2931;border:1px solid #344650;border-radius:5px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s}
+.tile:hover{transform:translateY(-3px);border-color:var(--gold)}
+.tile img{width:100%;height:175px;object-fit:cover;display:block;background:#0a1115;color:var(--muted)}
+.tile figcaption{padding:10px 12px;font-size:.88rem;line-height:1.35}
+.tile figcaption small{display:block;color:#aeb9bd;margin-top:4px}
+.empty{color:var(--muted);padding:24px 0}
+footer{background:#0b1216;border-top:1px solid #344650;padding:28px 5vw;color:#aeb9bd;text-align:center;font-size:.88rem}
+footer a{color:var(--gold)}
+#lightbox{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;padding:24px;z-index:5}
+#lightbox.open{display:flex}
+#lightbox img{max-width:min(1100px,95vw);max-height:82vh;object-fit:contain;box-shadow:0 10px 50px #000}
+#lightbox button{position:absolute;top:18px;right:22px;background:#1b2a32;color:white;border:1px solid #aaa;padding:8px 13px;font-size:1.1rem;cursor:pointer}
+@media(max-width:600px){.hero{padding-top:42px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile img{height:125px}.tile figcaption{font-size:.78rem;padding:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline"><span>Patrimonio ferroviario · Ribera del Duero</span><span>Aranda de Duero · Estación Chelva</span></div>
+  <div class="hero">
+    <div class="kicker">Memoria ferroviaria y raíces familiares</div>
+    <h1>Aranda de Duero<span>Museo del Tren en la antigua estación Chelva</span></h1>
+    <p class="intro">En la antigua estación de Aranda de Duero-Chelva —vinculada a la histórica línea Valladolid-Ariza e impulsada desde 1998 por la Asociación Arandina de Amigos del Tren— el Museo del Tren reúne locomotoras, material rodante, señales, uniformes, maquetas y objetos ferroviarios que mantienen viva la memoria del ferrocarril en plena Ribera del Duero.</p>
+    <p class="intro">Para nosotros este lugar tiene un componente sentimental muy especial: Aranda queda muy cerca del pueblo de mi madre, de modo que cada visita y cada fotografía compartida con mi hermano unen la pasión por el tren con nuestras raíces familiares, la tierra de nuestra historia y el recuerdo de los caminos que siempre nos llevan de vuelta a casa.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#galeria">Ver la galería</a>
+      <a class="btn" href="#videos">Ver vídeo</a>
+      <a class="btn home-link" href="./index.html">← VOLVER A RINCONES DEL FERROCARRIL</a>
+    </div>
+  </div>
+</header>
+<main>
+<section id="videos">
+  <div class="section-head"><div><div class="eyebrow">Audiovisual</div><h2>Vídeo del recorrido</h2><p class="lead">Grabación de la visita al Museo del Tren de Aranda de Duero.</p></div></div>
+  <div class="player-wrap">
+    <video id="reproductor" controls playsinline preload="metadata"></video>
+    <div class="player-status"><span id="estado" aria-live="polite">Preparando vídeo 1 de 1.</span><span>Reproducción directa de aranda.mp4.</span></div>
+    <div class="playlist" id="playlist">
+      <button type="button" data-index="0" class="active">aranda.mp4</button>
+    </div>
+  </div>
+</section>
+<section id="galeria">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Archivo fotográfico</div>
+      <h2>Galería del Museo del Tren</h2>
+      <p class="lead">Filtra por categoría de piezas o busca por nombre de archivo.</p>
+    </div>
+    <div id="contador" class="eyebrow"></div>
+  </div>
+  <div class="filters">
+    <button type="button" class="active" data-filter="todas">Todas</button>
+    <button type="button" data-filter="material">Locomotoras, tractores y material</button>
+    <button type="button" data-filter="estacion">Estación, instalaciones y recreaciones</button>
+    <button type="button" data-filter="utillaje">Utillaje, iluminación y máquinas</button>
+    <button type="button" data-filter="maquetas">Maquetas</button>
+    <button type="button" data-filter="objetos">Objetos y recuerdos</button>
+    <input class="search" id="busqueda" type="search" placeholder="Buscar una fotografía…" aria-label="Buscar una fotografía">
+  </div>
+  <div class="grid" id="galeria-grid"></div>
+</section>
+<div style="text-align:center;margin:10px 0 55px">
+  <a class="btn home-link" href="./index.html">← VOLVER A LA PÁGINA PRINCIPAL</a>
+</div>
+</main>
+
+<footer>
+  <p>Rincones del Ferrocarril · Un viaje con mi hermano por el patrimonio ferroviario</p>
+  <p>Museo del Tren de Aranda de Duero · Cerca del pueblo de nuestra madre.</p>
+  <nav class="footer-links" aria-label="Información legal">
+    <a href="legal.html#aviso-legal">Aviso legal</a>
+    <a href="legal.html#privacidad">Política de privacidad</a>
+    <a href="legal.html#cookies">Política de cookies</a>
+  </nav>
+</footer>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button type="button" id="cerrar" aria-label="Cerrar imagen">Cerrar ✕</button><img id="ampliada" alt=""></div>
+<script>
+const videos = ["aranda.mp4"];
+const videoEl = document.getElementById("reproductor");
+const estadoEl = document.getElementById("estado");
+const botonesVideo = [...document.querySelectorAll("#playlist button")];
+let indiceVideo = 0;
+function cargarVideo(i, reproducir=false) {
+  indiceVideo = i;
+  videoEl.src = encodeURI(videos[i]);
+  estadoEl.textContent = `Vídeo ${i+1} de ${videos.length}: ${videos[i]}`;
+  botonesVideo.forEach((b,n)=>b.classList.toggle("active",n===i));
+  videoEl.load();
+  if(reproducir) videoEl.play().catch(()=>{});
+}
+videoEl.addEventListener("ended",()=>{
+  estadoEl.textContent = "Reproducción completada (1 de 1).";
+});
+botonesVideo.forEach(b=>b.addEventListener("click",()=>cargarVideo(Number(b.dataset.index),true)));
+cargarVideo(0);
+
+const imagenes = [
+"Bascula de facturacion.webp",
+"baul.webp",
+"bomba de incendios manual.webp",
+"calzador.webp",
+"carro de equipajes.webp",
+"elementos ferroviarios.webp",
+"escudo de españa franquista.webp",
+"escudo y parchis.webp",
+"fogonero 2.webp",
+"fogonero.webp",
+"herramientas.webp",
+"instalaciones exteriores 2.webp",
+"instalaciones exteriores.webp",
+"lamparas y faroles.webp",
+"locomotora de maniobras 10321 1.webp",
+"locomotora de maniobras 10321 2.webp",
+"locomotora de maniobras 10321 3.webp",
+"locomotora de maniobras 10321 4.webp",
+"locomotora de maniobras 10321 5.webp",
+"locomotora de maniobras 10321 6.webp",
+"locomotora de maniobras 10321 int.webp",
+"maqueta 1.webp",
+"maqueta 2.webp",
+"maqueta locomotora 1.webp",
+"maqueta locomotora 2.webp",
+"maquina de vapor semifija.webp",
+"maquina de vapor vertical.webp",
+"mesa de enclavamientos.webp",
+"penitente y cruz.webp",
+"puesto de jefe de estacion.webp",
+"puesto de mandos.webp",
+"recreacion de taquilla.webp",
+"recreacion escena de epoca.webp",
+"reloj.webp",
+"Tractor de maniobras serie 303 1.webp",
+"Tractor de maniobras serie 303 2.webp",
+"triciclo de carga.webp",
+"vagon cerrado de mercancias J-300000.webp",
+];
+
+function categoria(nombre){
+  const n = nombre.toLowerCase();
+  if (n.includes("locomotora") || n.includes("tractor") || n.includes("vagon") || n.includes("maquina de vapor")) return "material";
+  if (n.includes("instalaciones exteriores") || n.includes("mesa de enclavamientos") || n.includes("puesto de jefe") || n.includes("puesto de mandos") || n.includes("recreacion") || n.includes("bascula") || n.includes("carro de equipajes") || n.includes("triciclo")) return "estacion";
+  if (n.includes("maqueta")) return "maquetas";
+  if (n.includes("fogonero") || n.includes("herramientas") || n.includes("lamparas") || n.includes("reloj") || n.includes("bomba de incendios") || n.includes("calzador") || n.includes("elementos ferroviarios")) return "utillaje";
+  return "objetos";
+}
+
+function etiquetaCategoria(cat){
+  switch(cat){
+    case "material": return "Locomotoras, tractores y material";
+    case "estacion": return "Estación, instalaciones y recreaciones";
+    case "maquetas": return "Maquetas";
+    case "utillaje": return "Utillaje, iluminación y máquinas";
+    default: return "Objetos y recuerdos";
+  }
+}
+
+const grid=document.getElementById("galeria-grid");
+const contador=document.getElementById("contador");
+const busqueda=document.getElementById("busqueda");
+let filtro="todas";
+
+function dibujar(){
+  const q=busqueda.value.trim().toLocaleLowerCase("es");
+  const visibles=imagenes.filter(nombre=>(filtro==="todas"||categoria(nombre)===filtro)&&nombre.toLocaleLowerCase("es").includes(q));
+  grid.innerHTML="";
+  contador.textContent=`${visibles.length} de ${imagenes.length} fotografías`;
+  visibles.forEach(nombre=>{
+    const fig=document.createElement("figure");fig.className="tile";
+    const img=document.createElement("img");img.src=encodeURI("aranda/"+nombre);img.alt=nombre.replace(/\\.webp$/i,"");img.loading="lazy";
+    img.onerror=()=>{img.alt="No se ha podido cargar esta fotografía";img.title="Comprueba que el archivo existe en la subcarpeta aranda.";};
+    const cap=document.createElement("figcaption");
+    const small=document.createElement("small");small.textContent=etiquetaCategoria(categoria(nombre));
+    cap.appendChild(small);fig.append(img,cap);
+    fig.addEventListener("click",()=>{
+      document.getElementById("ampliada").src=img.src;
+      document.getElementById("ampliada").alt=nombre.replace(/\\.webp$/i,"");
+      document.getElementById("lightbox").classList.add("open");
+    });
+    grid.appendChild(fig);
+  });
+  if(!visibles.length)grid.innerHTML='<p class="empty">No se han encontrado fotografías.</p>';
+}
+
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{filtro=b.dataset.filter;document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("active",x===b));dibujar();}));
+busqueda.addEventListener("input",dibujar);
+function cerrar(){document.getElementById("lightbox").classList.remove("open");}
+document.getElementById("cerrar").addEventListener("click",cerrar);
+document.getElementById("lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")cerrar();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar();});
+dibujar();
+</script>
+</body>
+</html>
