@@ -275,7 +275,7 @@ function dibujar(){
   contador.textContent=`${visibles.length} de ${imagenes.length} fotografías`;
   visibles.forEach(nombre=>{
     const fig=document.createElement("figure");fig.className="tile";
-    const img=document.createElement("img");img.src=encodeURI("Azpeitia/"+nombre);img.alt=nombre.replace(/\.webp$/i,"");img.loading="lazy";
+    const img=document.createElement("img");img.src=encodeURI("azpeitia/"+nombre);img.alt=nombre.replace(/\.webp$/i,"");img.loading="lazy";
     img.onerror=()=>{img.alt="No se ha podido cargar esta fotografía";img.title="Comprueba que el archivo existe en la subcarpeta Azpeitia.";};
     const cap=document.createElement("figcaption");
     const small=document.createElement("small");small.textContent=etiquetaCategoria(categoria(nombre));
