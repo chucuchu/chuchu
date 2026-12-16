@@ -39,4 +39,261 @@ video{display:block;width:100%;max-height:68vh;background:#000;border-radius:4px
 .playlist button.active,.filters button.active{background:var(--gold);color:#17232b;border-color:var(--gold);font-weight:700}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .search{background:#1b2a32;border:1px solid #53616a;color:white;padding:10px 13px;border-radius:3px;min-width:min(100%,260px);font:inherit}
-.grid{display:grid;
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
+.tile{margin:0;background:#1a2931;border:1px solid #344650;border-radius:5px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s}
+.tile:hover{transform:translateY(-3px);border-color:var(--gold)}
+.tile img{width:100%;height:175px;object-fit:cover;display:block;background:#0a1115;color:var(--muted)}
+.tile figcaption{padding:10px 12px;font-size:.88rem;line-height:1.35}
+.tile figcaption small{display:block;color:#aeb9bd;margin-top:4px}
+.empty{color:var(--muted);padding:24px 0}
+footer{background:#0b1216;border-top:1px solid #344650;padding:28px 5vw;color:#aeb9bd;text-align:center;font-size:.88rem}
+footer a{color:var(--gold)}
+#lightbox{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;padding:24px;z-index:5}
+#lightbox.open{display:flex}
+#lightbox img{max-width:min(1100px,95vw);max-height:82vh;object-fit:contain;box-shadow:0 10px 50px #000}
+#lightbox button{position:absolute;top:18px;right:22px;background:#1b2a32;color:white;border:1px solid #aaa;padding:8px 13px;font-size:1.1rem;cursor:pointer}
+@media(max-width:600px){.hero{padding-top:42px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile img{height:125px}.tile figcaption{font-size:.78rem;padding:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline"><span>Patrimonio ferroviario · Euskadi</span><span>Azpeitia · Valle del Urola · Vía Métrica</span></div>
+  <div class="hero">
+    <div class="kicker">Burdinbidearen Euskal Museoa · Memoria viva del ferrocarril</div>
+    <h1>Museo Vasco del Ferrocarril<span>Un viaje al corazón de la tracción vapor y la vía estrecha en Azpeitia</span></h1>
+    <p class="intro">Ubicado en las antiguas instalaciones del histórico Ferrocarril del Urola en Azpeitia (Gipuzkoa) e inaugurado en 1994, el Museo Vasco del Ferrocarril (Burdinbidearen Euskal Museoa) conserva una de las mejores colecciones ferroviarias de Europa. Sus cocheras, talleres mecánicos y vías albergan más de un siglo de historia del transporte en Euskadi, con joyas de la tracción vapor como las locomotoras Aurrera, Zugastieta o Euzkadi, elegantes automotores eléctricos y diésel, tranvías históricos de Bilbao y San Sebastián, grúas de vapor y una extraordinaria muestra de relojería ferroviaria, uniformes y maquinaria original accionada por embarrados.</p>
+    <p class="intro">Recorrer sus naves es sumergirse en el olor a carbón, vapor y aceite caliente de los antiguos talleres ferroviarios, donde cada pieza cuenta la transformación industrial y social del País Vasco. Además de contemplar el material rodante restaurado con mimo artesanal, la visita cobra vida cuando las locomotoras de vapor vuelven a encender sus hogares para remolcar los trenes históricos de madera entre Azpeitia y Lasao a lo largo del valle del Urola, ofreciendo una experiencia inolvidable para amantes del ferrocarril de todas las edades.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#galeria">Ver la galería</a>
+      <a class="btn" href="#videos">Ver vídeos</a>
+      <a class="btn special" href="https://www.museoa.euskotren.eus/" target="_blank" rel="noopener noreferrer">Web oficial del Museo ↗</a>
+      <a class="btn home-link" href="./index.html">← VOLVER A RINCONES DEL FERROCARRIL</a>
+    </div>
+  </div>
+</header>
+<main>
+<section id="videos">
+  <div class="section-head"><div><div class="eyebrow">Audiovisual</div><h2>Vídeos del recorrido</h2><p class="lead">Grabaciones entre locomotoras de vapor, talleres históricos y material preservado en Azpeitia.</p></div></div>
+  <div class="player-wrap">
+    <video id="reproductor" controls playsinline preload="metadata"></video>
+    <div class="player-status"><span id="estado" aria-live="polite">Preparando vídeo 1 de 3.</span><span>Reproducción directa de vídeos de Azpeitia.</span></div>
+    <div class="playlist" id="playlist">
+      <button type="button" data-index="0" class="active">azpeitia.mp4</button>
+      <button type="button" data-index="1">azpeitia 2.mp4</button>
+      <button type="button" data-index="2">azpeitia 3.mp4</button>
+    </div>
+  </div>
+</section>
+<section id="galeria">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Archivo fotográfico</div>
+      <h2>Galería del Museo Vasco del Ferrocarril</h2>
+      <p class="lead">Filtra por tipo de material rodante, maquetas o talleres históricos, o busca por nombre de archivo.</p>
+    </div>
+    <div id="contador" class="eyebrow"></div>
+  </div>
+  <div class="filters">
+    <button type="button" class="active" data-filter="todas">Todas</button>
+    <button type="button" data-filter="vapor">Locomotoras de vapor</button>
+    <button type="button" data-filter="electrico-diesel">Eléctricas, diésel y automotores</button>
+    <button type="button" data-filter="coches-tranvias">Coches, vagones y tranvías</button>
+    <button type="button" data-filter="maquetas">Maquetas y modelos</button>
+    <button type="button" data-filter="talleres-estaciones">Talleres, estaciones y otros</button>
+    <input class="search" id="busqueda" type="search" placeholder="Buscar una fotografía…" aria-label="Buscar una fotografía">
+  </div>
+  <div class="grid" id="galeria-grid"></div>
+</section>
+<div style="text-align:center;margin:10px 0 55px">
+  <a class="btn home-link" href="./index.html">← VOLVER A LA PÁGINA PRINCIPAL</a>
+</div>
+</main>
+
+<footer>
+  <p>Rincones del Ferrocarril · Un viaje con mi hermano por el patrimonio ferroviario</p>
+  <p>Museo Vasco del Ferrocarril (Burdinbidearen Euskal Museoa) · Azpeitia, Gipuzkoa.</p>
+  <nav class="footer-links" aria-label="Información legal">
+    <a href="legal.html#aviso-legal">Aviso legal</a>
+    <a href="legal.html#privacidad">Política de privacidad</a>
+    <a href="legal.html#cookies">Política de cookies</a>
+  </nav>
+</footer>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button type="button" id="cerrar" aria-label="Cerrar imagen">Cerrar ✕</button><img id="ampliada" alt=""></div>
+<script>
+const videos = ["azpeitia.mp4", "azpeitia 2.mp4", "azpeitia 3.mp4"];
+const videoEl = document.getElementById("reproductor");
+const estadoEl = document.getElementById("estado");
+const botonesVideo = [...document.querySelectorAll("#playlist button")];
+let indiceVideo = 0;
+function cargarVideo(i, reproducir=false) {
+  indiceVideo = i;
+  videoEl.src = encodeURI(videos[i]);
+  estadoEl.textContent = `Vídeo ${i+1} de ${videos.length}: ${videos[i]}`;
+  botonesVideo.forEach((b,n)=>b.classList.toggle("active",n===i));
+  videoEl.load();
+  if(reproducir) videoEl.play().catch(()=>{});
+}
+videoEl.addEventListener("ended",()=>{
+  estadoEl.textContent = `Reproducción completada (${indiceVideo + 1} de ${videos.length}).`;
+});
+botonesVideo.forEach(b=>b.addEventListener("click",()=>cargarVideo(Number(b.dataset.index),true)));
+cargarVideo(0);
+
+const imagenes = [
+"antigua locomotora de vapor.webp",
+"antigua publicidad.webp",
+"Antiguo tranvía verde.webp",
+"apisonadora.webp",
+"Autobús de dos pisos TSS.webp",
+"Automotor de tren Vasco Navarro.webp",
+"automotor electrico Vascongados 7 995.webp",
+"Automotor eléctrico Vasconia 7-995.webp",
+"automotor Renfe serie 9000.webp",
+"automotor vascongados 7-995.webp",
+"bateadora de vias ferreas.webp",
+"Cabina de locomotora de vapor (1).webp",
+"cabina de locomotora de vapor.webp",
+"Cabina de locomotora eléctrica.webp",
+"cabina locomotora vapor.webp",
+"Camión de bomberos antiguo AÑO 1922.webp",
+"camión de bomberos antiguo con escalera.webp",
+"Coche de pasajeros Urola CC 22.webp",
+"Controlador de tranvía o tren.webp",
+"Dresina de vía de bicicleta.webp",
+"Emblema de los Ferrocarriles Vascongados.webp",
+"escritorio antiguo con maquina de escribir.webp",
+"Estación de tren de Azpeitia (1).webp",
+"Estación de tren de Azpeitia (2).webp",
+"Estación de tren de Azpeitia.webp",
+"Estación de tren de Zumárraga.webp",
+"Grúa de vapor histórica.webp",
+"Grúa de vapor Ruston & Hornsby.webp",
+"grúa ferroviaria en puente giratorio.webp",
+"Grúa manual del Ferrocarril del Urola.webp",
+"interior de tranvía antiguo.webp",
+"interior de tren de cercanías.webp",
+"interior de vagón de tren antiguo.webp",
+"Locomotora a vapor Dorinda.webp",
+"locomotora de juguete antigua.webp",
+"Locomotora de vapor (1).webp",
+"Locomotora de vapor Azpeitia.webp",
+"locomotora de vapor Correo del Vascos.webp",
+"Locomotora de vapor del Museo Vasco del Ferrocarril.webp",
+"Locomotora de vapor española.webp",
+"locomotora de vapor Espinal.webp",
+"Locomotora de vapor Euskadi.webp",
+"Locomotora de vapor Euzkadi (1).webp",
+"Locomotora de vapor Euzkadi.webp",
+"locomotora de vapor gris (1).webp",
+"Locomotora de vapor gris.webp",
+"Locomotora de vapor industrial azul.webp",
+"locomotora de vapor número 50.webp",
+"locomotora de vapor Zorroza.webp",
+"Locomotora de vapor Zugastieta 2.webp",
+"Locomotora de vapor Zugastieta.webp",
+"Locomotora de vapor.webp",
+"Locomotora diésel Berliet.webp",
+"Locomotora diésel FEVE 1004.webp",
+"locomotora eléctrica CAF 1000.webp",
+"Locomotora eléctrica de EuskoTren.webp",
+"Locomotora eléctrica E 365 011.webp",
+"Locomotora eléctrica JŽ serie 362.webp",
+"Locomotora eléctrica SEFT 101 AEG.webp",
+"Locomotora serie 1 a 10 Ferrocarriles Vascongados.webp",
+"locomotoras antiguas en museo ferroviario.webp",
+"Maqueta de estación de tren.webp",
+"maqueta de tren automotor serie MACD 1.webp",
+"Maqueta de tren eléctrico Vascongados.webp",
+"maqueta de trenes con paisaje.webp",
+"maqueta de trenes urbanos.webp",
+"maquetas de trenes históricos.webp",
+"Modelo de tranvía de Vergara a Mecolalde.webp",
+"Museo del Ferrocarril de Madrid.webp",
+"Museo del Transporte de Bilbao.webp",
+"máquina de billetes Hugin.webp",
+"máquina fresadora antigua Urola.webp",
+"Palanca de enclavamiento ferroviario.webp",
+"Plataforma giratoria ferroviaria con gálibo.webp",
+"pulidora de suelos industrial.webp",
+"Seat 600 verde.webp",
+"sierra mecanica antigua de vaiven.webp",
+"Taladro de columna antiguo.webp",
+"Taladro vertical Aurrera.webp",
+"taller de herramientas antiguas.webp",
+"taller mecanico ferroviario antiguo.webp",
+"tranvía histórico Bilbobus U-52.webp",
+"Tranvía histórico de Buenos Aires.webp",
+"tranvía histórico restaurado.webp",
+"tren histórico Ferrocarriles Vascos.webp",
+"Vagon basculante para escoria Altos Hornos.webp",
+"Vagon de madera Eusko Tren.webp",
+"Vagon de tren antiguo Furgo.webp",
+"Vagon de tren antiguo.webp",
+"Vagones de mercancías y barricas.webp",
+"Vagones de mercancías y tolvas ferroviarias.webp",
+"Vagoneta de carga ferroviaria verde.webp",
+"Vagoneta minera.webp",
+"Vagón D-2 FEVE.webp",
+"Vagón de tren histórico.webp",
+"Vehículo de mantenimiento Renfe CTM 227.webp",
+"vitrina de modelos ferroviarios.webp",
+"vitrina de piezas ferroviarias antiguas.webp",
+];
+
+function categoria(nombre){
+  const n = nombre.toLowerCase();
+  if (n.includes("maqueta") || n.includes("modelo de tranvía") || n.includes("juguete") || n.includes("vitrina de modelos")) return "maquetas";
+  if (n.includes("vapor")) return "vapor";
+  if (n.includes("automotor") || n.includes("eléctrica") || n.includes("electrica") || n.includes("diésel") || n.includes("serie 1 a 10")) return "electrico-diesel";
+  if (n.includes("vagon") || n.includes("vagón") || n.includes("vagoneta") || n.includes("coche") || n.includes("tranvía") || n.includes("autobús") || n.includes("tren histórico") || n.includes("interior de tren")) return "coches-tranvias";
+  return "talleres-estaciones";
+}
+
+function etiquetaCategoria(cat){
+  switch(cat){
+    case "vapor": return "Tracción vapor";
+    case "electrico-diesel": return "Tracción eléctrica, diésel y automotores";
+    case "coches-tranvias": return "Coches, vagones y tranvías históricos";
+    case "maquetas": return "Maquetas y modelos a escala";
+    default: return "Talleres, estaciones y patrimonio";
+  }
+}
+
+const grid=document.getElementById("galeria-grid");
+const contador=document.getElementById("contador");
+const busqueda=document.getElementById("busqueda");
+let filtro="todas";
+
+function dibujar(){
+  const q=busqueda.value.trim().toLocaleLowerCase("es");
+  const visibles=imagenes.filter(nombre=>(filtro==="todas"||categoria(nombre)===filtro)&&nombre.toLocaleLowerCase("es").includes(q));
+  grid.innerHTML="";
+  contador.textContent=`${visibles.length} de ${imagenes.length} fotografías`;
+  visibles.forEach(nombre=>{
+    const fig=document.createElement("figure");fig.className="tile";
+    const img=document.createElement("img");img.src=encodeURI("azpeitia/"+nombre);img.alt=nombre.replace(/\.webp$/i,"");img.loading="lazy";
+    img.onerror=()=>{img.alt="No se ha podido cargar esta fotografía";img.title="Comprueba que el archivo existe en la subcarpeta azpeitia.";};
+    const cap=document.createElement("figcaption");
+    const small=document.createElement("small");small.textContent=etiquetaCategoria(categoria(nombre));
+    cap.appendChild(small);fig.append(img,cap);
+    fig.addEventListener("click",()=>{
+      document.getElementById("ampliada").src=img.src;
+      document.getElementById("ampliada").alt=nombre.replace(/\.webp$/i,"");
+      document.getElementById("lightbox").classList.add("open");
+    });
+    grid.appendChild(fig);
+  });
+  if(!visibles.length)grid.innerHTML='<p class="empty">No se han encontrado fotografías.</p>';
+}
+
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{filtro=b.dataset.filter;document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("active",x===b));dibujar();}));
+busqueda.addEventListener("input",dibujar);
+function cerrar(){document.getElementById("lightbox").classList.remove("open");}
+document.getElementById("cerrar").addEventListener("click",cerrar);
+document.getElementById("lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")cerrar();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar();});
+dibujar();
+</script>
+</body>
+</html>
