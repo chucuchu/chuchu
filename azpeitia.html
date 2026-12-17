@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17232b">
-<title>Museo Vasco del Ferrocarril · Patrimonio ferroviario</title>
+<title>Museo Vasco del Ferrocarril (Azpeitia) · Patrimonio ferroviario</title>
 <style>
 :root{--ink:#17232b;--ink2:#22343e;--gold:#d5a84c;--paper:#f2eee5;--muted:#c4c9c8}
 *{box-sizing:border-box}
@@ -57,23 +57,23 @@ footer a{color:var(--gold)}
 </head>
 <body>
 <header>
-  <div class="topline"><span>Patrimonio ferroviario · Euskadi</span><span>Azpeitia · Valle del Urola · Vía Métrica</span></div>
+  <div class="topline"><span>Patrimonio ferroviario · Gipuzkoa</span><span>Azpeitia · Lasao · Ferrocarril del Urola</span></div>
   <div class="hero">
-    <div class="kicker">Burdinbidearen Euskal Museoa · Memoria viva del ferrocarril</div>
-    <h1>Museo Vasco del Ferrocarril<span>Un viaje al corazón de la tracción vapor y la vía estrecha en Azpeitia</span></h1>
-    <p class="intro">Ubicado en las antiguas instalaciones del histórico Ferrocarril del Urola en Azpeitia (Gipuzkoa) e inaugurado en 1994, el Museo Vasco del Ferrocarril (Burdinbidearen Euskal Museoa) conserva una de las mejores colecciones ferroviarias de Europa. Sus cocheras, talleres mecánicos y vías albergan más de un siglo de historia del transporte en Euskadi, con joyas de la tracción vapor como las locomotoras Aurrera, Zugastieta o Euzkadi, elegantes automotores eléctricos y diésel, tranvías históricos de Bilbao y San Sebastián, grúas de vapor y una extraordinaria muestra de relojería ferroviaria, uniformes y maquinaria original accionada por embarrados.</p>
-    <p class="intro">Recorrer sus naves es sumergirse en el olor a carbón, vapor y aceite caliente de los antiguos talleres ferroviarios, donde cada pieza cuenta la transformación industrial y social del País Vasco. Además de contemplar el material rodante restaurado con mimo artesanal, la visita cobra vida cuando las locomotoras de vapor vuelven a encender sus hogares para remolcar los trenes históricos de madera entre Azpeitia y Lasao a lo largo del valle del Urola, ofreciendo una experiencia inolvidable para amantes del ferrocarril de todas las edades.</p>
+    <div class="kicker">Memoria viva del vapor y la vía métrica</div>
+    <h1>Museo Vasco del Ferrocarril<span>El latido histórico del antiguo Ferrocarril del Urola</span></h1>
+    <p class="intro">Ubicado en la estación, las cocheras y los talleres del desaparecido Ferrocarril del Urola en Azpeitia, el Museo Vasco del Ferrocarril abrió sus puertas en 1994 tras una intensa labor de recuperación y restauración impulsada por Euskotren y figuras clave como el historiador Juanjo Olaizola. El complejo conserva intacto el espíritu de aquella línea de vía estrecha inaugurada el 22 de febrero de 1926 —que unía Zumarraga y Zumaia— y clausurada en 1988, incluyendo su antiguo taller mecánico con uno de los conjuntos de máquina-herramienta más completos de Euskadi, la subcentral eléctrica, una valiosa colección de relojería ferroviaria y uniformes históricos, además de permitir revivir el viaje en su tren histórico de vapor a lo largo de un tramo recuperado de cinco kilómetros entre Azpeitia y Lasao.</p>
+    <p class="intro">Para nosotros, caminar entre sus locomotoras de vapor, sus coches de madera y el olor inconfundible a grasa, carbón y acero de sus talleres es mucho más que una visita a un museo: es un viaje en el tiempo compartido con mi hermano, deteniéndonos en cada placa, en cada palanca y en cada vieja cabina para imaginar las historias de quienes mantuvieron vivos estos trenes. Cada fotografía y cada vídeo de esta página guardan un pedazo de esa pasión por el ferrocarril clásico que tanto nos une y nos emociona.</p>
     <div class="hero-actions">
       <a class="btn primary" href="#galeria">Ver la galería</a>
       <a class="btn" href="#videos">Ver vídeos</a>
-      <a class="btn special" href="https://www.museoa.euskotren.eus/" target="_blank" rel="noopener noreferrer">Web oficial del Museo ↗</a>
+      <a class="btn special" href="https://museoa.euskotren.eus/" target="_blank" rel="noopener noreferrer">Web oficial del Museo ↗</a>
       <a class="btn home-link" href="./index.html">← VOLVER A RINCONES DEL FERROCARRIL</a>
     </div>
   </div>
 </header>
 <main>
 <section id="videos">
-  <div class="section-head"><div><div class="eyebrow">Audiovisual</div><h2>Vídeos del recorrido</h2><p class="lead">Grabaciones entre locomotoras de vapor, talleres históricos y material preservado en Azpeitia.</p></div></div>
+  <div class="section-head"><div><div class="eyebrow">Audiovisual</div><h2>Vídeos de la visita</h2><p class="lead">Grabaciones del recorrido y del patrimonio ferroviario conservado en el Museo Vasco del Ferrocarril de Azpeitia.</p></div></div>
   <div class="player-wrap">
     <video id="reproductor" controls playsinline preload="metadata"></video>
     <div class="player-status"><span id="estado" aria-live="polite">Preparando vídeo 1 de 3.</span><span>Reproducción directa de vídeos de Azpeitia.</span></div>
@@ -89,17 +89,16 @@ footer a{color:var(--gold)}
     <div>
       <div class="eyebrow">Archivo fotográfico</div>
       <h2>Galería del Museo Vasco del Ferrocarril</h2>
-      <p class="lead">Filtra por tipo de material rodante, maquetas o talleres históricos, o busca por nombre de archivo.</p>
+      <p class="lead">Filtra por locomotoras, vagones y tranvías, talleres y maquinaria, o maquetas y piezas históricas, o busca por nombre de archivo.</p>
     </div>
     <div id="contador" class="eyebrow"></div>
   </div>
   <div class="filters">
     <button type="button" class="active" data-filter="todas">Todas</button>
-    <button type="button" data-filter="vapor">Locomotoras de vapor</button>
-    <button type="button" data-filter="electrico-diesel">Eléctricas, diésel y automotores</button>
-    <button type="button" data-filter="coches-tranvias">Coches, vagones y tranvías</button>
-    <button type="button" data-filter="maquetas">Maquetas y modelos</button>
-    <button type="button" data-filter="talleres-estaciones">Talleres, estaciones y otros</button>
+    <button type="button" data-filter="locomotoras">Locomotoras</button>
+    <button type="button" data-filter="material">Vagones y tranvías</button>
+    <button type="button" data-filter="talleres">Talleres y maquinaria</button>
+    <button type="button" data-filter="maquetas">Maquetas y museo</button>
     <input class="search" id="busqueda" type="search" placeholder="Buscar una fotografía…" aria-label="Buscar una fotografía">
   </div>
   <div class="grid" id="galeria-grid"></div>
@@ -111,7 +110,7 @@ footer a{color:var(--gold)}
 
 <footer>
   <p>Rincones del Ferrocarril · Un viaje con mi hermano por el patrimonio ferroviario</p>
-  <p>Museo Vasco del Ferrocarril (Burdinbidearen Euskal Museoa) · Azpeitia, Gipuzkoa.</p>
+  <p>Museo Vasco del Ferrocarril (Azpeitia) · Calle Julián Elorza, 8 · Gipuzkoa.</p>
   <nav class="footer-links" aria-label="Información legal">
     <a href="legal.html#aviso-legal">Aviso legal</a>
     <a href="legal.html#privacidad">Política de privacidad</a>
@@ -238,25 +237,23 @@ const imagenes = [
 "Vagón de tren histórico.webp",
 "Vehículo de mantenimiento Renfe CTM 227.webp",
 "vitrina de modelos ferroviarios.webp",
-"vitrina de piezas ferroviarias antiguas.webp",
+"vitrina de piezas ferroviarias antiguas.webp"
 ];
 
 function categoria(nombre){
   const n = nombre.toLowerCase();
-  if (n.includes("maqueta") || n.includes("modelo de tranvía") || n.includes("juguete") || n.includes("vitrina de modelos")) return "maquetas";
-  if (n.includes("vapor")) return "vapor";
-  if (n.includes("automotor") || n.includes("eléctrica") || n.includes("electrica") || n.includes("diésel") || n.includes("serie 1 a 10")) return "electrico-diesel";
-  if (n.includes("vagon") || n.includes("vagón") || n.includes("vagoneta") || n.includes("coche") || n.includes("tranvía") || n.includes("autobús") || n.includes("tren histórico") || n.includes("interior de tren")) return "coches-tranvias";
-  return "talleres-estaciones";
+  if (n.includes("locomotora") && !n.includes("juguete")) return "locomotoras";
+  if (n.includes("taller") || n.includes("grúa") || n.includes("taladro") || n.includes("sierra") || n.includes("fresadora") || n.includes("pulidora") || n.includes("apisonadora") || n.includes("bateadora") || n.includes("palanca") || n.includes("plataforma giratoria") || n.includes("controlador") || n.includes("mantenimiento") || n.includes("dresina")) return "talleres";
+  if (n.includes("maqueta") || n.includes("vitrina") || n.includes("modelo") || n.includes("juguete") || n.includes("publicidad") || n.includes("emblema") || n.includes("escritorio") || n.includes("máquina de billetes") || n.includes("estación") || n.includes("museo")) return "maquetas";
+  return "material";
 }
 
 function etiquetaCategoria(cat){
   switch(cat){
-    case "vapor": return "Tracción vapor";
-    case "electrico-diesel": return "Tracción eléctrica, diésel y automotores";
-    case "coches-tranvias": return "Coches, vagones y tranvías históricos";
-    case "maquetas": return "Maquetas y modelos a escala";
-    default: return "Talleres, estaciones y patrimonio";
+    case "locomotoras": return "Locomotoras";
+    case "talleres": return "Talleres y maquinaria";
+    case "maquetas": return "Maquetas, estaciones y archivo";
+    default: return "Vagones, tranvías y vehículos";
   }
 }
 
