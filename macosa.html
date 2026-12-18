@@ -1,162 +1,92 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Blog sobre trenes históricos, museos ferroviarios y material conservado al aire libre.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_ES">
-  <meta property="og:site_name" content="Rincones del Ferrocarril">
-  <meta property="og:title" content="Rincones del Ferrocarril">
-  <meta property="og:description" content="Blog sobre trenes históricos, museos ferroviarios y material conservado al aire libre.">
-  <meta property="og:url" content="https://chucuchu.github.io/chuchu/">
-  <meta property="og:image" content="https://chucuchu.github.io/chuchu/macosa_1401.webp">
-  <meta property="og:image:secure_url" content="https://chucuchu.github.io/chuchu/macosa_1401.webp">
-  <meta property="og:image:type" content="image/webp">
-  <meta property="og:image:alt" content="Locomotora de vapor Mikado 141F-2240 conservada en Las Matas">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Rincones del Ferrocarril">
-  <meta name="twitter:description" content="Blog sobre trenes históricos, museos ferroviarios y material conservado al aire libre.">
-  <meta name="twitter:image" content="https://chucuchu.github.io/chuchu/macosa_1401.webp">
-  <title>Rincones del Ferrocarril</title>
-  <style>
-    :root {
-      --ink: #f2eee5;
-      --muted: #c4c9c8;
-      --paper: #111a20;
-      --card: #1a2931;
-      --rust: #e28766;
-      --gold: #d5a84c;
-      --line: #344650;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      line-height: 1.6;
-    }
-    header {
-      color: #fff;
-      background:
-        linear-gradient(120deg, rgba(13,25,32,.96), rgba(22,39,48,.88)),
-        repeating-linear-gradient(0deg, transparent 0 28px, rgba(255,255,255,.025) 29px 30px);
-      padding: 68px 22px 58px;
-      border-bottom: 4px solid var(--gold);
-    }
-    .wrap { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
-    .hero-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(300px, 40%);
-      align-items: stretch;
-      gap: 34px;
-    }
-    .hero-copy { align-self: center; }
-    .hero-photo {
-      display: block;
-      width: 100%;
-      height: 100%;
-      min-height: 330px;
-      object-fit: cover;
-      object-position: center;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      box-shadow: 0 12px 30px rgba(0,0,0,.45);
-    }
-    .eyebrow {
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: .16em;
-      font-size: .78rem;
-      font-weight: 750;
-    }
-    h1 {
-      max-width: 760px;
-      margin: 10px 0 12px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.5rem, 7vw, 5rem);
-      line-height: 1.02;
-      font-weight: 600;
-    }
-    header p { max-width: 650px; margin: 0; color: #e0e3df; font-size: 1.08rem; text-align: justify; text-justify: inter-word; }
-    main { padding: 46px 0 70px; }
-    .intro {
-      width: 100%;
-      max-width: none;
-      margin-bottom: 30px;
-      text-align: justify;
-    }
-    .intro h2 {
-      margin: 0 0 8px;
-      font: 600 clamp(1.7rem, 4vw, 2.4rem)/1.15 Georgia, "Times New Roman", serif;
-      color: var(--ink);
-    }
-    .intro p { color: var(--muted); margin: 0; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-      gap: 18px;
-    }
-    .place {
-      display: flex;
-      flex-direction: column;
-      min-height: 220px;
-      padding: 23px;
-      color: inherit;
-      text-decoration: none;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      box-shadow: 0 6px 20px rgba(0,0,0,.25);
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-    }
-    .place:hover, .place:focus-visible {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-      box-shadow: 0 12px 26px rgba(0,0,0,.4);
-      outline: none;
-    }
-    .number { color: var(--gold); font-size: .78rem; font-weight: 800; letter-spacing: .12em; }
-    .place h3 {
-      margin: 12px 0 8px;
-      font: 600 1.55rem/1.15 Georgia, "Times New Roman", serif;
-      color: var(--ink);
-    }
-    .place p { color: var(--muted); margin: 0 0 22px; font-size: .94rem; }
-    .open { margin-top: auto; color: var(--gold); font-weight: 750; font-size: .92rem; }
-    .open span { display: inline-block; transition: transform .18s ease; }
-    .place:hover .open span { transform: translateX(5px); }
-    .note {
-      margin-top: 28px;
-      padding: 16px 19px;
-      border-left: 4px solid var(--gold);
-      background: rgba(26,41,49,.75);
-      color: var(--muted);
-      font-size: .92rem;
-    }
-    footer {
-      padding: 28px 20px;
-      color: #aeb9bd;
-      background: #0b1216;
-      border-top: 1px solid var(--line);
-      text-align: center;
-      font-size: .88rem;
-    }
-    footer p { margin: 0 0 10px; }
-    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; }
-    .footer-links a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
-    .footer-links a:hover, .footer-links a:focus-visible { color: #fff; }
-    @media (max-width: 760px) {
-      .hero-layout { grid-template-columns: 1fr; gap: 24px; }
-      .hero-photo { min-height: 260px; max-height: 360px; }
-    }
-    @media (max-width: 520px) {
-      header { padding: 50px 0 42px; }
-      main { padding-top: 34px; }
-      .place { min-height: 190px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17232b">
+<meta name="description" content="Blog sobre trenes históricos, museos ferroviarios y material conservado al aire libre.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Rincones del Ferrocarril">
+<meta property="og:title" content="Macosa 1401 · Patrimonio ferroviario">
+<meta property="og:description" content="Monográfico sobre la locomotora Macosa 1401 (314-001-9) conservada en el entorno de Fuenlabrada.">
+<meta property="og:url" content="https://chucuchu.github.io/chuchu/">
+<meta property="og:image" content="https://chucuchu.github.io/chuchu/macosa_1401.webp">
+<meta property="og:image:secure_url" content="https://chucuchu.github.io/chuchu/macosa_1401.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:alt" content="Locomotora de vapor Mikado 141F-2240 conservada en Las Matas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Macosa 1401 · Patrimonio ferroviario">
+<meta name="twitter:description" content="Monográfico sobre la locomotora Macosa 1401 (314-001-9) conservada en el entorno de Fuenlabrada.">
+<meta name="twitter:image" content="https://chucuchu.github.io/chuchu/macosa_1401.webp">
+<title>Macosa 1401 · Patrimonio ferroviario</title>
+<style>
+:root{--ink:#17232b;--ink2:#22343e;--gold:#d5a84c;--paper:#f2eee5;--muted:#c4c9c8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#111a20;color:var(--paper);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
+a{color:inherit}
+header{background:linear-gradient(120deg,rgba(13,25,32,.96),rgba(22,39,48,.88)),repeating-linear-gradient(0deg,transparent 0 28px,rgba(255,255,255,.025) 29px 30px);border-bottom:4px solid var(--gold)}
+.topline{padding:14px 5vw;border-bottom:1px solid #ffffff20;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+.hero{max-width:1180px;margin:auto;padding:62px 5vw 58px}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.5rem,7vw,5.6rem);line-height:.98;margin:14px 0 22px;letter-spacing:-.045em}
+h1 span{display:block;color:var(--gold);font-size:.42em;letter-spacing:.12em;margin-top:18px}
+.intro{max-width:none;width:100%;color:#e0e3df;font-size:1.08rem;text-align:justify;text-justify:inter-word}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;padding:11px 18px;border:1px solid var(--gold);border-radius:3px;font-weight:650}
+.btn.primary{background:var(--gold);color:#18242b}
+.btn.special{background:#233742;color:#f7dfb0;border:2px solid var(--gold);font-weight:750}
+.btn.special:hover{background:#2c4654}
+.btn.home-link{background:var(--gold)!important;color:#17232b!important;border:2px solid #f3d48b!important;font-weight:800;padding:13px 20px;box-shadow:0 3px 12px #0008}
+.btn.home-link:hover{background:#f0c66e!important;transform:translateY(-2px)}
+main{max-width:1280px;margin:auto;padding:38px 5vw 80px}
+section{margin:0 0 64px;scroll-margin-top:20px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.eyebrow{color:var(--gold);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.1;margin:5px 0}
+.lead{color:var(--muted);margin:8px 0 0;max-width:720px}
+.player-wrap{background:#05090c;border:1px solid #52616a;border-radius:8px;padding:12px}
+video{display:block;width:100%;max-height:68vh;background:#000;border-radius:4px}
+.player-status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;padding:10px 4px 2px}
+.playlist{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.playlist button,.filters button{background:#24343d;color:var(--paper);border:1px solid #53616a;padding:8px 13px;border-radius:3px;cursor:pointer}
+.playlist button.active,.filters button.active{background:var(--gold);color:#17232b;border-color:var(--gold);font-weight:700}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.search{background:#1b2a32;border:1px solid #53616a;color:white;padding:10px 13px;border-radius:3px;min-width:min(100%,260px);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
+.tile{margin:0;background:#1a2931;border:1px solid #344650;border-radius:5px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s;display:flex;flex-direction:column}
+.tile:hover{transform:translateY(-3px);border-color:var(--gold)}
+.tile img{width:100%;height:175px;object-fit:cover;display:block;background:#0a1115;color:var(--muted)}
+.tile figcaption{padding:10px 12px;font-size:.88rem;line-height:1.35;display:flex;flex-direction:column;gap:4px}
+.tile-title{color:var(--paper);font-weight:600;word-break:break-word}
+.tile figcaption small{display:block;color:#aeb9bd}
+.empty{color:var(--muted);padding:24px 0}
+footer{background:#0b1216;border-top:1px solid #344650;padding:28px 5vw;color:#aeb9bd;text-align:center;font-size:.88rem}
+footer a{color:var(--gold)}
+
+#lightbox{position:fixed;inset:0;background:#000f;display:none;flex-direction:column;justify-content:center;z-index:20}
+#lightbox.open{display:flex}
+.lb-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;color:var(--muted);font-size:.9rem;z-index:2}
+#lightbox .lb-close{background:#1b2a32;color:white;border:1px solid #aaa;padding:8px 13px;font-size:1rem;cursor:pointer;border-radius:3px}
+.lb-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;flex:1;align-items:center;scrollbar-width:thin;scrollbar-color:var(--gold) #1b2a32}
+.lb-slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 56px}
+.lb-slide img{max-width:min(1100px,92vw);max-height:74vh;object-fit:contain;box-shadow:0 10px 50px #000}
+.lb-caption{margin-top:12px;color:var(--paper);font-size:.95rem;text-align:center;max-width:900px}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);background:#1b2a32cc;color:#fff;border:1px solid #778892;width:42px;height:42px;border-radius:50%;font-size:1.3rem;cursor:pointer;z-index:22}
+.lb-nav:hover{border-color:var(--gold);color:var(--gold)}
+#lb-prev{left:14px}
+#lb-next{right:14px}
+
+@media(max-width:600px){
+  .hero{padding-top:42px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .tile img{height:125px}
+  .tile figcaption{font-size:.78rem;padding:8px}
+  .lb-slide{padding:10px 14px}
+  .lb-nav{width:36px;height:36px;font-size:1.1rem}
+}
+</style>
 </head>
 <body>
 <header>
@@ -170,7 +100,7 @@
     <div class="hero-actions">
       <a class="btn primary" href="#galeria-macosa">Ver fotografías</a>
       <a class="btn" href="#videos-macosa">Ver vídeo</a>
-      <a class="btn" href="./Fuenlabrada.html">← Volver a Fuenlabrada</a>
+      <a class="btn special" href="./Fuenlabrada.html">← Volver a Fuenlabrada</a>
       <a class="btn home-link" href="./index.html">← VOLVER A RINCONES DEL FERROCARRIL</a>
     </div>
   </div>
@@ -191,17 +121,19 @@
     <div>
       <div class="eyebrow">Archivo fotográfico</div>
       <h2>Galería Macosa 1401</h2>
-      <p class="lead">Haz clic en cualquier imagen para verla ampliada.</p>
+      <p class="lead">Haz clic en cualquier imagen para verla ampliada y desplazarte por la serie.</p>
     </div>
     <div id="contador" class="eyebrow"></div>
+  </div>
+  <div class="filters">
+    <button type="button" class="active" data-filter="todas">Todas</button>
+    <input class="search" id="busqueda" type="search" placeholder="Buscar una fotografía…" aria-label="Buscar una fotografía">
   </div>
   <div class="grid" id="galeria-grid"></div>
 </section>
 <div style="text-align:center;margin:10px 0 55px">
-      <a class="btn primary" href="#galeria">Ver la galería</a>
-      <a class="btn" href="#videos">Ver vídeo</a>
-      <a class="btn special" href="./Fuenlabrada.html" target="_blank" rel="noopener noreferrer">← VOLVER A FUENLABRADA</a>
-      <a class="btn home-link" href="./index.html">← VOLVER A RINCONES DEL FERROCARRIL</a>
+  <a class="btn special" href="./Fuenlabrada.html" style="margin-right:10px">← VOLVER A FUENLABRADA</a>
+  <a class="btn home-link" href="./index.html">← VOLVER A RINCONES DEL FERROCARRIL</a>
 </div>
 </main>
 <footer>
@@ -212,7 +144,15 @@
     <a href="legal.html#cookies">Política de cookies</a>
   </nav>
 </footer>
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button type="button" id="cerrar" aria-label="Cerrar imagen">Cerrar ✕</button><img id="ampliada" alt=""></div>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotografías con desplazamiento horizontal">
+  <div class="lb-topbar">
+    <span id="lb-contador">1 / 1</span>
+    <button type="button" class="lb-close" id="cerrar" aria-label="Cerrar imagen">Cerrar ✕</button>
+  </div>
+  <button type="button" class="lb-nav" id="lb-prev" aria-label="Fotografía anterior">‹</button>
+  <div class="lb-track" id="lb-track"></div>
+  <button type="button" class="lb-nav" id="lb-next" aria-label="Fotografía siguiente">›</button>
+</div>
 <script>
 const videos = ["macosa.mp4"];
 const videoEl = document.getElementById("reproductor");
@@ -252,29 +192,130 @@ const imagenesMacosa = [
 "macosa 1401 16.webp",
 "macosa 1401 17.webp",
 "macosa 1401 18.webp",
-"macosa 1401 19.webp",
+"macosa 1401 19.webp"
 ];
+
+function sinExtension(nombre){
+  return nombre.replace(/\.[^/.]+$/, "");
+}
+
 const grid = document.getElementById("galeria-grid");
 const contador = document.getElementById("contador");
-contador.textContent = `${imagenesMacosa.length} fotografías`;
-imagenesMacosa.forEach(nombre => {
-  const fig = document.createElement("figure"); fig.className = "tile";
-  const img = document.createElement("img"); img.src = encodeURI("MACOSA 1401/" + nombre); img.alt = nombre.replace(/\.webp$/i, ""); img.loading = "lazy";
-  img.onerror = () => { img.alt = "No se ha podido cargar esta fotografía"; img.title = "Comprueba que el archivo existe en /MACOSA 1401/."; };
-  const cap = document.createElement("figcaption");
-  const small = document.createElement("small"); small.textContent = "Macosa 1401";
-  cap.appendChild(small); fig.append(img, cap);
-  fig.addEventListener("click", () => {
-    document.getElementById("ampliada").src = img.src;
-    document.getElementById("ampliada").alt = nombre.replace(/\.webp$/i, "");
-    document.getElementById("lightbox").classList.add("open");
+const busqueda = document.getElementById("busqueda");
+const lightbox = document.getElementById("lightbox");
+const lbTrack = document.getElementById("lb-track");
+const lbContador = document.getElementById("lb-contador");
+const lbPrev = document.getElementById("lb-prev");
+const lbNext = document.getElementById("lb-next");
+
+let fotosActuales = [];
+let indiceActual = 0;
+
+function actualizarContadorLightbox(){
+  if(!fotosActuales.length) return;
+  const ancho = lbTrack.clientWidth || 1;
+  const idx = Math.min(fotosActuales.length - 1, Math.max(0, Math.round(lbTrack.scrollLeft / ancho)));
+  indiceActual = idx;
+  lbContador.textContent = `${idx + 1} / ${fotosActuales.length}`;
+}
+
+function irAFoto(idx, instantaneo=false){
+  if(!fotosActuales.length) return;
+  indiceActual = Math.min(fotosActuales.length - 1, Math.max(0, idx));
+  const destino = indiceActual * lbTrack.clientWidth;
+  lbTrack.scrollTo({ left: destino, behavior: instantaneo ? "auto" : "smooth" });
+  lbContador.textContent = `${indiceActual + 1} / ${fotosActuales.length}`;
+}
+
+function construirSlidesLightbox(lista){
+  lbTrack.innerHTML = "";
+  lista.forEach(nombre => {
+    const titulo = sinExtension(nombre);
+    const slide = document.createElement("div");
+    slide.className = "lb-slide";
+
+    const img = document.createElement("img");
+    img.src = encodeURI("MACOSA 1401/" + nombre);
+    img.alt = titulo;
+    img.loading = "lazy";
+
+    const cap = document.createElement("div");
+    cap.className = "lb-caption";
+    cap.textContent = titulo;
+
+    slide.append(img, cap);
+    lbTrack.appendChild(slide);
   });
-  grid.appendChild(fig);
+}
+
+function abrirLightbox(idx){
+  construirSlidesLightbox(fotosActuales);
+  lightbox.classList.add("open");
+  requestAnimationFrame(() => irAFoto(idx, true));
+}
+
+function dibujar(){
+  const q = busqueda.value.trim().toLocaleLowerCase("es");
+  const visibles = imagenesMacosa.filter(nombre => nombre.toLocaleLowerCase("es").includes(q));
+  fotosActuales = visibles;
+  grid.innerHTML = "";
+  contador.textContent = `${visibles.length} de ${imagenesMacosa.length} fotografías`;
+
+  visibles.forEach((nombre, i) => {
+    const titulo = sinExtension(nombre);
+    const fig = document.createElement("figure");
+    fig.className = "tile";
+
+    const img = document.createElement("img");
+    img.src = encodeURI("MACOSA 1401/" + nombre);
+    img.alt = titulo;
+    img.loading = "lazy";
+    img.onerror = () => {
+      img.alt = "No se ha podido cargar esta fotografía";
+      img.title = "Comprueba que el archivo existe en /MACOSA 1401/.";
+    };
+
+    const cap = document.createElement("figcaption");
+    const spanTitulo = document.createElement("span");
+    spanTitulo.className = "tile-title";
+    spanTitulo.textContent = titulo;
+
+    const small = document.createElement("small");
+    small.textContent = "Macosa 1401";
+
+    cap.append(spanTitulo, small);
+    fig.append(img, cap);
+    fig.addEventListener("click", () => abrirLightbox(i));
+    grid.appendChild(fig);
+  });
+
+  if(!visibles.length) grid.innerHTML = '<p class="empty">No se han encontrado fotografías.</p>';
+}
+
+lbTrack.addEventListener("scroll", actualizarContadorLightbox, { passive: true });
+lbPrev.addEventListener("click", () => irAFoto(indiceActual - 1));
+lbNext.addEventListener("click", () => irAFoto(indiceActual + 1));
+window.addEventListener("resize", () => {
+  if(lightbox.classList.contains("open")) irAFoto(indiceActual, true);
 });
-function cerrar(){document.getElementById("lightbox").classList.remove("open");}
-document.getElementById("cerrar").addEventListener("click",cerrar);
-document.getElementById("lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")cerrar();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar();});
+
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("active", x === b));
+  dibujar();
+}));
+busqueda.addEventListener("input", dibujar);
+
+function cerrar(){ lightbox.classList.remove("open"); }
+document.getElementById("cerrar").addEventListener("click", cerrar);
+lightbox.addEventListener("click", e => { if(e.target === lightbox || e.target === lbTrack) cerrar(); });
+document.addEventListener("keydown", e => {
+  if(!lightbox.classList.contains("open")) return;
+  if(e.key === "Escape") cerrar();
+  if(e.key === "ArrowLeft") irAFoto(indiceActual - 1);
+  if(e.key === "ArrowRight") irAFoto(indiceActual + 1);
+});
+
+dibujar();
 </script>
 </body>
 </html>
