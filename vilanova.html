@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17232b">
-<title>Vilanova i la Geltrú · Museo del Ferrocarril de Cataluña</title>
+<title>Museu del Ferrocarril de Catalunya · Vilanova i la Geltrú</title>
 <style>
 :root{--ink:#17232b;--ink2:#22343e;--gold:#d5a84c;--paper:#f2eee5;--muted:#c4c9c8}
 *{box-sizing:border-box}
@@ -30,7 +30,7 @@ section{margin:0 0 64px;scroll-margin-top:20px}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
 .eyebrow{color:var(--gold);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
 h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.1;margin:5px 0}
-.lead{color:var(--muted);margin:8px 0 0;max-width:720px}
+.lead{color:var(--muted);margin:8px 0 0;max-width:760px}
 .player-wrap{background:#05090c;border:1px solid #52616a;border-radius:8px;padding:12px}
 video{display:block;width:100%;max-height:68vh;background:#000;border-radius:4px}
 .player-status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;padding:10px 4px 2px}
@@ -40,46 +40,66 @@ video{display:block;width:100%;max-height:68vh;background:#000;border-radius:4px
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .search{background:#1b2a32;border:1px solid #53616a;color:white;padding:10px 13px;border-radius:3px;min-width:min(100%,260px);font:inherit}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
-.tile{margin:0;background:#1a2931;border:1px solid #344650;border-radius:5px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s}
+.tile{margin:0;background:#1a2931;border:1px solid #344650;border-radius:5px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s;display:flex;flex-direction:column}
 .tile:hover{transform:translateY(-3px);border-color:var(--gold)}
 .tile img{width:100%;height:175px;object-fit:cover;display:block;background:#0a1115;color:var(--muted)}
-.tile figcaption{padding:10px 12px;font-size:.88rem;line-height:1.35}
-.tile figcaption small{display:block;color:#aeb9bd;margin-top:4px}
+.tile figcaption{padding:10px 12px;font-size:.88rem;line-height:1.35;display:flex;flex-direction:column;gap:4px}
+.tile-title{color:var(--paper);font-weight:600;word-break:break-word}
+.tile figcaption small{display:block;color:#aeb9bd}
 .empty{color:var(--muted);padding:24px 0}
 footer{background:#0b1216;border-top:1px solid #344650;padding:28px 5vw;color:#aeb9bd;text-align:center;font-size:.88rem}
-footer a{color:var(--gold)}
-#lightbox{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;padding:24px;z-index:5}
+footer a{color:var(--gold);margin:0 8px}
+
+#lightbox{position:fixed;inset:0;background:#000f;display:none;flex-direction:column;justify-content:center;z-index:20}
 #lightbox.open{display:flex}
-#lightbox img{max-width:min(1100px,95vw);max-height:82vh;object-fit:contain;box-shadow:0 10px 50px #000}
-#lightbox button{position:absolute;top:18px;right:22px;background:#1b2a32;color:white;border:1px solid #aaa;padding:8px 13px;font-size:1.1rem;cursor:pointer}
-@media(max-width:600px){.hero{padding-top:42px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile img{height:125px}.tile figcaption{font-size:.78rem;padding:8px}}
+.lb-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;color:var(--muted);font-size:.9rem;z-index:2}
+#lightbox .lb-close{background:#1b2a32;color:white;border:1px solid #aaa;padding:8px 13px;font-size:1rem;cursor:pointer;border-radius:3px}
+.lb-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;flex:1;align-items:center;scrollbar-width:thin;scrollbar-color:var(--gold) #1b2a32}
+.lb-slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 56px}
+.lb-slide img{max-width:min(1100px,92vw);max-height:74vh;object-fit:contain;box-shadow:0 10px 50px #000}
+.lb-caption{margin-top:12px;color:var(--paper);font-size:.95rem;text-align:center;max-width:900px}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);background:#1b2a32cc;color:#fff;border:1px solid #778892;width:42px;height:42px;border-radius:50%;font-size:1.3rem;cursor:pointer;z-index:22}
+.lb-nav:hover{border-color:var(--gold);color:var(--gold)}
+#lb-prev{left:14px}
+#lb-next{right:14px}
+
+@media(max-width:600px){
+  .hero{padding-top:42px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .tile img{height:125px}
+  .tile figcaption{font-size:.78rem;padding:8px}
+  .lb-slide{padding:10px 14px}
+  .lb-nav{width:36px;height:36px;font-size:1.1rem}
+}
 </style>
 </head>
 <body>
 <header>
-  <div class="topline"><span>Patrimonio ferroviario · Cataluña</span><span>Vilanova i la Geltrú</span></div>
+  <div class="topline"><span>Patrimonio ferroviario · Historia sobre raíles</span><span>Vilanova i la Geltrú · Barcelona</span></div>
   <div class="hero">
-    <div class="kicker">Uno de los grandes santuarios del tren en Europa</div>
-    <h1>Vilanova i la Geltrú<span>Museo del Ferrocarril de Cataluña</span></h1>
-    <p class="intro">Ubicado en el antiguo depósito y taller de locomotoras de vapor de Vilanova i la Geltrú —cuya historia ferroviaria se remonta a la llegada del primer tren en 1881—, el <strong>Museo del Ferrocarril de Cataluña</strong> abrió sus puertas en agosto de 1990 y está gestionado por la Fundación de los Ferrocarriles Españoles. Es una visita imprescindible para recorrer de cerca la evolución del ferrocarril en España.</p>
-    <p class="intro">Su espectacular rotonda y placa giratoria original reúnen una colección excepcional que abarca desde la emblemática locomotora <em>Mataró</em> del Centenario y las grandes máquinas de vapor —Mikado 141F, MZA, Norte, Oeste o la 030-2110 «Perruca»—, hasta locomotoras eléctricas y diésel míticas como la 7206 «Cocodrilo», la 7807 «Panchorga» o la 1801 «Marilyn». A ellas se suman automotores, el Talgo II, coches de viajeros del siglo XIX, cabinas, interiores históricos y piezas singulares de la explotación ferroviaria.</p>
+    <div class="kicker">Un viaje por la historia del ferrocarril</div>
+    <h1>Vilanova i la Geltrú<span>Museu del Ferrocarril de Catalunya</span></h1>
+    <p class="intro">En Vilanova i la Geltrú se conserva uno de esos lugares capaces de hacerte viajar en el tiempo nada más cruzar sus puertas. El Museu del Ferrocarril de Catalunya ocupa las antiguas instalaciones del depósito de locomotoras de vapor, un conjunto ferroviario histórico que hoy reúne vehículos, maquinaria y objetos que cuentan la evolución del tren.</p>
+    <p class="intro">Su imagen más característica es la Rotonda, un edificio semicircular construido en 1919 para albergar y mantener locomotoras. Sus vías y fosos fueron escenario del trabajo diario de maquinistas, fogoneros y personal de mantenimiento. Hoy ese espacio permite contemplar de cerca una extraordinaria colección de máquinas de vapor, eléctricas y diésel, además de coches de viajeros y otros vehículos históricos.</p>
+    <p class="intro">Entre las piezas que llaman especialmente la atención están la locomotora Mataró y el Tren del Centenario, la colección de coches clásicos, los vehículos Talgo, el automotor Ferrobus y los elementos que permitían controlar la circulación y conservar las vías. Cada rincón guarda una parte de la historia del ferrocarril y de las personas que lo hicieron posible. Esta página reúne algunos momentos de nuestro recorrido y fotografías para detenernos en esos detalles que tanto disfrutamos los aficionados al tren.</p>
     <div class="hero-actions">
       <a class="btn primary" href="#galeria">Ver la galería</a>
       <a class="btn" href="#videos">Ver vídeos</a>
-      <a class="btn special" href="https://museudelferrocarril.org/index_es.asp" target="_blank" rel="noopener noreferrer">Web oficial del Museo →</a>
+      <a class="btn special" href="https://museudelferrocarril.org/es/" target="_blank" rel="noopener noreferrer">Web del museo →</a>
       <a class="btn home-link" href="./index.html">← VOLVER A RINCONES DEL FERROCARRIL</a>
+      <a class="btn" href="https://museudelferrocarril.org/es/" target="_blank" rel="noopener">Web del museo ↗</a>
     </div>
   </div>
 </header>
 <main>
 <section id="videos">
-  <div class="section-head"><div><div class="eyebrow">Audiovisual</div><h2>Vídeos de la visita</h2><p class="lead">Grabaciones del recorrido por la rotonda, las naves y las colecciones del Museo del Ferrocarril de Cataluña.</p></div></div>
+  <div class="section-head"><div><div class="eyebrow">Audiovisual</div><h2>Vídeos de la visita</h2><p class="lead">Dos vídeos para acompañar este recorrido por el Museu del Ferrocarril de Catalunya.</p></div></div>
   <div class="player-wrap">
     <video id="reproductor" controls playsinline preload="metadata"></video>
-    <div class="player-status"><span id="estado" aria-live="polite">Preparando vídeo 1 de 2.</span><span>Reproducción continua de vilanova.mp4 y vilanova 2.mp4.</span></div>
+    <div class="player-status"><span id="estado" aria-live="polite">Preparando vídeo 1 de 2.</span><span>Al terminar el primer vídeo, comenzará el segundo automáticamente.</span></div>
     <div class="playlist" id="playlist">
-      <button type="button" data-index="0" class="active">vilanova.mp4</button>
-      <button type="button" data-index="1">vilanova 2.mp4</button>
+      <button type="button" data-index="0" class="active">Vídeo 1</button>
+      <button type="button" data-index="1">Vídeo 2</button>
     </div>
   </div>
 </section>
@@ -87,32 +107,30 @@ footer a{color:var(--gold)}
   <div class="section-head">
     <div>
       <div class="eyebrow">Archivo fotográfico</div>
-      <h2>Galería del Museo</h2>
-      <p class="lead">Filtra por grupo de material o busca por nombre de archivo. <a href="https://museudelferrocarril.org/es/visitanos/plano-del-museo.asp" target="_blank" rel="noopener noreferrer">Plano oficial del Museo →</a></p>
+      <h2>Galería de la visita</h2>
+      <p class="lead">Un recorrido en imágenes por las locomotoras, los coches históricos, el Tren del Centenario, los vehículos singulares y los elementos que forman parte de la memoria ferroviaria de Vilanova.</p>
     </div>
     <div id="contador" class="eyebrow"></div>
   </div>
   <div class="filters">
     <button type="button" class="active" data-filter="todas">Todas</button>
-    <button type="button" data-filter="vapor">Locomotoras de vapor</button>
-    <button type="button" data-filter="electricas_diesel">Eléctricas, diésel y maniobras</button>
-    <button type="button" data-filter="automotores">Automotores y Talgo</button>
-    <button type="button" data-filter="coches_vagones">Coches y vagones</button>
-    <button type="button" data-filter="cabinas_interiores">Cabinas e interiores</button>
-    <button type="button" data-filter="infraestructura_otros">Infraestructura, objetos y museo</button>
+    <button type="button" data-filter="locomotoras">Locomotoras</button>
+    <button type="button" data-filter="viajeros">Coches y trenes</button>
+    <button type="button" data-filter="infraestructura">Infraestructura</button>
+    <button type="button" data-filter="objetos">Objetos ferroviarios</button>
+    <button type="button" data-filter="detalles">Otros detalles</button>
     <input class="search" id="busqueda" type="search" placeholder="Buscar una fotografía…" aria-label="Buscar una fotografía">
   </div>
   <div class="grid" id="galeria-grid"></div>
 </section>
 <div style="text-align:center;margin:10px 0 55px">
-  <a class="btn special" href="https://museudelferrocarril.org/index_es.asp" target="_blank" rel="noopener noreferrer" style="margin-right:10px">WEB OFICIAL DEL MUSEO →</a>
   <a class="btn home-link" href="./index.html">← VOLVER A LA PÁGINA PRINCIPAL</a>
 </div>
 </main>
 
 <footer>
   <p>Rincones del Ferrocarril · Un viaje con mi hermano por el patrimonio ferroviario</p>
-  <p>Museo del Ferrocarril de Cataluña · Vilanova i la Geltrú.</p>
+  <p>Información histórica del Museu del Ferrocarril de Catalunya.</p>
   <nav class="footer-links" aria-label="Información legal">
     <a href="legal.html#aviso-legal">Aviso legal</a>
     <a href="legal.html#privacidad">Política de privacidad</a>
@@ -120,168 +138,248 @@ footer a{color:var(--gold)}
   </nav>
 </footer>
 
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button type="button" id="cerrar" aria-label="Cerrar imagen">Cerrar ✕</button><img id="ampliada" alt=""></div>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotografías con desplazamiento horizontal">
+  <div class="lb-topbar">
+    <span id="lb-contador">1 / 1</span>
+    <button type="button" class="lb-close" id="cerrar" aria-label="Cerrar imagen">Cerrar ✕</button>
+  </div>
+  <button type="button" class="lb-nav" id="lb-prev" aria-label="Fotografía anterior">‹</button>
+  <div class="lb-track" id="lb-track"></div>
+  <button type="button" class="lb-nav" id="lb-next" aria-label="Fotografía siguiente">›</button>
+</div>
+
 <script>
 const videos = ["vilanova.mp4", "vilanova 2.mp4"];
 const videoEl = document.getElementById("reproductor");
 const estadoEl = document.getElementById("estado");
 const botonesVideo = [...document.querySelectorAll("#playlist button")];
 let indiceVideo = 0;
-
-function cargarVideo(i, reproducir=false) {
+function cargarVideo(i, reproducir=false){
   indiceVideo = i;
   videoEl.src = encodeURI(videos[i]);
-  estadoEl.textContent = `Vídeo ${i+1} de ${videos.length}: ${videos[i]}`;
+  estadoEl.textContent = `Vídeo ${i+1} de ${videos.length}`;
   botonesVideo.forEach((b,n)=>b.classList.toggle("active",n===i));
   videoEl.load();
   if(reproducir) videoEl.play().catch(()=>{});
 }
-
 videoEl.addEventListener("ended",()=>{
-  if (indiceVideo + 1 < videos.length) {
+  if(indiceVideo < videos.length - 1){
     cargarVideo(indiceVideo + 1, true);
   } else {
     estadoEl.textContent = `Reproducción completada (${videos.length} de ${videos.length}).`;
   }
 });
-
 botonesVideo.forEach(b=>b.addEventListener("click",()=>cargarVideo(Number(b.dataset.index),true)));
 cargarVideo(0);
 
 const imagenes = [
-"Automotor ferroviario antiguo VMD 55.webp",
-"Automotor Renfe 2005 Virgen del Carmen 2.webp",
-"Automotor Renfe 2005 Virgen del Carmen 3.webp",
-"Automotor Renfe 2005 Virgen del Carmen.webp",
-"Automotor Talgo II Bien Aparecida.webp",
-"Bateadora de mantenimiento COMSA.webp",
-"Bogie de vagón de tren MZA.webp",
-"Cabina de conducción de ferrobus.webp",
-"Cabina de conducción de locomotora.webp",
-"Cabina de locomotora de vapor (1).webp",
-"cabina de locomotora de vapor (2).webp",
-"cabina de locomotora de vapor (3).webp",
-"cabina de locomotora de vapor.webp",
-"Calculadora mecánica Lagomarsino Totalia.webp",
-"Coche de pasajeros antiguo.webp",
-"Coche de viajeros C-2302.webp",
-"Coches de viajeros del siglo XIX (tren centenario).webp",
-"Coches de viajeros del siglo XIX 2(tren centenario).webp",
-"Cotxe saló MZA ASW ffcc Xatonet.webp",
-"Dresina de vía férrea.webp",
-"enclavamiento mecanico de palancas.webp",
-"interior de coche cama ferroviario.webp",
-"Interior de ferrobús.webp",
-"interior de vagón de tren.webp",
-"Land Rover Defender ferroviario.webp",
-"Locomotora 120-2131 Oeste 77.webp",
-"Locomotora Clot 1.webp",
-"Locomotora Cuco MZA 602 la chelito.webp",
-"locomotora de vapor 030-2110 Perruca.webp",
-"Locomotora de vapor 030-2471 Central Aragon.webp",
-"Locomotora de vapor Andaluces 6.webp",
-"locomotora de vapor antigua (1).webp",
-"locomotora de vapor escala.webp",
-"Locomotora de vapor MZA 168.webp",
-"Locomotora de vapor MZA 246.webp",
-"locomotora de vapor MZA 571 2.webp",
-"locomotora de vapor MZA 571.webp",
-"locomotora de vapor RENFE 030-2369.webp",
-"Locomotora de vapor RENFE 040-2019.webp",
-"locomotora de vapor RENFE 151-3101.webp",
-"locomotora de vapor renfe 240.webp",
-"Locomotora diesel RFE 1801 marilyn y RFE 7807 Panchorga.webp",
-"Locomotora eléctrica cocodrilo 7206.webp",
-"Locomotora eléctrica RENFE 1004.webp",
-"Locomotora eléctrica RENFE 7001.webp",
-"locomotora Mataró del Centenari 2.webp",
-"locomotora Mataró del Centenari.webp",
-"Locomotora Norte 3101.webp",
-"Locomotora Oeste 9 220-2005 (2).webp",
-"locomotora Oeste 9 220-2005.webp",
-"locomotora RENFE 7807 Panchorga.webp",
-"Locomotora Talgo 354 Virgen de Covadonga.webp",
-"Locomotoras de vapor RENFE 141F.webp",
-"Locomotoras históricas del Museo del Ferrocarril.webp",
-"locomotoras RENFE Mikado 141F.webp",
-"modelo a escala de locomotora de vapor.webp",
-"Museo del Ferrocarril de Vilanova i la Geltrú.webp",
-"palanca de freno de mano de ferrobús antiguo.webp",
-"Plaza giratoria de locomotoras.webp",
-"Plaza giratoria ferroviaria.webp",
-"puente de pineda.webp",
-"puente de señales ferroviario.webp",
-"ruedas de traccion locomotora de vapor.webp",
-"Talgo II tren histórico.webp",
-"teléfono antiguo de madera con campanas.webp",
-"Tractor de maniobras Memé.webp",
-"Vagon de pasajeros de segunda clase.webp",
-"Vagon de tren antiguo (1).webp",
-"Vagon de tren antiguo RENFE.webp",
-"Vagon de tren antiguo.webp",
-"Vagón de tren de madera.webp",
-"vagón de tren de época.webp",
-"vagón de tren histórico (1).webp",
-"Vagón de tren histórico.webp",
-"vitrina con modelos de trenes miniatura.webp"
+  {"nombre": "Automotor ferroviario antiguo VMD 55.webp", "categoria": "viajeros"},
+  {"nombre": "Automotor Renfe 2005 Virgen del Carmen 2.webp", "categoria": "viajeros"},
+  {"nombre": "Automotor Renfe 2005 Virgen del Carmen 3.webp", "categoria": "viajeros"},
+  {"nombre": "Automotor Renfe 2005 Virgen del Carmen.webp", "categoria": "viajeros"},
+  {"nombre": "Automotor Talgo II Bien Aparecida.webp", "categoria": "viajeros"},
+  {"nombre": "Bateadora de mantenimiento COMSA.webp", "categoria": "infraestructura"},
+  {"nombre": "Bogie de vagón de tren MZA.webp", "categoria": "viajeros"},
+  {"nombre": "Cabina de conducción de ferrobus.webp", "categoria": "locomotoras"},
+  {"nombre": "Cabina de conducción de locomotora.webp", "categoria": "locomotoras"},
+  {"nombre": "Cabina de locomotora de vapor (1).webp", "categoria": "locomotoras"},
+  {"nombre": "cabina de locomotora de vapor (2).webp", "categoria": "locomotoras"},
+  {"nombre": "cabina de locomotora de vapor (3).webp", "categoria": "locomotoras"},
+  {"nombre": "cabina de locomotora de vapor.webp", "categoria": "locomotoras"},
+  {"nombre": "Calculadora mecánica Lagomarsino Totalia.webp", "categoria": "objetos"},
+  {"nombre": "Coche de pasajeros antiguo.webp", "categoria": "viajeros"},
+  {"nombre": "Coche de viajeros C-2302.webp", "categoria": "viajeros"},
+  {"nombre": "Coches de viajeros del siglo XIX (tren centenario).webp", "categoria": "viajeros"},
+  {"nombre": "Coches de viajeros del siglo XIX 2(tren centenario).webp", "categoria": "viajeros"},
+  {"nombre": "Cotxe saló MZA ASW ffcc Xatonet.webp", "categoria": "viajeros"},
+  {"nombre": "Dresina de vía férrea.webp", "categoria": "infraestructura"},
+  {"nombre": "enclavamiento mecanico de palancas.webp", "categoria": "objetos"},
+  {"nombre": "interior de coche cama ferroviario.webp", "categoria": "viajeros"},
+  {"nombre": "Interior de ferrobús.webp", "categoria": "viajeros"},
+  {"nombre": "interior de vagón de tren.webp", "categoria": "viajeros"},
+  {"nombre": "Land Rover Defender ferroviario.webp", "categoria": "objetos"},
+  {"nombre": "Locomotora 120-2131 Oeste 77.webp", "categoria": "locomotoras"},
+  {"nombre": "Locomotora Clot 1.webp", "categoria": "locomotoras"},
+  {"nombre": "Locomotora Cuco MZA 602 la chelito.webp", "categoria": "locomotoras"},
+  {"nombre": "locomotora de vapor 030-2110 Perruca.webp", "categoria": "locomotoras"},
+  {"nombre": "Locomotora de vapor 030-2471 Central Aragon.webp", "categoria": "locomotoras"},
+  {"nombre": "Locomotora de vapor Andaluces 6.webp", "categoria": "locomotoras"},
+  {"nombre": "locomotora de vapor antigua (1).webp", "categoria": "locomotoras"},
+  {"nombre": "locomotora de vapor escala.webp", "categoria": "objetos"},
+  {"nombre": "Locomotora de vapor MZA 168.webp", "categoria": "locomotoras"},
+  {"nombre": "Locomotora de vapor MZA 246.webp", "categoria": "locomotoras"},
+  {"nombre": "locomotora de vapor MZA 571 2.webp", "categoria": "locomotoras"},
+  {"nombre": "locomotora de vapor MZA 571.webp", "categoria": "locomotoras"},
+  {"nombre": "locomotora de vapor RENFE 030-2369.webp", "categoria": "locomotoras"},
+  {"nombre": "Locomotora de vapor RENFE 040-2019.webp", "categoria": "locomotoras"},
+  {"nombre": "locomotora de vapor RENFE 151-3101.webp", "categoria": "locomotoras"},
+  {"nombre": "locomotora de vapor renfe 240.webp", "categoria": "locomotoras"},
+  {"nombre": "Locomotora diesel RFE 1801 marilyn y RFE 7807 Panchorga.webp", "categoria": "locomotoras"},
+  {"nombre": "Locomotora eléctrica cocodrilo 7206.webp", "categoria": "locomotoras"},
+  {"nombre": "Locomotora eléctrica RENFE 1004.webp", "categoria": "locomotoras"},
+  {"nombre": "Locomotora eléctrica RENFE 7001.webp", "categoria": "locomotoras"},
+  {"nombre": "locomotora Mataró del Centenari 2.webp", "categoria": "locomotoras"},
+  {"nombre": "locomotora Mataró del Centenari.webp", "categoria": "locomotoras"},
+  {"nombre": "Locomotora Norte 3101.webp", "categoria": "locomotoras"},
+  {"nombre": "Locomotora Oeste 9 220-2005 (2).webp", "categoria": "locomotoras"},
+  {"nombre": "locomotora Oeste 9 220-2005.webp", "categoria": "locomotoras"},
+  {"nombre": "locomotora RENFE 7807 Panchorga.webp", "categoria": "locomotoras"},
+  {"nombre": "Locomotora Talgo 354 Virgen de Covadonga.webp", "categoria": "locomotoras"},
+  {"nombre": "Locomotoras de vapor RENFE 141F.webp", "categoria": "locomotoras"},
+  {"nombre": "Locomotoras históricas del Museo del Ferrocarril.webp", "categoria": "locomotoras"},
+  {"nombre": "locomotoras RENFE Mikado 141F.webp", "categoria": "locomotoras"},
+  {"nombre": "modelo a escala de locomotora de vapor.webp", "categoria": "objetos"},
+  {"nombre": "Museo del Ferrocarril de Vilanova i la Geltrú.webp", "categoria": "infraestructura"},
+  {"nombre": "palanca de freno de mano de ferrobús antiguo.webp", "categoria": "objetos"},
+  {"nombre": "Plaza giratoria de locomotoras.webp", "categoria": "infraestructura"},
+  {"nombre": "Plaza giratoria ferroviaria.webp", "categoria": "infraestructura"},
+  {"nombre": "puente de pineda.webp", "categoria": "infraestructura"},
+  {"nombre": "puente de señales ferroviario.webp", "categoria": "infraestructura"},
+  {"nombre": "ruedas de traccion locomotora de vapor.webp", "categoria": "detalles"},
+  {"nombre": "Talgo II tren histórico.webp", "categoria": "viajeros"},
+  {"nombre": "teléfono antiguo de madera con campanas.webp", "categoria": "objetos"},
+  {"nombre": "Tractor de maniobras Memé.webp", "categoria": "locomotoras"},
+  {"nombre": "Vagon de pasajeros de segunda clase.webp", "categoria": "viajeros"},
+  {"nombre": "Vagon de tren antiguo (1).webp", "categoria": "viajeros"},
+  {"nombre": "Vagon de tren antiguo RENFE.webp", "categoria": "viajeros"},
+  {"nombre": "Vagon de tren antiguo.webp", "categoria": "viajeros"},
+  {"nombre": "Vagón de tren de madera.webp", "categoria": "viajeros"},
+  {"nombre": "vagón de tren de época.webp", "categoria": "viajeros"},
+  {"nombre": "vagón de tren histórico (1).webp", "categoria": "viajeros"},
+  {"nombre": "Vagón de tren histórico.webp", "categoria": "viajeros"},
+  {"nombre": "vitrina con modelos de trenes miniatura.webp", "categoria": "objetos"}
 ];
 
-function categoria(nombre){
-  const n = nombre.toLowerCase();
-  if (n.includes("cabina") || n.includes("interior") || n.includes("palanca de freno")) return "cabinas_interiores";
-  if (n.includes("escala") || n.includes("vitrina") || n.includes("calculadora") || n.includes("teléfono") || n.includes("enclavamiento") || n.includes("plaza giratoria") || n.includes("puente") || n.includes("bogie") || n.includes("ruedas de traccion") || n.includes("museo del ferrocarril de vilanova") || n.includes("bateadora") || n.includes("dresina") || n.includes("land rover")) return "infraestructura_otros";
-  if (n.includes("automotor") || n.includes("talgo")) return "automotores";
-  if (n.includes("eléctrica") || n.includes("diesel") || n.includes("panchorga") || n.includes("tractor")) return "electricas_diesel";
-  if (n.includes("coche") || n.includes("cotxe") || n.includes("vagon") || n.includes("vagón")) return "coches_vagones";
-  if (n.includes("locomotora") || n.includes("mataró") || n.includes("mikado")) return "vapor";
-  return "infraestructura_otros";
+const etiquetas = {
+  locomotoras: "Locomotoras",
+  viajeros: "Coches y trenes",
+  infraestructura: "Infraestructura",
+  objetos: "Objetos ferroviarios",
+  detalles: "Otros detalles"
+};
+
+function sinExtension(nombre){
+  return nombre.replace(/\.[^/.]+$/, "");
 }
 
-function etiquetaCategoria(cat){
-  switch(cat){
-    case "vapor": return "Locomotoras de vapor";
-    case "electricas_diesel": return "Eléctricas, diésel y maniobras";
-    case "automotores": return "Automotores y Talgo";
-    case "coches_vagones": return "Coches y vagones";
-    case "cabinas_interiores": return "Cabinas e interiores";
-    default: return "Infraestructura, objetos y museo";
-  }
+const grid = document.getElementById("galeria-grid");
+const contador = document.getElementById("contador");
+const busqueda = document.getElementById("busqueda");
+const lightbox = document.getElementById("lightbox");
+const lbTrack = document.getElementById("lb-track");
+const lbContador = document.getElementById("lb-contador");
+const lbPrev = document.getElementById("lb-prev");
+const lbNext = document.getElementById("lb-next");
+
+let filtro = "todas";
+let fotosActuales = [];
+let indiceActual = 0;
+
+function actualizarContadorLightbox(){
+  if(!fotosActuales.length) return;
+  const ancho = lbTrack.clientWidth || 1;
+  const idx = Math.min(fotosActuales.length - 1, Math.max(0, Math.round(lbTrack.scrollLeft / ancho)));
+  indiceActual = idx;
+  lbContador.textContent = `${idx + 1} / ${fotosActuales.length}`;
 }
 
-const grid=document.getElementById("galeria-grid");
-const contador=document.getElementById("contador");
-const busqueda=document.getElementById("busqueda");
-let filtro="todas";
+function irAFoto(idx, instantaneo=false){
+  if(!fotosActuales.length) return;
+  indiceActual = Math.min(fotosActuales.length - 1, Math.max(0, idx));
+  const destino = indiceActual * lbTrack.clientWidth;
+  lbTrack.scrollTo({ left: destino, behavior: instantaneo ? "auto" : "smooth" });
+  lbContador.textContent = `${indiceActual + 1} / ${fotosActuales.length}`;
+}
+
+function construirSlidesLightbox(lista){
+  lbTrack.innerHTML = "";
+  lista.forEach(item => {
+    const titulo = sinExtension(item.nombre);
+    const slide = document.createElement("div");
+    slide.className = "lb-slide";
+
+    const img = document.createElement("img");
+    img.src = encodeURI("vilanova/" + item.nombre);
+    img.alt = titulo;
+    img.loading = "lazy";
+
+    const cap = document.createElement("div");
+    cap.className = "lb-caption";
+    cap.textContent = titulo;
+
+    slide.append(img, cap);
+    lbTrack.appendChild(slide);
+  });
+}
+
+function abrirLightbox(idx){
+  construirSlidesLightbox(fotosActuales);
+  lightbox.classList.add("open");
+  requestAnimationFrame(() => irAFoto(idx, true));
+}
 
 function dibujar(){
-  const q=busqueda.value.trim().toLocaleLowerCase("es");
-  const visibles=imagenes.filter(nombre=>(filtro==="todas"||categoria(nombre)===filtro)&&nombre.toLocaleLowerCase("es").includes(q));
-  grid.innerHTML="";
-  contador.textContent=`${visibles.length} de ${imagenes.length} fotografías`;
-  visibles.forEach(nombre=>{
-    const fig=document.createElement("figure");fig.className="tile";
-    const img=document.createElement("img");img.src=encodeURI("vilanova/"+nombre);img.alt=nombre.replace(/\.webp$/i,"");img.loading="lazy";
-    img.onerror=()=>{img.alt="No se ha podido cargar esta fotografía";img.title="Comprueba que el archivo existe en la subcarpeta vilanova.";};
-    const cap=document.createElement("figcaption");
-    const titulo=document.createTextNode(nombre.replace(/\.webp$/i,""));
-    const small=document.createElement("small");small.textContent=etiquetaCategoria(categoria(nombre));
-    cap.append(titulo,small);fig.append(img,cap);
-    fig.addEventListener("click",()=>{
-      document.getElementById("ampliada").src=img.src;
-      document.getElementById("ampliada").alt=nombre.replace(/\.webp$/i,"");
-      document.getElementById("lightbox").classList.add("open");
-    });
+  const q = busqueda.value.trim().toLocaleLowerCase("es");
+  const visibles = imagenes.filter(x => (filtro === "todas" || x.categoria === filtro) && x.nombre.toLocaleLowerCase("es").includes(q));
+  fotosActuales = visibles;
+  grid.innerHTML = "";
+  contador.textContent = `${visibles.length} de ${imagenes.length} fotografías`;
+
+  visibles.forEach((item, i) => {
+    const titulo = sinExtension(item.nombre);
+    const fig = document.createElement("figure");
+    fig.className = "tile";
+
+    const img = document.createElement("img");
+    img.src = encodeURI("vilanova/" + item.nombre);
+    img.alt = titulo;
+    img.loading = "lazy";
+    img.onerror = () => {
+      img.alt = "No se ha podido cargar esta fotografía";
+      img.title = "Comprueba que el archivo existe y que el nombre coincide exactamente.";
+    };
+
+    const cap = document.createElement("figcaption");
+    const spanTitulo = document.createElement("span");
+    spanTitulo.className = "tile-title";
+    spanTitulo.textContent = titulo;
+
+    const small = document.createElement("small");
+    small.textContent = etiquetas[item.categoria] || "Colección ferroviaria";
+
+    cap.append(spanTitulo, small);
+    fig.append(img, cap);
+    fig.addEventListener("click", () => abrirLightbox(i));
     grid.appendChild(fig);
   });
-  if(!visibles.length)grid.innerHTML='<p class="empty">No se han encontrado fotografías.</p>';
+
+  if(!visibles.length) grid.innerHTML = '<p class="empty">No se han encontrado fotografías.</p>';
 }
 
-document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{filtro=b.dataset.filter;document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("active",x===b));dibujar();}));
-busqueda.addEventListener("input",dibujar);
-function cerrar(){document.getElementById("lightbox").classList.remove("open");}
-document.getElementById("cerrar").addEventListener("click",cerrar);
-document.getElementById("lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")cerrar();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar();});
+lbTrack.addEventListener("scroll", actualizarContadorLightbox, { passive: true });
+lbPrev.addEventListener("click", () => irAFoto(indiceActual - 1));
+lbNext.addEventListener("click", () => irAFoto(indiceActual + 1));
+window.addEventListener("resize", () => {
+  if(lightbox.classList.contains("open")) irAFoto(indiceActual, true);
+});
+
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  filtro = b.dataset.filter;
+  document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("active", x === b));
+  dibujar();
+}));
+busqueda.addEventListener("input", dibujar);
+
+function cerrar(){ lightbox.classList.remove("open"); }
+document.getElementById("cerrar").addEventListener("click", cerrar);
+lightbox.addEventListener("click", e => { if(e.target === lightbox || e.target === lbTrack) cerrar(); });
+document.addEventListener("keydown", e => {
+  if(!lightbox.classList.contains("open")) return;
+  if(e.key === "Escape") cerrar();
+  if(e.key === "ArrowLeft") irAFoto(indiceActual - 1);
+  if(e.key === "ArrowRight") irAFoto(indiceActual + 1);
+});
+
 dibujar();
 </script>
 </body>

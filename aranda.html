@@ -38,19 +38,37 @@ video{display:block;width:100%;max-height:68vh;background:#000;border-radius:4px
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .search{background:#1b2a32;border:1px solid #53616a;color:white;padding:10px 13px;border-radius:3px;min-width:min(100%,260px);font:inherit}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
-.tile{margin:0;background:#1a2931;border:1px solid #344650;border-radius:5px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s}
+.tile{margin:0;background:#1a2931;border:1px solid #344650;border-radius:5px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s;display:flex;flex-direction:column}
 .tile:hover{transform:translateY(-3px);border-color:var(--gold)}
 .tile img{width:100%;height:175px;object-fit:cover;display:block;background:#0a1115;color:var(--muted)}
-.tile figcaption{padding:10px 12px;font-size:.88rem;line-height:1.35}
-.tile figcaption small{display:block;color:#aeb9bd;margin-top:4px}
+.tile figcaption{padding:10px 12px;font-size:.88rem;line-height:1.35;display:flex;flex-direction:column;gap:4px}
+.tile-title{color:var(--paper);font-weight:600;word-break:break-word}
+.tile figcaption small{display:block;color:#aeb9bd}
 .empty{color:var(--muted);padding:24px 0}
 footer{background:#0b1216;border-top:1px solid #344650;padding:28px 5vw;color:#aeb9bd;text-align:center;font-size:.88rem}
 footer a{color:var(--gold)}
-#lightbox{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;padding:24px;z-index:5}
+
+#lightbox{position:fixed;inset:0;background:#000f;display:none;flex-direction:column;justify-content:center;z-index:20}
 #lightbox.open{display:flex}
-#lightbox img{max-width:min(1100px,95vw);max-height:82vh;object-fit:contain;box-shadow:0 10px 50px #000}
-#lightbox button{position:absolute;top:18px;right:22px;background:#1b2a32;color:white;border:1px solid #aaa;padding:8px 13px;font-size:1.1rem;cursor:pointer}
-@media(max-width:600px){.hero{padding-top:42px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile img{height:125px}.tile figcaption{font-size:.78rem;padding:8px}}
+.lb-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;color:var(--muted);font-size:.9rem;z-index:2}
+#lightbox .lb-close{background:#1b2a32;color:white;border:1px solid #aaa;padding:8px 13px;font-size:1rem;cursor:pointer;border-radius:3px}
+.lb-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;flex:1;align-items:center;scrollbar-width:thin;scrollbar-color:var(--gold) #1b2a32}
+.lb-slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 56px}
+.lb-slide img{max-width:min(1100px,92vw);max-height:74vh;object-fit:contain;box-shadow:0 10px 50px #000}
+.lb-caption{margin-top:12px;color:var(--paper);font-size:.95rem;text-align:center;max-width:900px}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);background:#1b2a32cc;color:#fff;border:1px solid #778892;width:42px;height:42px;border-radius:50%;font-size:1.3rem;cursor:pointer;z-index:22}
+.lb-nav:hover{border-color:var(--gold);color:var(--gold)}
+#lb-prev{left:14px}
+#lb-next{right:14px}
+
+@media(max-width:600px){
+  .hero{padding-top:42px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .tile img{height:125px}
+  .tile figcaption{font-size:.78rem;padding:8px}
+  .lb-slide{padding:10px 14px}
+  .lb-nav{width:36px;height:36px;font-size:1.1rem}
+}
 </style>
 </head>
 <body>
@@ -64,6 +82,7 @@ footer a{color:var(--gold)}
     <div class="hero-actions">
       <a class="btn primary" href="#galeria">Ver la galería</a>
       <a class="btn" href="#videos">Ver vídeo</a>
+      <a class="btn primary" href="https://www.ribiertete.com/producto/museo-del-tren/">Web del museo →</a>
       <a class="btn home-link" href="./index.html">← VOLVER A RINCONES DEL FERROCARRIL</a>
     </div>
   </div>
@@ -114,7 +133,16 @@ footer a{color:var(--gold)}
   </nav>
 </footer>
 
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button type="button" id="cerrar" aria-label="Cerrar imagen">Cerrar ✕</button><img id="ampliada" alt=""></div>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotografías con desplazamiento horizontal">
+  <div class="lb-topbar">
+    <span id="lb-contador">1 / 1</span>
+    <button type="button" class="lb-close" id="cerrar" aria-label="Cerrar imagen">Cerrar ✕</button>
+  </div>
+  <button type="button" class="lb-nav" id="lb-prev" aria-label="Fotografía anterior">‹</button>
+  <div class="lb-track" id="lb-track"></div>
+  <button type="button" class="lb-nav" id="lb-next" aria-label="Fotografía siguiente">›</button>
+</div>
+
 <script>
 const videos = ["aranda.mp4"];
 const videoEl = document.getElementById("reproductor");
@@ -130,7 +158,11 @@ function cargarVideo(i, reproducir=false) {
   if(reproducir) videoEl.play().catch(()=>{});
 }
 videoEl.addEventListener("ended",()=>{
-  estadoEl.textContent = "Reproducción completada (1 de 1).";
+  if(indiceVideo < videos.length - 1){
+    cargarVideo(indiceVideo + 1, true);
+  } else {
+    estadoEl.textContent = `Reproducción completada (${videos.length} de ${videos.length}).`;
+  }
 });
 botonesVideo.forEach(b=>b.addEventListener("click",()=>cargarVideo(Number(b.dataset.index),true)));
 cargarVideo(0);
@@ -173,8 +205,12 @@ const imagenes = [
 "Tractor de maniobras serie 303 1.webp",
 "Tractor de maniobras serie 303 2.webp",
 "triciclo de carga.webp",
-"vagon cerrado de mercancias J-300000.webp",
+"vagon cerrado de mercancias J-300000.webp"
 ];
+
+function sinExtension(nombre){
+  return nombre.replace(/\.[^/.]+$/, "");
+}
 
 function categoria(nombre){
   const n = nombre.toLowerCase();
@@ -195,39 +231,124 @@ function etiquetaCategoria(cat){
   }
 }
 
-const grid=document.getElementById("galeria-grid");
-const contador=document.getElementById("contador");
-const busqueda=document.getElementById("busqueda");
-let filtro="todas";
+const grid = document.getElementById("galeria-grid");
+const contador = document.getElementById("contador");
+const busqueda = document.getElementById("busqueda");
+const lightbox = document.getElementById("lightbox");
+const lbTrack = document.getElementById("lb-track");
+const lbContador = document.getElementById("lb-contador");
+const lbPrev = document.getElementById("lb-prev");
+const lbNext = document.getElementById("lb-next");
 
-function dibujar(){
-  const q=busqueda.value.trim().toLocaleLowerCase("es");
-  const visibles=imagenes.filter(nombre=>(filtro==="todas"||categoria(nombre)===filtro)&&nombre.toLocaleLowerCase("es").includes(q));
-  grid.innerHTML="";
-  contador.textContent=`${visibles.length} de ${imagenes.length} fotografías`;
-  visibles.forEach(nombre=>{
-    const fig=document.createElement("figure");fig.className="tile";
-    const img=document.createElement("img");img.src=encodeURI("Aranda/"+nombre);img.alt=nombre.replace(/\\.webp$/i,"");img.loading="lazy";
-    img.onerror=()=>{img.alt="No se ha podido cargar esta fotografía";img.title="Comprueba que el archivo existe en la subcarpeta aranda.";};
-    const cap=document.createElement("figcaption");
-    const small=document.createElement("small");small.textContent=etiquetaCategoria(categoria(nombre));
-    cap.appendChild(small);fig.append(img,cap);
-    fig.addEventListener("click",()=>{
-      document.getElementById("ampliada").src=img.src;
-      document.getElementById("ampliada").alt=nombre.replace(/\\.webp$/i,"");
-      document.getElementById("lightbox").classList.add("open");
-    });
-    grid.appendChild(fig);
-  });
-  if(!visibles.length)grid.innerHTML='<p class="empty">No se han encontrado fotografías.</p>';
+let filtro = "todas";
+let fotosActuales = [];
+let indiceActual = 0;
+
+function actualizarContadorLightbox(){
+  if(!fotosActuales.length) return;
+  const ancho = lbTrack.clientWidth || 1;
+  const idx = Math.min(fotosActuales.length - 1, Math.max(0, Math.round(lbTrack.scrollLeft / ancho)));
+  indiceActual = idx;
+  lbContador.textContent = `${idx + 1} / ${fotosActuales.length}`;
 }
 
-document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{filtro=b.dataset.filter;document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("active",x===b));dibujar();}));
-busqueda.addEventListener("input",dibujar);
-function cerrar(){document.getElementById("lightbox").classList.remove("open");}
-document.getElementById("cerrar").addEventListener("click",cerrar);
-document.getElementById("lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")cerrar();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar();});
+function irAFoto(idx, instantaneo=false){
+  if(!fotosActuales.length) return;
+  indiceActual = Math.min(fotosActuales.length - 1, Math.max(0, idx));
+  const destino = indiceActual * lbTrack.clientWidth;
+  lbTrack.scrollTo({ left: destino, behavior: instantaneo ? "auto" : "smooth" });
+  lbContador.textContent = `${indiceActual + 1} / ${fotosActuales.length}`;
+}
+
+function construirSlidesLightbox(lista){
+  lbTrack.innerHTML = "";
+  lista.forEach(nombre => {
+    const titulo = sinExtension(nombre);
+    const slide = document.createElement("div");
+    slide.className = "lb-slide";
+
+    const img = document.createElement("img");
+    img.src = encodeURI("Aranda/" + nombre);
+    img.alt = titulo;
+    img.loading = "lazy";
+
+    const cap = document.createElement("div");
+    cap.className = "lb-caption";
+    cap.textContent = titulo;
+
+    slide.append(img, cap);
+    lbTrack.appendChild(slide);
+  });
+}
+
+function abrirLightbox(idx){
+  construirSlidesLightbox(fotosActuales);
+  lightbox.classList.add("open");
+  requestAnimationFrame(() => irAFoto(idx, true));
+}
+
+function dibujar(){
+  const q = busqueda.value.trim().toLocaleLowerCase("es");
+  const visibles = imagenes.filter(nombre => (filtro === "todas" || categoria(nombre) === filtro) && nombre.toLocaleLowerCase("es").includes(q));
+  fotosActuales = visibles;
+  grid.innerHTML = "";
+  contador.textContent = `${visibles.length} de ${imagenes.length} fotografías`;
+
+  visibles.forEach((nombre, i) => {
+    const titulo = sinExtension(nombre);
+    const fig = document.createElement("figure");
+    fig.className = "tile";
+
+    const img = document.createElement("img");
+    img.src = encodeURI("Aranda/" + nombre);
+    img.alt = titulo;
+    img.loading = "lazy";
+    img.onerror = () => {
+      img.alt = "No se ha podido cargar esta fotografía";
+      img.title = "Comprueba que el archivo existe en la subcarpeta Aranda.";
+    };
+
+    const cap = document.createElement("figcaption");
+    const spanTitulo = document.createElement("span");
+    spanTitulo.className = "tile-title";
+    spanTitulo.textContent = titulo;
+
+    const small = document.createElement("small");
+    small.textContent = etiquetaCategoria(categoria(nombre));
+
+    cap.append(spanTitulo, small);
+    fig.append(img, cap);
+    fig.addEventListener("click", () => abrirLightbox(i));
+    grid.appendChild(fig);
+  });
+
+  if(!visibles.length) grid.innerHTML = '<p class="empty">No se han encontrado fotografías.</p>';
+}
+
+lbTrack.addEventListener("scroll", actualizarContadorLightbox, { passive: true });
+lbPrev.addEventListener("click", () => irAFoto(indiceActual - 1));
+lbNext.addEventListener("click", () => irAFoto(indiceActual + 1));
+window.addEventListener("resize", () => {
+  if(lightbox.classList.contains("open")) irAFoto(indiceActual, true);
+});
+
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  filtro = b.dataset.filter;
+  document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("active", x === b));
+  dibujar();
+}));
+busqueda.addEventListener("input", dibujar);
+
+function cerrar(){ lightbox.classList.remove("open"); }
+document.getElementById("cerrar").addEventListener("click", cerrar);
+lightbox.addEventListener("click", e => { if(e.target === lightbox || e.target === lbTrack) cerrar(); });
+document.addEventListener("keydown", e => {
+  if(!lightbox.classList.contains("open")) return;
+  if(e.key === "Escape") cerrar();
+  if(e.key === "ArrowLeft") irAFoto(indiceActual - 1);
+  if(e.key === "ArrowRight") irAFoto(indiceActual + 1);
+});
+
 dibujar();
 </script>
 </body>
