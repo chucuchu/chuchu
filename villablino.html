@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17232b">
 <title>Villablino · El Ponfeblino · Patrimonio ferroviario</title>
+<meta name="description" content="Villablino y el Ponfeblino: historia del ferrocarril minero del Sil, galería de locomotoras, vagones de madera, vagonetas y vídeo.">
+
+<!-- Open Graph (WhatsApp, Facebook, LinkedIn, etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Rincones del Ferrocarril">
+<meta property="og:title" content="Villablino · El Ponfeblino · Patrimonio ferroviario">
+<meta property="og:description" content="Villablino y el Ponfeblino: historia del ferrocarril minero del Sil, galería de locomotoras, vagones de madera, vagonetas y vídeo.">
+<meta property="og:url" content="https://chucuchu.github.io/chuchu/villablino.html">
+<meta property="og:image" content="https://chucuchu.github.io/chuchu/locomotora_1001.webp">
+<meta property="og:image:alt" content="Locomotora 1001 del Ponfeblino en Villablino">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Villablino · El Ponfeblino · Patrimonio ferroviario">
+<meta name="twitter:description" content="Villablino y el Ponfeblino: historia del ferrocarril minero del Sil, galería de locomotoras, vagones de madera, vagonetas y vídeo.">
+<meta name="twitter:image" content="https://chucuchu.github.io/chuchu/locomotora_1001.webp">
 <style>
 :root{--ink:#17232b;--ink2:#22343e;--gold:#d5a84c;--paper:#f2eee5;--muted:#c4c9c8}
 *{box-sizing:border-box}
@@ -252,100 +269,4 @@ function irAFoto(idx, instantaneo=false){
   if(!fotosActuales.length) return;
   indiceActual = Math.min(fotosActuales.length - 1, Math.max(0, idx));
   const destino = indiceActual * lbTrack.clientWidth;
-  lbTrack.scrollTo({ left: destino, behavior: instantaneo ? "auto" : "smooth" });
-  lbContador.textContent = `${indiceActual + 1} / ${fotosActuales.length}`;
-}
-
-function construirSlidesLightbox(lista){
-  lbTrack.innerHTML = "";
-  lista.forEach(nombre => {
-    const titulo = sinExtension(nombre);
-    const slide = document.createElement("div");
-    slide.className = "lb-slide";
-
-    const img = document.createElement("img");
-    img.src = encodeURI("villablino/" + nombre);
-    img.alt = titulo;
-    img.loading = "lazy";
-
-    const cap = document.createElement("div");
-    cap.className = "lb-caption";
-    cap.textContent = titulo;
-
-    slide.append(img, cap);
-    lbTrack.appendChild(slide);
-  });
-}
-
-function abrirLightbox(idx){
-  construirSlidesLightbox(fotosActuales);
-  lightbox.classList.add("open");
-  requestAnimationFrame(() => irAFoto(idx, true));
-}
-
-function dibujar(){
-  const q = busqueda.value.trim().toLocaleLowerCase("es");
-  const visibles = imagenes.filter(nombre => (filtro === "todas" || categoria(nombre) === filtro) && nombre.toLocaleLowerCase("es").includes(q));
-  fotosActuales = visibles;
-  grid.innerHTML = "";
-  contador.textContent = `${visibles.length} de ${imagenes.length} fotografías`;
-
-  visibles.forEach((nombre, i) => {
-    const titulo = sinExtension(nombre);
-    const fig = document.createElement("figure");
-    fig.className = "tile";
-
-    const img = document.createElement("img");
-    img.src = encodeURI("villablino/" + nombre);
-    img.alt = titulo;
-    img.loading = "lazy";
-    img.onerror = () => {
-      img.alt = "No se ha podido cargar esta fotografía";
-      img.title = "Comprueba que el archivo existe en la subcarpeta villablino.";
-    };
-
-    const cap = document.createElement("figcaption");
-    const spanTitulo = document.createElement("span");
-    spanTitulo.className = "tile-title";
-    spanTitulo.textContent = titulo;
-
-    const small = document.createElement("small");
-    small.textContent = etiquetaCategoria(categoria(nombre));
-
-    cap.append(spanTitulo, small);
-    fig.append(img, cap);
-    fig.addEventListener("click", () => abrirLightbox(i));
-    grid.appendChild(fig);
-  });
-
-  if(!visibles.length) grid.innerHTML = '<p class="empty">No se han encontrado fotografías.</p>';
-}
-
-lbTrack.addEventListener("scroll", actualizarContadorLightbox, { passive: true });
-lbPrev.addEventListener("click", () => irAFoto(indiceActual - 1));
-lbNext.addEventListener("click", () => irAFoto(indiceActual + 1));
-window.addEventListener("resize", () => {
-  if(lightbox.classList.contains("open")) irAFoto(indiceActual, true);
-});
-
-document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
-  filtro = b.dataset.filter;
-  document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("active", x === b));
-  dibujar();
-}));
-busqueda.addEventListener("input", dibujar);
-
-function cerrar(){ lightbox.classList.remove("open"); }
-document.getElementById("cerrar").addEventListener("click", cerrar);
-lightbox.addEventListener("click", e => { if(e.target === lightbox || e.target === lbTrack) cerrar(); });
-document.addEventListener("keydown", e => {
-  if(!lightbox.classList.contains("open")) return;
-  if(e.key === "Escape") cerrar();
-  if(e.key === "ArrowLeft") irAFoto(indiceActual - 1);
-  if(e.key === "ArrowRight") irAFoto(indiceActual + 1);
-});
-
-dibujar();
-</script>
-</body>
-</html>
+  lbTrack.scrollTo({ left:
