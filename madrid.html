@@ -1,65 +1,399 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vídeos de Madrid</title>
-  <style>
-    body {
-      margin: 0;
-      background: #111;
-      color: #fff;
-      font-family: system-ui, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      gap: 14px;
-      padding: 16px;
-      box-sizing: border-box;
-    }
-    video {
-      width: 100%;
-      max-width: 900px;
-      border-radius: 10px;
-      background: #000;
-    }
-    .info {
-      font-size: 0.95rem;
-      opacity: 0.9;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17232b">
+<meta name="description" content="Museo del Ferrocarril de Madrid en la antigua estación de Delicias: historia ferroviaria, colección de referencia, piezas cedidas, galería y vídeos.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Rincones del Ferrocarril">
+<meta property="og:title" content="Madrid · Museo del Ferrocarril de Madrid">
+<meta property="og:description" content="Museo del Ferrocarril de Madrid en la antigua estación de Delicias: historia ferroviaria, colección de referencia, piezas cedidas, galería y vídeos.">
+<meta property="og:url" content="https://chucuchu.github.io/chuchu/madrid.html">
+<meta property="og:image" content="https://chucuchu.github.io/chuchu/automotor_TER.jpg">
+<meta property="og:image:secure_url" content="https://chucuchu.github.io/chuchu/automotor_TER.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Automotor TER en el Museo del Ferrocarril de Madrid">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Madrid · Museo del Ferrocarril de Madrid">
+<meta name="twitter:description" content="Museo del Ferrocarril de Madrid en la antigua estación de Delicias: historia ferroviaria, colección de referencia, piezas cedidas, galería y vídeos.">
+<meta name="twitter:image" content="https://chucuchu.github.io/chuchu/automotor_TER.jpg">
+<title>Madrid · Patrimonio ferroviario</title>
+<style>
+:root{--ink:#17232b;--ink2:#22343e;--gold:#d5a84c;--paper:#f2eee5;--muted:#c4c9c8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#111a20;color:var(--paper);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
+a{color:inherit}
+header{background:linear-gradient(120deg,rgba(13,25,32,.92),rgba(22,39,48,.84)),repeating-linear-gradient(0deg,transparent 0 28px,rgba(255,255,255,.025) 29px 30px),url("./automotor_TER.jpg") center/cover no-repeat;border-bottom:4px solid var(--gold)}
+.topline{padding:14px 5vw;border-bottom:1px solid #ffffff20;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+.hero{max-width:1180px;margin:auto;padding:62px 5vw 58px}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.5rem,7vw,5.6rem);line-height:.98;margin:14px 0 22px;letter-spacing:-.045em}
+h1 span{display:block;color:var(--gold);font-size:.42em;letter-spacing:.12em;margin-top:18px}
+.intro{max-width:none;width:100%;color:#e0e3df;font-size:1.08rem;text-align:justify;text-justify:inter-word}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;padding:11px 18px;border:1px solid var(--gold);border-radius:3px;font-weight:650}
+.btn.primary{background:var(--gold);color:#18242b}
+.btn.special{background:#233742;color:#f7dfb0;border:2px solid var(--gold);font-weight:750}
+.btn.special:hover{background:#2c4654}
+.btn.home-link{background:var(--gold)!important;color:#17232b!important;border:2px solid #f3d48b!important;font-weight:800;padding:13px 20px;box-shadow:0 3px 12px #0008}
+.btn.home-link:hover{background:#f0c66e!important;transform:translateY(-2px)}
+main{max-width:1280px;margin:auto;padding:38px 5vw 80px}
+section{margin:0 0 64px;scroll-margin-top:20px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.eyebrow{color:var(--gold);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.1;margin:5px 0}
+.lead{color:var(--muted);margin:8px 0 0;max-width:720px}
+.player-wrap{background:#05090c;border:1px solid #52616a;border-radius:8px;padding:12px}
+video{display:block;width:100%;max-height:68vh;background:#000;border-radius:4px}
+.player-status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;padding:10px 4px 2px}
+.playlist{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.playlist button,.filters button{background:#24343d;color:var(--paper);border:1px solid #53616a;padding:8px 13px;border-radius:3px;cursor:pointer}
+.playlist button.active,.filters button.active{background:var(--gold);color:#17232b;border-color:var(--gold);font-weight:700}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.search{background:#1b2a32;border:1px solid #53616a;color:white;padding:10px 13px;border-radius:3px;min-width:min(100%,260px);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
+.tile{margin:0;background:#1a2931;border:1px solid #344650;border-radius:5px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s;display:flex;flex-direction:column}
+.tile:hover{transform:translateY(-3px);border-color:var(--gold)}
+.tile img{width:100%;height:175px;object-fit:cover;display:block;background:#0a1115;color:var(--muted)}
+.tile figcaption{padding:10px 12px;font-size:.88rem;line-height:1.35;display:flex;flex-direction:column;gap:4px}
+.tile-title{color:var(--paper);font-weight:600;word-break:break-word}
+.tile figcaption small{display:block;color:#aeb9bd}
+.empty{color:var(--muted);padding:24px 0}
+footer{background:#0b1216;border-top:1px solid #344650;padding:28px 5vw;color:#aeb9bd;text-align:center;font-size:.88rem}
+footer a{color:var(--gold)}
+
+#lightbox{position:fixed;inset:0;background:#000f;display:none;flex-direction:column;justify-content:center;z-index:20}
+#lightbox.open{display:flex}
+.lb-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;color:var(--muted);font-size:.9rem;z-index:2}
+#lightbox .lb-close{background:#1b2a32;color:white;border:1px solid #aaa;padding:8px 13px;font-size:1rem;cursor:pointer;border-radius:3px}
+.lb-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;flex:1;align-items:center;scrollbar-width:thin;scrollbar-color:var(--gold) #1b2a32}
+.lb-slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 56px}
+.lb-slide img{max-width:min(1100px,92vw);max-height:74vh;object-fit:contain;box-shadow:0 10px 50px #000}
+.lb-caption{margin-top:12px;color:var(--paper);font-size:.95rem;text-align:center;max-width:900px}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);background:#1b2a32cc;color:#fff;border:1px solid #778892;width:42px;height:42px;border-radius:50%;font-size:1.3rem;cursor:pointer;z-index:22}
+.lb-nav:hover{border-color:var(--gold);color:var(--gold)}
+#lb-prev{left:14px}
+#lb-next{right:14px}
+
+@media(max-width:600px){
+  .hero{padding-top:42px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .tile img{height:125px}
+  .tile figcaption{font-size:.78rem;padding:8px}
+  .lb-slide{padding:10px 14px}
+  .lb-nav{width:36px;height:36px;font-size:1.1rem}
+}
+</style>
 </head>
 <body>
-  <div class="info" id="estado">Cargando vídeo 1 de 1...</div>
-  <video id="reproductor" controls playsinline></video>
+<header>
+  <div class="topline"><span>Patrimonio ferroviario · Estación de Delicias</span><span>Madrid</span></div>
+  <div class="hero">
+    <div class="kicker">Centro neurálgico y memoria ferroviaria de España</div>
+    <h1>Madrid<span>Museo del Ferrocarril de Madrid</span></h1>
+    <p class="intro">La transformación urbana y económica de Madrid a partir del siglo XIX quedó indisolublemente unida al ferrocarril: la capital pasó de ser el centro radial de la red peninsular a articular el comercio, los desplazamientos y la industria de todo el país. Su sede actual, la antigua estación de Delicias —inaugurada en 1880 como ejemplo de arquitectura ferroviaria en hierro—, resume ese pulso histórico y alberga desde 1984 el gran museo de referencia del ferrocarril en España, gestionado por la Fundación de los Ferrocarriles Españoles.</p>
+    <p class="intro">A lo largo de estas décadas, el museo ha reunido y preservado locomotoras de vapor, diésel y eléctricas, automotores, coches históricos, enclavamientos y archivos que explican la evolución técnica de la tracción y la explotación. Buena parte de este patrimonio se ha enriquecido mediante cesiones y transferencias de operadores, administraciones y colecciones históricas —como mesas de palancas y material procedente de la red ferroviaria—, además de actuar a su vez como depositario y prestamista de piezas para exposiciones y museos de todo el territorio.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#galeria">Ver la galería</a>
+      <a class="btn" href="#videos">Ver vídeos</a>
+      <a class="btn special" href="https://museodelferrocarril.org/" target="_blank" rel="noopener noreferrer">Web del museo →</a>
+      <a class="btn home-link" href="./index.html">← VOLVER A RINCONES DEL FERROCARRIL</a>
+    </div>
+  </div>
+</header>
+<main>
+<section id="videos">
+  <div class="section-head"><div><div class="eyebrow">Audiovisual</div><h2>Vídeos de Madrid</h2><p class="lead">Grabaciones de nuestra visita al Museo del Ferrocarril de Madrid en Delicias.</p></div></div>
+  <div class="player-wrap">
+    <video id="reproductor" controls playsinline preload="metadata"></video>
+    <div class="player-status"><span id="estado" aria-live="polite">Preparando vídeo 1 de 4.</span><span>La reproducción continúa automáticamente al terminar cada vídeo.</span></div>
+    <div class="playlist" id="playlist">
+      <button type="button" data-index="0" class="active">madrid.mp4</button>
+      <button type="button" data-index="1">madrid 2.mp4</button>
+      <button type="button" data-index="2">madrid 3.mp4</button>
+      <button type="button" data-index="3">madrid 4.mp4</button>
+    </div>
+  </div>
+</section>
+<section id="galeria">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Archivo fotográfico</div>
+      <h2>Galería de Madrid</h2>
+      <p class="lead">Filtra por tipo de material, tracción o espacio del museo, o busca por nombre de archivo.</p>
+    </div>
+    <div id="contador" class="eyebrow"></div>
+  </div>
+  <div class="filters">
+    <button type="button" class="active" data-filter="todas">Todas</button>
+    <button type="button" data-filter="vapor">Vapor</button>
+    <button type="button" data-filter="electrica">Eléctricas</button>
+    <button type="button" data-filter="diesel_automotores">Diésel y automotores</button>
+    <button type="button" data-filter="vagones">Coches, vagones y vía</button>
+    <button type="button" data-filter="otros">Estación y otros</button>
+    <input class="search" id="busqueda" type="search" placeholder="Buscar una fotografía…" aria-label="Buscar una fotografía">
+  </div>
+  <div class="grid" id="galeria-grid"></div>
+</section>
+<div style="text-align:center;margin:10px 0 55px">
+  <a class="btn home-link" href="./index.html">← VOLVER A LA PÁGINA PRINCIPAL</a>
+</div>
+</main>
 
-  <script>
-    const videos = [
-      "Madrid.mp4"
-    ];
+<footer>
+  <p>Rincones del Ferrocarril · Un viaje con mi hermano por el patrimonio ferroviario</p>
+  <p>Madrid · Museo del Ferrocarril de Madrid (Estación de Delicias).</p>
+  <nav class="footer-links" aria-label="Información legal">
+    <a href="legal.html#aviso-legal">Aviso legal</a>
+    <a href="legal.html#privacidad">Política de privacidad</a>
+    <a href="legal.html#cookies">Política de cookies</a>
+  </nav>
+</footer>
 
-    let indice = 0;
-    const videoEl = document.getElementById("reproductor");
-    const estadoEl = document.getElementById("estado");
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotografías con desplazamiento horizontal">
+  <div class="lb-topbar">
+    <span id="lb-contador">1 / 1</span>
+    <button type="button" class="lb-close" id="cerrar" aria-label="Cerrar imagen">Cerrar ✕</button>
+  </div>
+  <button type="button" class="lb-nav" id="lb-prev" aria-label="Fotografía anterior">‹</button>
+  <div class="lb-track" id="lb-track"></div>
+  <button type="button" class="lb-nav" id="lb-next" aria-label="Fotografía siguiente">›</button>
+</div>
 
-    function cargarVideo(i) {
-      indice = i;
-      videoEl.src = encodeURI(videos[indice]);
-      estadoEl.textContent = "Reproduciendo " + (indice + 1) + " de " + videos.length + ": " + videos[indice];
-    }
+<script>
+const videos = [
+  "madrid.mp4",
+  "madrid 2.mp4",
+  "madrid 3.mp4",
+  "madrid 4.mp4"
+];
+const videoEl = document.getElementById("reproductor");
+const estadoEl = document.getElementById("estado");
+const botonesVideo = [...document.querySelectorAll("#playlist button")];
+let indiceVideo = 0;
+function cargarVideo(i, reproducir=false) {
+  indiceVideo = i;
+  videoEl.src = encodeURI(videos[i]);
+  estadoEl.textContent = `Vídeo ${i+1} de ${videos.length}: ${videos[i]}`;
+  botonesVideo.forEach((b,n)=>b.classList.toggle("active",n===i));
+  videoEl.load();
+  if(reproducir) videoEl.play().catch(()=>{});
+}
+videoEl.addEventListener("ended",()=>{
+  if(indiceVideo < videos.length - 1){
+    cargarVideo(indiceVideo + 1, true);
+  } else {
+    estadoEl.textContent = `Reproducción completada (${videos.length} de ${videos.length}).`;
+  }
+});
+botonesVideo.forEach(b=>b.addEventListener("click",()=>cargarVideo(Number(b.dataset.index),true)));
+cargarVideo(0);
 
-    videoEl.addEventListener("ended", () => {
-      if (indice + 1 < videos.length) {
-        cargarVideo(indice + 1);
-        videoEl.play().catch(() => {});
-      } else {
-        estadoEl.textContent = "Reproducción completada (1 de 1).";
-      }
-    });
+const imagenes = [
+  "antigua estacion deicias madrid.webp",
+  "Automotor Renfe 597 Serie 597 Fiat TER (2).webp",
+  "Automotor Renfe 597 Serie 597 Fiat TER (3).webp",
+  "Automotor Renfe 597 Serie 597 Fiat TER.webp",
+  "Automotor Renfe Serie 432.webp",
+  "automotor térmico RENFE serie 9100.webp",
+  "Automotriz Fiat ALn 556.webp",
+  "cabina de locomotora electrica (2).webp",
+  "Cabina de locomotora electrica.webp",
+  "camion fargo power wagon sobre railes.webp",
+  "carruaje omnibus del ferro carril.webp",
+  "Coche de pasajeros antiguo.webp",
+  "coche de pasajeros ferroviario de madera.webp",
+  "coche de viajeros C16.webp",
+  "coche motor Fiat Materfer.webp",
+  "coche salon JMR.webp",
+  "Dresina de vía férrea.webp",
+  "Enclavamiento de palancas ferroviarias.webp",
+  "Estación de tren de Delicias.webp",
+  "Grua ferroviaria.webp",
+  "interior Vagón de cocina ferroviario histórico.webp",
+  "locomotora de vapor 020-0231en el exterior del Museo del Ferrocarril de Madrid (2).webp",
+  "locomotora de vapor 020-0231en el exterior del Museo del Ferrocarril de Madrid.webp",
+  "locomotora de vapor 030-2107 el alagon.webp",
+  "locomotora de vapor 040-2091 el cinca.webp",
+  "Locomotora de vapor 1 Tardienta.webp",
+  "locomotora de vapor 130-0201 Pucheta.webp",
+  "Locomotora de vapor 230-2059.webp",
+  "Locomotora de vapor antigua (1).webp",
+  "Locomotora de vapor Mastodonte 240-4001.webp",
+  "Locomotora de vapor Mikado 141F 231-2416 seccionada (2).webp",
+  "Locomotora de vapor Mikado 141F 231-2416 seccionada (3).webp",
+  "Locomotora de vapor Mikado 141F 231-2416 seccionada.webp",
+  "Locomotora de vapor minera 020-T de Barruelo.webp",
+  "Locomotora de vapor RENFE 242F-2009 confederacion.webp",
+  "Locomotora de vapor RFE 120-0201.webp",
+  "Locomotora de vapor RFE Mikado 141F 231-2006.webp",
+  "Locomotora diesel Alsthom 1615 marilyn.webp",
+  "locomotora diesel RENFE 10601 taurus (306-001-9).webp",
+  "Locomotora diésel RENFE 10201.webp",
+  "locomotora electrica RENFE 7420.webp",
+  "locomotora electrica trifasica n3.webp",
+  "locomotora eléctrica 7507.webp",
+  "Locomotora eléctrica Norte 6101.webp",
+  "locomotora eléctrica Renfe 6005.webp",
+  "Locomotora RENFE 1615 marilyn.webp",
+  "Locomotora Renfe 340 020 3 (1).webp",
+  "Locomotora Renfe 340 020 3 (2).webp",
+  "Locomotora Renfe 340 020 3.webp",
+  "Locomotora Talgo II Virgen de Aranzazu (2).webp",
+  "Locomotora Talgo II Virgen de Aranzazu (3).webp",
+  "Locomotora Talgo II Virgen de Aranzazu (4).webp",
+  "Locomotora Talgo II Virgen de Aranzazu (5).webp",
+  "Locomotora Talgo II Virgen de Aranzazu.webp",
+  "Museo del Ferrocarril de Madrid.webp",
+  "Vagón de cocina ferroviario histórico.webp",
+  "Vagón de tren histórico.webp"
+];
 
-    cargarVideo(0);
-  </script>
+function sinExtension(nombre){
+  return nombre.replace(/\.[^/.]+$/, "");
+}
+
+function categoria(nombre){
+  const n = nombre.toLowerCase();
+  if (n.includes("vapor")) return "vapor";
+  if (n.includes("eléctrica") || n.includes("electrica")) return "electrica";
+  if (n.includes("automotor") || n.includes("automotriz") || n.includes("diesel") || n.includes("diésel") || n.includes("talgo") || n.includes("1615") || n.includes("340")) return "diesel_automotores";
+  if (n.includes("coche") || n.includes("vagón") || n.includes("vagon") || n.includes("carruaje") || n.includes("dresina") || n.includes("grua") || n.includes("fargo")) return "vagones";
+  return "otros";
+}
+
+function etiquetaCategoria(cat){
+  switch(cat){
+    case "vapor": return "Locomotoras de vapor";
+    case "electrica": return "Locomotoras eléctricas";
+    case "diesel_automotores": return "Diésel y automotores";
+    case "vagones": return "Coches, vagones y vía";
+    default: return "Estación y otros";
+  }
+}
+
+const grid = document.getElementById("galeria-grid");
+const contador = document.getElementById("contador");
+const busqueda = document.getElementById("busqueda");
+const lightbox = document.getElementById("lightbox");
+const lbTrack = document.getElementById("lb-track");
+const lbContador = document.getElementById("lb-contador");
+const lbPrev = document.getElementById("lb-prev");
+const lbNext = document.getElementById("lb-next");
+
+let filtro = "todas";
+let fotosActuales = [];
+let indiceActual = 0;
+
+function actualizarContadorLightbox(){
+  if(!fotosActuales.length) return;
+  const ancho = lbTrack.clientWidth || 1;
+  const idx = Math.min(fotosActuales.length - 1, Math.max(0, Math.round(lbTrack.scrollLeft / ancho)));
+  indiceActual = idx;
+  lbContador.textContent = `${idx + 1} / ${fotosActuales.length}`;
+}
+
+function irAFoto(idx, instantaneo=false){
+  if(!fotosActuales.length) return;
+  indiceActual = Math.min(fotosActuales.length - 1, Math.max(0, idx));
+  const destino = indiceActual * lbTrack.clientWidth;
+  lbTrack.scrollTo({ left: destino, behavior: instantaneo ? "auto" : "smooth" });
+  lbContador.textContent = `${indiceActual + 1} / ${fotosActuales.length}`;
+}
+
+function construirSlidesLightbox(lista){
+  lbTrack.innerHTML = "";
+  lista.forEach(nombre => {
+    const titulo = sinExtension(nombre);
+    const slide = document.createElement("div");
+    slide.className = "lb-slide";
+
+    const img = document.createElement("img");
+    img.src = encodeURI("madrid/" + nombre);
+    img.alt = titulo;
+    img.loading = "lazy";
+
+    const cap = document.createElement("div");
+    cap.className = "lb-caption";
+    cap.textContent = titulo;
+
+    slide.append(img, cap);
+    lbTrack.appendChild(slide);
+  });
+}
+
+function abrirLightbox(idx){
+  construirSlidesLightbox(fotosActuales);
+  lightbox.classList.add("open");
+  requestAnimationFrame(() => irAFoto(idx, true));
+}
+
+function dibujar(){
+  const q = busqueda.value.trim().toLocaleLowerCase("es");
+  const visibles = imagenes.filter(nombre => (filtro === "todas" || categoria(nombre) === filtro) && nombre.toLocaleLowerCase("es").includes(q));
+  fotosActuales = visibles;
+  grid.innerHTML = "";
+  contador.textContent = `${visibles.length} de ${imagenes.length} fotografías`;
+
+  visibles.forEach((nombre, i) => {
+    const titulo = sinExtension(nombre);
+    const fig = document.createElement("figure");
+    fig.className = "tile";
+
+    const img = document.createElement("img");
+    img.src = encodeURI("madrid/" + nombre);
+    img.alt = titulo;
+    img.loading = "lazy";
+    img.onerror = () => {
+      img.alt = "No se ha podido cargar esta fotografía";
+      img.title = "Comprueba que el archivo existe en la subcarpeta madrid.";
+    };
+
+    const cap = document.createElement("figcaption");
+    const spanTitulo = document.createElement("span");
+    spanTitulo.className = "tile-title";
+    spanTitulo.textContent = titulo;
+
+    const small = document.createElement("small");
+    small.textContent = etiquetaCategoria(categoria(nombre));
+
+    cap.append(spanTitulo, small);
+    fig.append(img, cap);
+    fig.addEventListener("click", () => abrirLightbox(i));
+    grid.appendChild(fig);
+  });
+
+  if(!visibles.length) grid.innerHTML = '<p class="empty">No se han encontrado fotografías.</p>';
+}
+
+lbTrack.addEventListener("scroll", actualizarContadorLightbox, { passive: true });
+lbPrev.addEventListener("click", () => irAFoto(indiceActual - 1));
+lbNext.addEventListener("click", () => irAFoto(indiceActual + 1));
+window.addEventListener("resize", () => {
+  if(lightbox.classList.contains("open")) irAFoto(indiceActual, true);
+});
+
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  filtro = b.dataset.filter;
+  document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("active", x === b));
+  dibujar();
+}));
+busqueda.addEventListener("input", dibujar);
+
+function cerrar(){ lightbox.classList.remove("open"); }
+document.getElementById("cerrar").addEventListener("click", cerrar);
+lightbox.addEventListener("click", e => { if(e.target === lightbox || e.target === lbTrack) cerrar(); });
+document.addEventListener("keydown", e => {
+  if(!lightbox.classList.contains("open")) return;
+  if(e.key === "Escape") cerrar();
+  if(e.key === "ArrowLeft") irAFoto(indiceActual - 1);
+  if(e.key === "ArrowRight") irAFoto(indiceActual + 1);
+});
+
+dibujar();
+</script>
 </body>
 </html>
