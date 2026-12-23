@@ -193,7 +193,7 @@ botonesVideo.forEach(b=>b.addEventListener("click",()=>cargarVideo(Number(b.data
 cargarVideo(0);
 
 const imagenes = [
-  "antigua estacion deicias madrid.webp",
+  "antigua estacion delicias madrid.webp",
   "Automotor Renfe 597 Serie 597 Fiat TER (2).webp",
   "Automotor Renfe 597 Serie 597 Fiat TER (3).webp",
   "Automotor Renfe 597 Serie 597 Fiat TER.webp",
@@ -312,7 +312,7 @@ function construirSlidesLightbox(lista){
     slide.className = "lb-slide";
 
     const img = document.createElement("img");
-    img.src = encodeURI("madrid/" + nombre);
+    img.src = encodeURI("Madrid/" + nombre);
     img.alt = titulo;
     img.loading = "lazy";
 
@@ -344,7 +344,7 @@ function dibujar(){
     fig.className = "tile";
 
     const img = document.createElement("img");
-    img.src = encodeURI("madrid/" + nombre);
+    img.src = encodeURI("Madrid/" + nombre);
     img.alt = titulo;
     img.loading = "lazy";
     img.onerror = () => {
