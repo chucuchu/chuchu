@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Dale Play al Chucuchu! 🎉</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (divertida) y Poppins (moderna) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Configuración de fuentes y estilos base sin scroll */
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            height: 100dvh;
+            width: 100vw;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, .font-fun {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Fondo animado de colores (z-index >= 0 para que NO quede detrás del negro del html) */
+        .party-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.55), transparent 42%),
+                        radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.5), transparent 42%),
+                        radial-gradient(circle at 20% 80%, rgba(236, 72, 153, 0.5), transparent 45%),
+                        radial-gradient(circle at 80% 85%, rgba(250, 204, 21, 0.42), transparent 42%),
+                        #120824;
+            background-size: 160% 160%;
+            animation: gradientShift 3.5s ease-in-out infinite alternate;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Luces de discoteca giratorias de colores */
+        .disco-lights {
+            position: fixed;
+            inset: -25%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            background: conic-gradient(
+                from 0deg at 50% 50%,
+                rgba(236, 72, 153, 0.35),
+                transparent 12%,
+                rgba(6, 182, 212, 0.35),
+                transparent 25%,
+                rgba(250, 204, 21, 0.32),
+                transparent 38%,
+                rgba(168, 85, 247, 0.35),
+                transparent 50%,
+                rgba(74, 222, 128, 0.28),
+                transparent 62%,
+                rgba(236, 72, 153, 0.35),
+                transparent 75%,
+                rgba(6, 182, 212, 0.35),
+                transparent 88%,
+                rgba(250, 204, 21, 0.32)
+            );
+            animation: spinSlow 6s linear infinite;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Partículas bokeh flotantes */
+        #bokehContainer {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        /* Modo Fiesta ON muestra todas las luces; OFF deja todo en negro puro */
+        body.party-mode .party-bg {
+            opacity: 1;
+        }
+
+        body.party-mode .disco-lights {
+            opacity: 0.78;
+        }
+
+        body.party-mode #bokehContainer {
+            opacity: 1;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 20% 100%; }
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Título con brillo neón */
+        .neon-title {
+            text-shadow:
+                0 0 10px rgba(236, 72, 153, 0.8),
+                0 0 25px rgba(168, 85, 247, 0.6),
+                0 0 45px rgba(6, 182, 212, 0.4);
+        }
+
+        /* Contenedor del escenario del vídeo */
+        .stage-frame {
+            position: relative;
+            border-radius: 1.5rem;
+            padding: 5px;
+            background: linear-gradient(135deg, #ec4899, #a855f7, #06b6d4, #facc15);
+            background-size: 300% 300%;
+            animation: borderGlow 8s ease infinite;
+            box-shadow:
+                0 0 30px rgba(236, 72, 153, 0.35),
+                0 0 60px rgba(6, 182, 212, 0.25),
+                0 20px 50px rgba(0, 0, 0, 0.7);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .stage-frame.playing,
+        body.party-mode .stage-frame {
+            animation: borderGlow 2s ease infinite;
+            box-shadow:
+                0 0 40px rgba(236, 72, 153, 0.65),
+                0 0 85px rgba(6, 182, 212, 0.5),
+                0 0 110px rgba(250, 204, 21, 0.3);
+        }
+
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Marcos de las 4 esquinas con soporte para PNG transparente sobresaliendo */
+        .corner-sticker {
+            position: absolute;
+            z-index: 20;
+            width: clamp(82px, 14vh, 138px);
+            height: clamp(82px, 14vh, 138px);
+            border-radius: 9999px;
+            overflow: visible;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            transition: transform 0.25s ease, filter 0.25s ease;
+            user-select: none;
+            pointer-events: auto;
+        }
+
+        /* Anillo / marco decorativo detrás del PNG */
+        .corner-sticker::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border-radius: 9999px;
+            background: rgba(26, 16, 43, 0.65);
+            backdrop-filter: blur(6px);
+            border: 3px solid var(--accent-color, #ec4899);
+            box-shadow: 0 0 22px var(--accent-glow, rgba(236, 72, 153, 0.7)), 0 10px 20px rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        .corner-sticker img {
+            position: relative;
+            z-index: 2;
+            width: 118%;
+            height: 118%;
+            object-fit: contain;
+            object-position: bottom center;
+            filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.75));
+            display: block;
+            pointer-events: none;
+        }
+
+        /* Posiciones en las 4 esquinas por encima del borde del reproductor */
+        .sticker-tl {
+            top: -26px;
+            left: -58px;
+            --accent-color: #ec4899;
+            --accent-glow: rgba(236, 72, 153, 0.75);
+            transform: rotate(-8deg);
+            animation: floatTL 3.4s ease-in-out infinite;
+        }
+
+        .sticker-tr {
+            top: -26px;
+            right: -58px;
+            --accent-color: #06b6d4;
+            --accent-glow: rgba(6, 182, 212, 0.75);
+            transform: rotate(8deg);
+            animation: floatTR 3.7s ease-in-out infinite;
+        }
+
+        .sticker-bl {
+            bottom: -26px;
+            left: -58px;
+            --accent-color: #facc15;
+            --accent-glow: rgba(250, 204, 21, 0.75);
+            transform: rotate(6deg);
+            animation: floatBL 3.2s ease-in-out infinite;
+        }
+
+        .sticker-br {
+            bottom: -26px;
+            right: -58px;
+            --accent-color: #a855f7;
+            --accent-glow: rgba(168, 85, 247, 0.75);
+            transform: rotate(-6deg);
+            animation: floatBR 3.5s ease-in-out infinite;
+        }
+
+        /* Animaciones suaves en reposo */
+        @keyframes floatTL {
+            0%, 100% { transform: rotate(-8deg) translate(0, 0); }
+            50% { transform: rotate(-3deg) translate(4px, 5px); }
+        }
+        @keyframes floatTR {
+            0%, 100% { transform: rotate(8deg) translate(0, 0); }
+            50% { transform: rotate(3deg) translate(-4px, 5px); }
+        }
+        @keyframes floatBL {
+            0%, 100% { transform: rotate(6deg) translate(0, 0); }
+            50% { transform: rotate(1deg) translate(4px, -5px); }
+        }
+        @keyframes floatBR {
+            0%, 100% { transform: rotate(-6deg) translate(0, 0); }
+            50% { transform: rotate(-1deg) translate(-4px, -5px); }
+        }
+
+        /* Cuando el vídeo se reproduce (.playing) o está el Modo Fiesta, bailan con más energía */
+        .stage-frame.playing .corner-sticker,
+        body.party-mode .corner-sticker {
+            filter: brightness(1.12) saturate(1.15);
+        }
+
+        .stage-frame.playing .sticker-tl,
+        body.party-mode .sticker-tl {
+            animation: danceTL 0.55s ease-in-out infinite;
+        }
+        .stage-frame.playing .sticker-tr,
+        body.party-mode .sticker-tr {
+            animation: danceTR 0.55s ease-in-out infinite 0.12s;
+        }
+        .stage-frame.playing .sticker-bl,
+        body.party-mode .sticker-bl {
+            animation: danceBL 0.55s ease-in-out infinite 0.24s;
+        }
+        .stage-frame.playing .sticker-br,
+        body.party-mode .sticker-br {
+            animation: danceBR 0.55s ease-in-out infinite 0.36s;
+        }
+
+        @keyframes danceTL {
+            0%, 100% { transform: rotate(-10deg) scale(1); }
+            50% { transform: rotate(2deg) scale(1.12) translate(6px, 6px); }
+        }
+        @keyframes danceTR {
+            0%, 100% { transform: rotate(10deg) scale(1); }
+            50% { transform: rotate(-2deg) scale(1.12) translate(-6px, 6px); }
+        }
+        @keyframes danceBL {
+            0%, 100% { transform: rotate(8deg) scale(1); }
+            50% { transform: rotate(-4deg) scale(1.12) translate(6px, -6px); }
+        }
+        @keyframes danceBR {
+            0%, 100% { transform: rotate(-8deg) scale(1); }
+            50% { transform: rotate(4deg) scale(1.12) translate(-6px, -6px); }
+        }
+
+        /* Hover divertido */
+        .corner-sticker:hover {
+            transform: scale(1.18) rotate(0deg) !important;
+            z-index: 30;
+        }
+
+        /* Ajuste en móviles */
+        @media (max-width: 639px) {
+            .corner-sticker {
+                width: 78px;
+                height: 78px;
+            }
+            .sticker-tl { top: -18px; left: -24px; }
+            .sticker-tr { top: -18px; right: -24px; }
+            .sticker-bl { bottom: -18px; left: -24px; }
+            .sticker-br { bottom: -18px; right: -24px; }
+        }
+
+        /* Canvas del confeti a pantalla completa */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Botones estilo neón/fiesta */
+        .fun-btn {
+            font-family: 'Fredoka', sans-serif;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+        .fun-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            filter: brightness(1.1);
+        }
+        .fun-btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Partículas decorativas flotantes de fondo */
+        .bokeh {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(1px);
+            opacity: 0.45;
+            pointer-events: none;
+            animation: bokehFloat linear infinite;
+        }
+        @keyframes bokehFloat {
+            0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+            20% { opacity: 0.5; }
+            80% { opacity: 0.4; }
+            100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="party-mode flex flex-col items-center justify-between px-4 py-2 sm:py-3">
+
+    <!-- Fondos animados (solo visibles en Modo Fiesta) -->
+    <div class="party-bg"></div>
+    <div class="disco-lights"></div>
+    <div id="bokehContainer"></div>
+
+    <!-- Canvas para disparar confeti -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Cabecera compacta para no generar scroll -->
+    <header class="relative text-center z-10 shrink-0 leading-tight">
+        <h1 class="neon-title text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight bg-gradient-to-r from-yellow-300 via-pink-400 to-cyan-300 bg-clip-text text-transparent">
+            ¡Dale al Play al Chucuchu! 🎉
+        </h1>
+    </header>
+
+    <!-- Escenario del reproductor centrado ocupando la altura disponible sin scroll -->
+    <main class="relative flex-1 w-full flex flex-col items-center justify-center min-h-0 z-10 py-3">
+        
+        <!-- Contenedor vertical 9:16 adaptado a la altura de la pantalla -->
+        <div id="stageFrame" class="stage-frame playing h-[68dvh] sm:h-[72dvh] max-h-[760px] aspect-[9/16] max-w-[78vw] mx-auto">
+            
+            <!-- Esquina Superior Izquierda: 1.png -->
+            <div class="corner-sticker sticker-tl" title="Experto #1: ¡Mira aquí abajo!">
+                <img class="corner-img" data-base="1" data-fallback-bg="ec4899" data-fallback-text="1.png"
+                     src="1.png" alt="Experto 1 señalando al vídeo">
+            </div>
+
+            <!-- Esquina Superior Derecha: 2.png -->
+            <div class="corner-sticker sticker-tr" title="Experto #2: ¡No te lo pierdas!">
+                <img class="corner-img" data-base="2" data-fallback-bg="06b6d4" data-fallback-text="2.png"
+                     src="2.png" alt="Experto 2 señalando al vídeo">
+            </div>
+
+            <!-- Esquina Inferior Izquierda: 3.png -->
+            <div class="corner-sticker sticker-bl" title="Experto #3: ¡Justo ahí!">
+                <img class="corner-img" data-base="3" data-fallback-bg="facc15" data-fallback-text="3.png"
+                     src="3.png" alt="Experto 3 señalando al vídeo">
+            </div>
+
+            <!-- Esquina Inferior Derecha: 4.png -->
+            <div class="corner-sticker sticker-br" title="Experto #4: ¡Dale al play!">
+                <img class="corner-img" data-base="4" data-fallback-bg="a855f7" data-fallback-text="4.png"
+                     src="4.png" alt="Experto 4 señalando al vídeo">
+            </div>
+
+            <!-- Contenedor del vídeo con proporción vertical 9:16 -->
+            <div class="relative w-full h-full bg-black rounded-[1.2rem] overflow-hidden">
+                <video id="chucuchuVideo" src="chucuchu.mp4" autoplay loop playsinline controls class="w-full h-full object-contain bg-black">
+                    Tu navegador no soporta la reproducción de vídeo HTML5.
+                </video>
+
+                <!-- Aviso amigable superpuesto solo si no se encuentra chucuchu.mp4 -->
+                <div id="videoFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-purple-950/95 via-slate-900/95 to-pink-950/95">
+                    <div class="text-5xl mb-3">🎬</div>
+                    <h2 class="font-fun text-xl font-bold text-yellow-300 mb-2">
+                        Esperando a "chucuchu.mp4"
+                    </h2>
+                    <p class="text-xs text-purple-100/85 max-w-xs">
+                        Guarda <code class="bg-white/15 px-1.5 py-0.5 rounded text-cyan-300 font-semibold">chucuchu.mp4</code> y las imágenes <code class="bg-white/15 px-1.5 py-0.5 rounded text-pink-300">1.png</code> – <code class="bg-white/15 px-1.5 py-0.5 rounded text-pink-300">4.png</code> en la misma carpeta que este archivo HTML.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Barra inferior compacta de botones -->
+    <footer class="relative shrink-0 z-10 flex flex-col items-center gap-1.5 pb-1">
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+            <button id="soundBtn" type="button" class="fun-btn px-4 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-yellow-300 text-yellow-200 font-bold text-xs sm:text-sm cursor-pointer flex items-center gap-1.5">
+                <span id="soundIcon">🔊</span>
+                <span id="soundLabel">Silenciar</span>
+            </button>
+
+            <button id="confettiBtn" type="button" class="fun-btn px-4 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 via-fuchsia-500 to-yellow-400 text-white font-bold text-xs sm:text-sm shadow-[0_0_15px_rgba(236,72,153,0.45)] cursor-pointer flex items-center gap-1.5">
+                <span>🎊</span>
+                <span>¡Confeti!</span>
+            </button>
+
+            <button id="partyModeBtn" type="button" class="fun-btn px-4 py-1.5 rounded-xl bg-yellow-400/20 hover:bg-yellow-400/30 backdrop-blur-md border border-yellow-300 text-yellow-200 font-bold text-xs sm:text-sm shadow-[0_0_15px_rgba(250,204,21,0.35)] cursor-pointer flex items-center gap-1.5">
+                <span>🪩</span>
+                <span id="partyModeLabel">Modo Fiesta: ON 🔥</span>
+            </button>
+        </div>
+
+        <p id="statusText" class="text-[11px] sm:text-xs text-purple-200/80 font-medium text-center">
+            🎶 ¡Suena el <span class="text-yellow-300 font-bold">Chucuchu</span> en bucle! Los 4 expertos están dándolo todo.
+        </p>
+    </footer>
+
+    <script>
+        (function () {
+            const video = document.getElementById('chucuchuVideo');
+            const stageFrame = document.getElementById('stageFrame');
+            const videoFallback = document.getElementById('videoFallback');
+            const statusText = document.getElementById('statusText');
+            const soundBtn = document.getElementById('soundBtn');
+            const soundIcon = document.getElementById('soundIcon');
+            const soundLabel = document.getElementById('soundLabel');
+            const confettiBtn = document.getElementById('confettiBtn');
+            const partyModeBtn = document.getElementById('partyModeBtn');
+            const partyModeLabel = document.getElementById('partyModeLabel');
+            const bokehContainer = document.getElementById('bokehContainer');
+
+            // Modo Fiesta activado por defecto
+            let isPartyMode = true;
+
+            // --- 0. Fallback automático de extensión priorizando .png ---
+            const imageExtensions = ['.png', '.PNG', '.jpg', '.jpeg', '.JPG', '.JPEG'];
+            document.querySelectorAll('.corner-img').forEach((img) => {
+                const baseName = img.dataset.base;
+                const bg = img.dataset.fallbackBg || 'ec4899';
+                const label = img.dataset.fallbackText || `${baseName}.png`;
+                let extIndex = 0;
+
+                img.addEventListener('error', () => {
+                    extIndex += 1;
+                    if (extIndex < imageExtensions.length) {
+                        img.src = `${baseName}${imageExtensions[extIndex]}`;
+                    } else if (!img.dataset.placeholderLoaded) {
+                        img.dataset.placeholderLoaded = 'true';
+                        const textColor = bg === 'facc15' ? '0b0714' : 'ffffff';
+                        img.src = `https://placehold.co/240x240/${bg}/${textColor}?text=${encodeURIComponent(label)}`;
+                    }
+                });
+            });
+
+            // --- 1. Luces bokeh suaves de fondo ---
+            const bokehColors = ['#ec4899', '#a855f7', '#06b6d4', '#facc15', '#4ade80'];
+            for (let i = 0; i < 20; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'bokeh';
+                const size = 10 + Math.random() * 28;
+                dot.style.width = `${size}px`;
+                dot.style.height = `${size}px`;
+                dot.style.left = `${Math.random() * 100}%`;
+                dot.style.background = bokehColors[i % bokehColors.length];
+                dot.style.animationDuration = `${10 + Math.random() * 16}s`;
+                dot.style.animationDelay = `${-Math.random() * 20}s`;
+                bokehContainer.appendChild(dot);
+            }
+
+            // --- 2. Autoplay + bucle fiable + sonido activado por defecto ---
+            video.loop = true;
+            video.volume = 1;
+            video.muted = false;
+
+            function updateSoundUI() {
+                if (video.muted) {
+                    soundIcon.textContent = '🔇';
+                    soundLabel.textContent = 'Activar sonido';
+                } else {
+                    soundIcon.textContent = '🔊';
+                    soundLabel.textContent = 'Silenciar';
+                }
+            }
+            updateSoundUI();
+
+            // Arranca con sonido activado por defecto
+            video.play().catch(() => {});
+
+            // Al primer clic en cualquier lugar (fuera de los botones), asegura sonido y reproducción
+            const autoUnmute = (e) => {
+                if (e.target.closest('#soundBtn') || e.target.closest('#partyModeBtn')) return;
+                if (video.muted || video.paused) {
+                    video.muted = false;
+                    video.play().catch(() => {});
+                    updateSoundUI();
+                    statusText.innerHTML = '🎶 ¡Suena el <span class="text-yellow-300 font-bold">Chucuchu</span> en bucle con sonido!';
+                }
+                document.removeEventListener('click', autoUnmute);
+            };
+            document.addEventListener('click', autoUnmute);
+
+            soundBtn.addEventListener('click', () => {
+                video.muted = !video.muted;
+                if (video.paused) {
+                    video.play().catch(() => {});
+                }
+                updateSoundUI();
+                if (!video.muted) {
+                    launchConfetti(60);
+                }
+            });
+
+            video.addEventListener('volumechange', updateSoundUI);
+
+            // Refuerzo de bucle por si algún navegador ignora el atributo loop
+            video.addEventListener('ended', () => {
+                video.currentTime = 0;
+                video.play().catch(() => {});
+            });
+
+            // --- 3. Eventos del reproductor de vídeo ---
+            video.addEventListener('play', () => {
+                stageFrame.classList.add('playing');
+                videoFallback.classList.add('hidden');
+                if (video.muted) {
+                    statusText.innerHTML = '🎶 ¡Suena el <span class="text-yellow-300 font-bold">Chucuchu</span> en bucle! Haz clic en cualquier parte para activar el sonido.';
+                } else {
+                    statusText.innerHTML = '🎶 ¡Suena el <span class="text-yellow-300 font-bold">Chucuchu</span> en bucle! Los 4 expertos están dándolo todo.';
+                }
+            });
+
+            video.addEventListener('pause', () => {
+                stageFrame.classList.remove('playing');
+                statusText.innerHTML = '⏸️ En pausa... ¡Los expertos están esperando a que vuelvas a darle al Play!';
+            });
+
+            video.addEventListener('error', () => {
+                stageFrame.classList.remove('playing');
+                videoFallback.classList.remove('hidden');
+            });
+
+            // --- 4. Botón Modo Fiesta (ON = luces de discoteca, OFF = fondo negro) ---
+            partyModeBtn.addEventListener('click', () => {
+                isPartyMode = !isPartyMode;
+                document.body.classList.toggle('party-mode', isPartyMode);
+                partyModeLabel.textContent = isPartyMode ? 'Modo Fiesta: ON 🔥' : 'Modo Fiesta: OFF';
+                if (isPartyMode) {
+                    partyModeBtn.classList.add('border-yellow-300', 'text-yellow-200', 'bg-yellow-400/20');
+                    partyModeBtn.classList.remove('border-cyan-400', 'text-cyan-200', 'bg-white/10');
+                    launchConfetti(100);
+                } else {
+                    partyModeBtn.classList.remove('border-yellow-300', 'text-yellow-200', 'bg-yellow-400/20');
+                    partyModeBtn.classList.add('border-cyan-400', 'text-cyan-200', 'bg-white/10');
+                }
+            });
+
+            // --- 5. Sistema de confeti en Canvas ---
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let animationId = null;
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            const confettiPalette = ['#ec4899', '#a855f7', '#06b6d4', '#facc15', '#4ade80', '#ffffff'];
+
+            function launchConfetti(count = 120) {
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: canvas.width * (0.2 + Math.random() * 0.6),
+                        y: canvas.height * 0.35 + (Math.random() - 0.5) * 80,
+                        vx: (Math.random() - 0.5) * 14,
+                        vy: -Math.random() * 14 - 4,
+                        size: 6 + Math.random() * 8,
+                        color: confettiPalette[Math.floor(Math.random() * confettiPalette.length)],
+                        rotation: Math.random() * Math.PI * 2,
+                        rotSpeed: (Math.random() - 0.5) * 0.25,
+                        gravity: 0.28 + Math.random() * 0.12,
+                        opacity: 1
+                    });
+                }
+                if (!animationId) {
+                    animateConfetti();
+                }
+            }
+
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach((p) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.gravity;
+                    p.vx *= 0.99;
+                    p.rotation += p.rotSpeed;
+                    if (p.y > canvas.height * 0.85) {
+                        p.opacity -= 0.025;
+                    }
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rotation);
+                    ctx.globalAlpha = Math.max(0, p.opacity);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                    ctx.restore();
+                });
+
+                particles = particles.filter((p) => p.opacity > 0 && p.y < canvas.height + 40);
+
+                if (particles.length > 0) {
+                    animationId = requestAnimationFrame(animateConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    animationId = null;
+                }
+            }
+
+            confettiBtn.addEventListener('click', () => launchConfetti(140));
+        })();
+    </script>
+</body>
+</html>
