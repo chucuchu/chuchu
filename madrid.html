@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17232b">
 <base target="_self">
+<title>Madrid · Patrimonio ferroviario</title>
 <meta name="description" content="Museo del Ferrocarril de Madrid en la antigua estación de Delicias: historia ferroviaria, colección de referencia, piezas cedidas, galería y vídeos.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
@@ -20,7 +21,6 @@
 <meta name="twitter:title" content="Madrid · Museo del Ferrocarril de Madrid">
 <meta name="twitter:description" content="Museo del Ferrocarril de Madrid en la antigua estación de Delicias: historia ferroviaria, colección de referencia, piezas cedidas, galería y vídeos.">
 <meta name="twitter:image" content="https://chucuchu.github.io/chuchu/automotor_TER.jpg">
-<title>Madrid · Patrimonio ferroviario</title>
 <style>
 :root{--ink:#17232b;--ink2:#22343e;--gold:#d5a84c;--paper:#f2eee5;--muted:#c4c9c8}
 *{box-sizing:border-box}
@@ -61,7 +61,6 @@ video{display:block;width:100%;max-height:68vh;background:#000;border-radius:4px
 .tile img{width:100%;height:175px;object-fit:cover;display:block;background:#0a1115;color:var(--muted)}
 .tile figcaption{padding:10px 12px;font-size:.88rem;line-height:1.35;display:flex;flex-direction:column;gap:4px}
 .tile-title{color:var(--paper);font-weight:600;word-break:break-word}
-.tile figcaption small{display:block;color:#aeb9bd}
 .empty{color:var(--muted);padding:24px 0}
 footer{background:#0b1216;border-top:1px solid #344650;padding:28px 5vw;color:#aeb9bd;text-align:center;font-size:.88rem}
 footer a{color:var(--gold)}
@@ -95,8 +94,8 @@ footer a{color:var(--gold)}
   <div class="hero">
     <div class="kicker">Centro neurálgico y memoria ferroviaria de España</div>
     <h1>Madrid<span>Museo del Ferrocarril de Madrid</span></h1>
-    <p class="intro">La transformación urbana y económica de Madrid a partir del siglo XIX quedó indisolublemente unida al ferrocarril: la capital pasó de ser el centro radial de la red peninsular a articular el comercio, los desplazamientos y la industria de todo el país. Su sede actual, la antigua estación de Delicias —inaugurada en 1880 como ejemplo de arquitectura ferroviaria en hierro—, resume ese pulso histórico y alberga desde 1984 el gran museo de referencia del ferrocarril en España, gestionado por la Fundación de los Ferrocarriles Españoles.</p>
-    <p class="intro">A lo largo de estas décadas, el museo ha reunido y preservado locomotoras de vapor, diésel y eléctricas, automotores, coches históricos, enclavamientos y archivos que explican la evolución técnica de la tracción y la explotación. Buena parte de este patrimonio se ha enriquecido mediante cesiones y transferencias de operadores, administraciones y colecciones históricas —como mesas de palancas y material procedente de la red ferroviaria—, además de actuar a su vez como depositario y prestamista de piezas para exposiciones y museos de todo el territorio.</p>
+    <p class="intro">La transformación urbana y económica de Madrid a partir del siglo XIX quedó indisolublemente unida al ferrocarril: la capital pasó de ser el centro radial de la red peninsular a articular el comercio, los desplazamientos y la industria de todo el país. Su sede actual, la antigua estación de Delicias —inaugurada en 1880 como ejemplo de arquitectura ferroviaria en hierro—, resume ese pulso histórico y alberga desde 1984 el gran museo de referencia del ferrocarril en España, gestionado por la Fundación de los Ferrocarriles Españoles. Aunque mi hermano y yo somos de Fuenlabrada, quisimos abrir este recorrido en la capital como gran punto de partida antes de poner rumbo, por cercanía, a nuestra siguiente parada en el campus de la Universidad de Fuenlabrada, donde nos esperan sus tres locomotoras históricas.</p>
+    <p class="intro">A lo largo de estas décadas, el museo ha reunido y preservado locomotoras de vapor, diésel y eléctricas, automotores, coches históricos, enclavamientos y archivos que explican la evolución técnica de la tracción y la explotación. Buena parte de este patrimonio se ha enriquecido mediante cesiones y transferencias de operadores, administraciones y colecciones históricas —como mesas de palancas y material procedente de la red ferroviaria—, además de actuar a su vez como depositario y prestamista de piezas para exposiciones y museos de todo el territorio. Desde aquí, el trayecto natural continúa hacia el sur metropolitano para reencontrarnos con las máquinas de nuestro propio entorno.</p>
     <div class="hero-actions">
       <a class="btn primary" href="#galeria">Ver la galería</a>
       <a class="btn" href="#videos">Ver vídeos</a>
@@ -112,10 +111,10 @@ footer a{color:var(--gold)}
     <video id="reproductor" controls playsinline preload="metadata"></video>
     <div class="player-status"><span id="estado" aria-live="polite">Preparando vídeo 1 de 4.</span><span>La reproducción continúa automáticamente al terminar cada vídeo.</span></div>
     <div class="playlist" id="playlist">
-      <button type="button" data-index="0" class="active">madrid.mp4</button>
-      <button type="button" data-index="1">madrid 2.mp4</button>
-      <button type="button" data-index="2">madrid 3.mp4</button>
-      <button type="button" data-index="3">madrid 4.mp4</button>
+      <button type="button" data-index="0" class="active">madrid</button>
+      <button type="button" data-index="1">madrid 2</button>
+      <button type="button" data-index="2">madrid 3</button>
+      <button type="button" data-index="3">madrid 4</button>
     </div>
   </div>
 </section>
@@ -140,6 +139,7 @@ footer a{color:var(--gold)}
   <div class="grid" id="galeria-grid"></div>
 </section>
 <div style="text-align:center;margin:10px 0 55px">
+  <a class="btn special" href="./Fuenlabrada.html" style="margin-right:10px">SIGUIENTE PARADA: FUENLABRADA →</a>
   <a class="btn home-link" href="./index.html">← VOLVER A LA PÁGINA PRINCIPAL</a>
 </div>
 </main>
@@ -165,6 +165,10 @@ footer a{color:var(--gold)}
 </div>
 
 <script>
+function sinExtension(nombre){
+  return nombre.replace(/\.[^/.]+$/, "");
+}
+
 const videos = [
   "madrid.mp4",
   "madrid 2.mp4",
@@ -177,8 +181,9 @@ const botonesVideo = [...document.querySelectorAll("#playlist button")];
 let indiceVideo = 0;
 function cargarVideo(i, reproducir=false) {
   indiceVideo = i;
+  const tituloVideo = sinExtension(videos[i]);
   videoEl.src = encodeURI(videos[i]);
-  estadoEl.textContent = `Vídeo ${i+1} de ${videos.length}: ${videos[i]}`;
+  estadoEl.textContent = `Vídeo ${i+1} de ${videos.length}: ${tituloVideo}`;
   botonesVideo.forEach((b,n)=>b.classList.toggle("active",n===i));
   videoEl.load();
   if(reproducir) videoEl.play().catch(()=>{});
@@ -252,10 +257,6 @@ const imagenes = [
   "Vagón de tren histórico.webp"
 ];
 
-function sinExtension(nombre){
-  return nombre.replace(/\.[^/.]+$/, "");
-}
-
 function categoria(nombre){
   const n = nombre.toLowerCase();
   if (n.includes("vapor")) return "vapor";
@@ -263,16 +264,6 @@ function categoria(nombre){
   if (n.includes("automotor") || n.includes("automotriz") || n.includes("diesel") || n.includes("diésel") || n.includes("talgo") || n.includes("1615") || n.includes("340")) return "diesel_automotores";
   if (n.includes("coche") || n.includes("vagón") || n.includes("vagon") || n.includes("carruaje") || n.includes("dresina") || n.includes("grua") || n.includes("fargo")) return "vagones";
   return "otros";
-}
-
-function etiquetaCategoria(cat){
-  switch(cat){
-    case "vapor": return "Locomotoras de vapor";
-    case "electrica": return "Locomotoras eléctricas";
-    case "diesel_automotores": return "Diésel y automotores";
-    case "vagones": return "Coches, vagones y vía";
-    default: return "Estación y otros";
-  }
 }
 
 const grid = document.getElementById("galeria-grid");
@@ -357,10 +348,7 @@ function dibujar(){
     spanTitulo.className = "tile-title";
     spanTitulo.textContent = titulo;
 
-    const small = document.createElement("small");
-    small.textContent = etiquetaCategoria(categoria(nombre));
-
-    cap.append(spanTitulo, small);
+    cap.append(spanTitulo);
     fig.append(img, cap);
     fig.addEventListener("click", () => abrirLightbox(i));
     grid.appendChild(fig);
