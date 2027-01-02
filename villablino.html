@@ -102,7 +102,7 @@ footer a{color:var(--gold)}
     <div class="hero-actions">
       <a class="btn primary" href="#galeria">Ver la galería</a>
       <a class="btn" href="#videos">Ver vídeo</a>
-      <a class="btn special" href="https://www.ponfeblino.com/" target="_blank" rel="noopener noreferrer">Ponfeblino →</a>
+      <a class="btn special" href="./alco 1006.html" target="_blank" rel="noopener noreferrer">Especial Alco 1006 →</a>
       <a class="btn home-link" href="./index.html">← VOLVER A RINCONES DEL FERROCARRIL</a>
     </div>
   </div>
@@ -114,7 +114,8 @@ footer a{color:var(--gold)}
     <video id="reproductor" controls playsinline preload="metadata"></video>
     <div class="player-status"><span id="estado" aria-live="polite">Preparando vídeo 1 de 1.</span><span>Reproducción directa de villablino.mp4.</span></div>
     <div class="playlist" id="playlist">
-      <button type="button" data-index="0" class="active">villablino.mp4</button>
+      <button type="button" data-index="0" class="active">villablino</button>
+      <button type="button" data-index="0" class="active">villablino 2</button>
     </div>
   </div>
 </section>
@@ -123,7 +124,6 @@ footer a{color:var(--gold)}
     <div>
       <div class="eyebrow">Archivo fotográfico</div>
       <h2>Galería del Ponfeblino</h2>
-      <p class="lead">Filtra por tipo de material o busca por nombre de archivo. <a href="https://www.ponfeblino.com/" target="_blank" rel="noopener noreferrer">Más información en Ponfeblino.com →</a></p>
     </div>
     <div id="contador" class="eyebrow"></div>
   </div>
@@ -137,7 +137,7 @@ footer a{color:var(--gold)}
   <div class="grid" id="galeria-grid"></div>
 </section>
 <div style="text-align:center;margin:10px 0 55px">
-  <a class="btn special" href="https://ccbierzo.com/ponfeblino/" target="_blank" rel="noopener noreferrer" style="margin-right:10px">CONSORCIO DEL PONFEBLINO →</a>
+  <a class="btn special" href="alco 1006.html" target="_blank" rel="noopener noreferrer" style="margin-right:10px">Especial Alco 1006 →</a>
   <a class="btn home-link" href="./index.html">← VOLVER A LA PÁGINA PRINCIPAL</a>
 </div>
 </main>
@@ -163,7 +163,7 @@ footer a{color:var(--gold)}
 </div>
 
 <script>
-const videos = ["villablino.mp4"];
+const videos = ["villablino.mp4", "villablino 2.mp4"];
 const videoEl = document.getElementById("reproductor");
 const estadoEl = document.getElementById("estado");
 const botonesVideo = [...document.querySelectorAll("#playlist button")];
@@ -187,38 +187,77 @@ botonesVideo.forEach(b=>b.addEventListener("click",()=>cargarVideo(Number(b.data
 cargarVideo(0);
 
 const imagenes = [
-"antiguo vagón de tren de madera 2.webp",
-"antiguo vagón de tren de madera 3.webp",
-"antiguo vagón de tren de madera.webp",
-"locomotora  1001.webp",
+"cargadora de aire comprimido Eimco.webp",
+"Cartel estacion de Matarrosa.webp",
+"conjunto de vagones mineros (10).webp",
+"conjunto de vagones mineros (11).webp",
+"conjunto de vagones mineros (12).webp",
+"conjunto de vagones mineros (13).webp",
+"conjunto de vagones mineros (14).webp",
+"conjunto de vagones mineros (15).webp",
+"conjunto de vagones mineros (16).webp",
+"conjunto de vagones mineros (17).webp",
+"conjunto de vagones mineros (18).webp",
+"conjunto de vagones mineros (19).webp",
+"conjunto de vagones mineros (2).webp",
+"conjunto de vagones mineros (20).webp",
+"conjunto de vagones mineros (21).webp",
+"conjunto de vagones mineros (3).webp",
+"conjunto de vagones mineros (4).webp",
+"conjunto de vagones mineros (5).webp",
+"conjunto de vagones mineros (6).webp",
+"conjunto de vagones mineros (7).webp",
+"conjunto de vagones mineros (8).webp",
+"conjunto de vagones mineros (9).webp",
+"conjunto de vagones mineros.webp",
+"depósito de agua de matarrosa.webp",
+"detalle Vagón de tren del ponfeblino.webp",
+"interior de vagón de tren ponfeblino.webp",
+"locomotora  diesel FEVE MACOSA 1001.webp",
+"Locomotora minera electrica Matarrosa (1).webp",
+"Locomotora minera electrica Matarrosa (2).webp",
+"Locomotora minera electrica Matarrosa (3).webp",
+"Locomotora minera electrica Matarrosa.webp",
+"Monumento a la Marcha Negra (2).webp",
+"Monumento a la Marcha Negra (3).webp",
+"Monumento a la Marcha Negra.webp",
 "Mural de locomotora de vapor (1).webp",
 "mural de locomotora de vapor.webp",
-"porche vagon de madera 2.webp",
-"porche vagon de madera.webp",
-"Porche vagon historico de tren.webp",
-"Porche vagón de tren histórico.webp",
-"vagon de mina 2.webp",
-"vagon de mina historico.webp",
-"vagon minero de carbon (1).webp",
-"vagon minero de carbon.webp",
+"pala cargadora de mina (1).webp",
+"Pala cargadora de mina (2).webp",
+"Pala cargadora de mina.webp",
+"porche vagon ponfeblino (2).webp",
+"Porche vagon ponfeblino (3).webp",
+"Porche vagon ponfeblino (4).webp",
+"porche vagon ponfeblino.webp",
 "Vagoneta de mina (1).webp",
-"Vagoneta de mina (2).webp",
-"vagoneta de mina (3).webp",
+"Vagoneta de mina (10).webp",
 "Vagoneta de mina (4).webp",
-"vagoneta de mina (6).webp",
-"Vagonetas de mina (10).webp",
-"vagonetas de mina (11).webp",
-"Vagonetas de mina (12)_1.webp",
-"Vagonetas de mina (13).webp",
-"Vagonetas de mina (2).webp",
-"vagonetas de mina (3).webp",
-"vagonetas de mina (4).webp",
-"vagonetas de mina (5).webp",
-"vagonetas de mina (6).webp",
-"vagonetas de mina (7).webp",
-"vagonetas de mina (8).webp",
-"Vagonetas de mina (9).webp",
-"Vagonetas de mina.webp"
+"Vagoneta de mina (5).webp",
+"Vagoneta de mina (7).webp",
+"Vagoneta de mina (8).webp",
+"Vagoneta de mina (9).webp",
+"Vagoneta de mina decorativa (2).webp",
+"Vagoneta de mina decorativa (3).webp",
+"Vagoneta de mina decorativa (4).webp",
+"Vagoneta de mina decorativa (5).webp",
+"Vagoneta de mina decorativa.webp",
+"Vagoneta de mina.webp",
+"Vagoneta de transporte de mineros (2).webp",
+"Vagoneta de transporte de mineros (3).webp",
+"Vagoneta de transporte de mineros (4).webp",
+"Vagoneta de transporte de mineros.webp",
+"vagón cisterna ferroviario Renfe.webp",
+"Vagón de tren del ponfeblino (2).webp",
+"Vagón de tren del ponfeblino (3).webp",
+"Vagón de tren del ponfeblino (4).webp",
+"Vagón de tren del ponfeblino (5).webp",
+"Vagón de tren del ponfeblino (6).webp",
+"Vagón de tren del ponfeblino (7).webp",
+"Vagón de tren del ponfeblino (8).webp",
+"Vagón de tren del ponfeblino (9).webp",
+"Vagón de tren del ponfeblino.webp",
+"vagón plano de mercancías Renfe.webp"
 ];
 
 function sinExtension(nombre){
